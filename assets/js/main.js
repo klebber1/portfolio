@@ -61,7 +61,7 @@
 
   function draw(dt) {
     ctx.clearRect(0, 0, W, H);
-    ctx.font = '13px "JetBrains Mono", monospace';
+    ctx.font = '13px "IBM Plex Mono", monospace';
     ctx.fillStyle = rainColor;
     cols.forEach(function (c) {
       if (!reduce) { c.y += c.v * dt * 0.06; if (c.y > H) c.y = -c.lines.length * LH; }

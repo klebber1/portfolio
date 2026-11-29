@@ -4,6 +4,7 @@
    a partir de 360 px), RNF-US-02 (reduzir movimento), RNF-AP-01 (conteúdo
    visível sem esperar animação), RNF-SEG-01 (nenhum estilo dentro do HTML).
    Paleta escolhida em 29/11/2026: opção 3, marinho e laranja.
+   Fontes escolhidas em 29/11/2026: opção 2 "Técnica" (Space Grotesk, IBM Plex Sans, IBM Plex Mono).
    ===================================================================== */
 
 /* ---------- Tokens (todas as cores e fontes saem daqui) ---------- */
@@ -30,9 +31,9 @@
   --hi: #c25200;           /* links em fundo claro (contraste AA) */
   --ok: #18804a;           /* indicador "no ar" */
 
-  --f-disp: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --f-disp: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 
   --radius: 14px;
   --max: 1120px;
@@ -97,7 +98,7 @@ button { font: inherit; cursor: pointer; }
 .kick { font-family: var(--f-mono); font-size: 13.5px; color: var(--hero-mute); margin: 0; }
 .kick b { color: var(--rain); font-weight: 500; }
 .name {
-  font-family: var(--f-disp); font-weight: 800; letter-spacing: -.035em;
+  font-family: var(--f-disp); font-weight: 700; letter-spacing: -.04em;
   font-size: clamp(48px, 10.5vw, 138px); line-height: .9; margin: 0;
 }
 .name > span { display: block; }
@@ -119,10 +120,10 @@ button { font: inherit; cursor: pointer; }
 section.s { padding-block: 80px; border-bottom: 1px solid var(--line); scroll-margin-top: 54px; }
 .lab { font-family: var(--f-mono); font-size: 13px; color: var(--mute); margin: 0 0 8px; }
 h2 {
-  font-family: var(--f-disp); font-weight: 800; letter-spacing: -.03em;
+  font-family: var(--f-disp); font-weight: 700; letter-spacing: -.035em;
   font-size: clamp(30px, 4.6vw, 52px); line-height: 1.08; margin: 0 0 28px; text-wrap: balance;
 }
-h3 { font-family: var(--f-disp); font-weight: 800; letter-spacing: -.02em; margin: 0; }
+h3 { font-family: var(--f-disp); font-weight: 700; letter-spacing: -.02em; margin: 0; }
 .lead { max-width: 64ch; color: var(--mute); margin: -12px 0 28px; }
 .alt { background: var(--bg2); }
 
