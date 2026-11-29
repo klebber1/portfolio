@@ -1,0 +1,243 @@
+<!doctype html>
+<!--
+  Portfólio Kleber Franzotti · página em português
+  Requisitos: RF-01 (seções Início, Sobre, Projetos, Experiência, Habilidades,
+  Contato), RF-03 (troca PT | EN), RF-05 (contatos com um clique),
+  RF-06 (conceito visual), RN-01 (nível júnior, nunca "estagiário"),
+  RNF-SEG-01 (nenhum script ou estilo dentro deste arquivo),
+  RNF-LEG-01 (sem formulário e sem cookies).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kleber Franzotti · Desenvolvedor Web</title>
+  <meta name="description" content="Kleber Franzotti, desenvolvedor web júnior full stack em Mogi Mirim, SP. Sites e sistemas web, do layout ao banco de dados, com base forte em elétrica e eletrônica.">
+  <meta name="theme-color" content="#0e1a2b">
+  <link rel="alternate" hreflang="pt-BR" href="/">
+  <link rel="alternate" hreflang="en" href="/en/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Kleber Franzotti · Desenvolvedor Web">
+  <meta property="og:description" content="Sites e sistemas web, do layout ao banco de dados. Vim da elétrica, então gosto de coisa que funciona sem gambiarra.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<nav class="nav" aria-label="Principal">
+  <div class="in">
+    <a class="logo" href="#topo"><b><b>&gt;</b> kleber.dev</a>gt;</b> kleber_</a>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#campo">Em campo</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <div class="lang"><a href="./" aria-current="true" lang="pt-BR">PT</a> | <a href="en/" lang="en">EN</a></div>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="in">
+    <p class="kick"><b>&gt;</b> desenvolvedor web júnior · full stack · Mogi Mirim, SP</p>
+    <h1 class="name" id="nome" aria-label="Kleber Franzotti"><span>Kleber</span><span>Franzotti</span></h1>
+    <p class="sub">Sites e sistemas web, do layout ao banco de dados. Vim da elétrica, então gosto de coisa que funciona sem gambiarra.</p>
+    <div class="row">
+      <a class="btn" href="#projetos">Ver projetos</a>
+      <a class="btn ghost" href="#contato">Falar comigo</a>
+    </div>
+    <p class="ticker" id="ticker">compilando… <b>0</b> linhas</p>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<section class="s" id="sobre">
+  <div class="in">
+    <p class="lab">// sobre</p>
+    <h2>Do fio ao código</h2>
+    <div class="about">
+      <div>
+        <p>Passei por manutenção elétrica, rede de telecom, torno CNC e linha de produção. Hoje sou <strong>Técnico em Elétrica</strong> e, em paralelo, <strong>desenvolvedor web</strong>, concluindo Análise e Desenvolvimento de Sistemas na Fatec Mogi Mirim.</p>
+        <p>Da elétrica eu trouxe o hábito de documentar, testar antes de ligar e não deixar ponta solta. No código isso vira validação no servidor, testes automatizados e documentação que outra pessoa consegue ler.</p>
+        <p>Procuro vaga de desenvolvedor júnior e projetos de freela: sites, sistemas e páginas de pagamento para pequenas empresas.</p>
+      </div>
+      <dl class="facts">
+        <dt>foco</dt><dd>Desenvolvimento web full stack</dd>
+        <dt>formação</dt><dd>ADS na Fatec Mogi Mirim (conclusão no 2º semestre de 2026) · Técnico em Eletrônica, ETEC (2010)</dd>
+        <dt>atual</dt><dd>Técnico em Elétrica na Multibioenergia</dd>
+        <dt>idiomas</dt><dd>Português (nativo) · Inglês (básico)</dd>
+        <dt>local</dt><dd>Mogi Mirim, SP</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="projetos">
+  <div class="in">
+    <p class="lab">// projetos</p>
+    <h2>Coisas que já estão rodando (ou quase)</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="top"><span>projeto real · estágio</span><span class="pill on">no ar</span></div>
+        <h3>Spin Educação</h3>
+        <p>Site de cursos com matrícula e pagamento online, feito do zero para a empresa durante o estágio. Começou como uma landing page de pagamento e virou o site completo.</p>
+        <ul>
+          <li>Checkout PagBank com webhook assinado</li>
+          <li>Validação no servidor, LGPD e anti-robô</li>
+          <li>159 testes automatizados</li>
+        </ul>
+        <div class="stack">Node.js · Express · Firestore · PagBank · Render</div>
+        <a class="lnk" href="https://spin-educacao.onrender.com" target="_blank" rel="noopener">spin-educacao.onrender.com ↗</a>
+        <span class="note">Servidor grátis: pode levar uns 30 segundos para acordar.</span>
+      </article>
+      <article class="card">
+        <div class="top"><span>Multibioenergia</span><span class="pill">aprovado</span></div>
+        <h3>Doca segura NR-12</h3>
+        <p>Sistema de segurança para carregamento de caminhões: barreira física, semáforo e sirene. O operador da pá carregadeira libera a doca pelo controle quando termina.</p>
+        <ul>
+          <li>Protótipo funcional em Arduino (C++): servomotor da barreira, semáforo, sirene e botões</li>
+          <li>Versão final em CLP, por exigência de segurança</li>
+          <li>Instalação elétrica e montagem do painel</li>
+        </ul>
+        <div class="stack">C++ · Arduino · CLP · NR-12</div>
+        <a class="lnk" href="https://github.com/klebber1/Dock_project" target="_blank" rel="noopener">código do protótipo ↗</a>
+      </article>
+      <article class="card">
+        <div class="top"><span>este site</span><span class="pill on">você está nele</span></div>
+        <h3>Este portfólio</h3>
+        <p>Feito à mão em HTML, CSS e JavaScript puros. Nenhum framework foi ferido na produção deste site.</p>
+        <ul>
+          <li>Animação em Canvas que respeita "reduzir movimento"</li>
+          <li>Português e inglês</li>
+          <li>Sem script nem estilo dentro do HTML</li>
+        </ul>
+        <div class="stack">HTML · CSS · JavaScript · Render</div>
+      </article>
+    </div>
+    <p class="acad">Projetos da faculdade (Java, Spring e C): gestão de biblioteca, controle de ponto e Spring Security, no <a href="https://github.com/klebber1" target="_blank" rel="noopener">GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="s" id="campo">
+  <div class="in">
+    <p class="lab">// em campo</p>
+    <h2>Antes do código, muito fio</h2>
+    <div class="case">
+      <div>
+        <span class="tag">em andamento</span>
+        <h3>Iluminação do galpão: menos perda, um terço do custo</h3>
+        <p>O painel de iluminação era alimentado por um cabo de 6 mm² vindo de 250 m de distância. A queda de tensão passava de 10% e o cabo esquentava. Trocar por cabo de 70 mm² no mesmo trajeto custaria mais de R$ 80 mil.</p>
+        <p>Minha proposta foi mudar o painel de lugar. A alimentação nova tem 96 m, em cabo de 35 mm², com custo aproximado de R$ 20 a 30 mil.</p>
+        <table class="calc">
+          <caption class="small">Resistência relativa do cabo (comprimento ÷ bitola, menor é melhor)</caption>
+          <thead><tr><th scope="col">Opção</th><th scope="col">Cabo</th><th scope="col">L ÷ S</th></tr></thead>
+          <tbody>
+            <tr><td>Antes</td><td>250 m · 6 mm²</td><td class="n">41,7</td></tr>
+            <tr><td>Opção de R$ 80 mil</td><td>250 m · 70 mm²</td><td class="n">3,6</td></tr>
+            <tr class="me"><td>Solução adotada</td><td>96 m · 35 mm²</td><td class="n">2,7</td></tr>
+          </tbody>
+        </table>
+        <p>Montei o painel novo: 10 chaves seletoras e 10 circuitos (9 de iluminação e 1 reserva). A obra anda por etapas, com o galpão de cavaco funcionando.</p>
+        <p class="small">Outros trabalhos: comando e manutenção de 2 picadores de madeira e a implantação de toda a iluminação de emergência do galpão.</p>
+      </div>
+      <div class="gal">
+        <figure>
+          <button type="button"><img src="assets/img/trabalhos/painel-iluminacao-porta.jpg" alt="Porta do painel por dentro, com 10 chaves seletoras ligadas por um chicote de cabos amarrado" width="750" height="1000" loading="lazy"></button>
+          <figcaption>Porta do painel de iluminação: chicote amarrado e cabos com ponteira.</figcaption>
+        </figure>
+        <figure>
+          <button type="button"><img src="assets/img/trabalhos/painel-iluminacao-frente.jpg" alt="Painel cinza na parede de blocos, com 10 chaves seletoras pretas" width="750" height="1000" loading="lazy"></button>
+          <figcaption>O mesmo painel instalado: uma chave por circuito.</figcaption>
+        </figure>
+        <figure>
+          <button type="button"><img src="assets/img/trabalhos/painel-montagem.jpg" alt="Interior de painel elétrico com placa laranja, canaletas, disjuntores e contatores em trilho" width="904" height="1000" loading="lazy"></button>
+          <figcaption>Montagem interna: canaletas, trilhos, disjuntores e contatores.</figcaption>
+        </figure>
+        <figure>
+          <button type="button"><img src="assets/img/trabalhos/quadro-220-440.jpg" alt="Quadro de distribuição WEG aberto com disjuntores identificados como 220 V e 440 V" width="750" height="1000" loading="lazy"></button>
+          <figcaption>Quadro com circuitos de 220 V e 440 V identificados.</figcaption>
+        </figure>
+        <figure class="wide">
+          <button type="button"><img src="assets/img/trabalhos/tomadas-industriais.jpg" alt="Tomadas industriais azuis de 220 V e vermelha de 440 V, com etiquetas de tensão" width="1000" height="750" loading="lazy"></button>
+          <figcaption>Tomadas industriais de 220 V e 440 V, cada uma com a tensão identificada.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="experiencia">
+  <div class="in">
+    <p class="lab">// experiência</p>
+    <h2>Por onde passei</h2>
+    <ul class="exp">
+      <li class="now"><span class="when">dez/2025 → hoje</span><div><h3>Técnico em Elétrica · Multibioenergia</h3><p>Atuando como encarregado da manutenção elétrica. Treino quem entra na equipe e atendo emergências fora do horário para a produção não parar.</p></div></li>
+      <li><span class="when">dez/2024 → dez/2025</span><div><h3>Eletricista Júnior · Multibioenergia</h3><p>Depois de 2 meses virei o único eletricista da empresa por um bom tempo. Promovido a técnico depois de 1 ano.</p></div></li>
+      <li class="now"><span class="when">2022 → 2026</span><div><h3>Análise e Desenvolvimento de Sistemas · Fatec Mogi Mirim</h3><p>Conclusão no 2º semestre de 2026. No estágio, fiz o site completo da Spin Educação, com pagamento online. Participei da maratona de programação de 2023.</p></div></li>
+      <li><span class="when">fev/2021 → out/2024</span><div><h3>Operador de Torno CNC · Eaton</h3><p>Linha de eixo piloto e eixo principal de câmbio para caminhões. Metrologia com paquímetro, apalpador Renishaw, máquinas Zeiss e projetor de perfil.</p></div></li>
+      <li><span class="when">jan/2019 → fev/2021</span><div><h3>Auxiliar de Produção · Mars</h3><p>Linha de produção, com foco em qualidade e segurança do produto.</p></div></li>
+      <li><span class="when">mai/2017 → jan/2019</span><div><h3>Eletricista Autônomo</h3><p>Instalações residenciais e comerciais. Destaque: a elétrica completa de uma casa, do padrão de entrada ao quadro, iluminação, tomadas e cabeamento de rede.</p></div></li>
+      <li><span class="when">abr/2013 → mai/2017</span><div><h3>Técnico de Rede · NET (hoje Claro)</h3><p>Instalação e manutenção de rede, do poste até dentro da casa do cliente.</p></div></li>
+      <li><span class="when">nov/2007 → jun/2011</span><div><h3>Auxiliar de Elétrica · Dominantte</h3><p>Manutenção elétrica em gráficas e metalúrgicas, com autonomia para tocar os serviços sozinho. No meio do caminho, Técnico em Eletrônica na ETEC (2010).</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s" id="habilidades">
+  <div class="in">
+    <p class="lab">// habilidades</p>
+    <h2>Caixa de ferramentas</h2>
+    <div class="skills">
+      <div>
+        <h3>web</h3>
+        <ul><li>JavaScript</li><li>TypeScript</li><li>HTML</li><li>CSS</li><li>Node.js</li><li>Express</li><li>Next.js</li><li>React</li><li>PHP</li></ul>
+      </div>
+      <div>
+        <h3>dados e linguagens</h3>
+        <ul><li>PostgreSQL</li><li>Supabase</li><li>Firestore</li><li>MySQL</li><li>Java</li><li>Spring Boot</li><li>C</li><li>C++</li><li>Git</li></ul>
+      </div>
+      <div>
+        <h3>elétrica e certificações</h3>
+        <ul><li>Comandos e painéis</li><li>Instalações industriais</li><li>CLP · NR-12</li><li>Metrologia</li><li>NR-10 com SEP</li><li>NR-35</li><li>PEMT</li></ul>
+        <p class="small">NR-10, NR-35 e PEMT renovadas em 2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="cta" id="contato">
+  <div class="in">
+    <p class="lab">// contato</p>
+    <h2>Tem um projeto? Eu tenho café.</h2>
+    <p>Para freela ou vaga de desenvolvedor júnior. Me chame no LinkedIn.</p>
+    <div class="row">
+      <a class="btn" href="https://www.linkedin.com/in/kleber-franzotti-das-neves-122060149" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn ghost" href="https://github.com/klebber1" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <span>© 2026 Kleber Franzotti</span>
+    <span>HTML, CSS e JS puros · sem cookies · hospedado no Render</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <button class="x" type="button" aria-label="Fechar">×</button>
+  <div><img alt=""><p></p></div>
+</div>
+</body>
+</html>
