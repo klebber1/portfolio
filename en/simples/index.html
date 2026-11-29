@@ -1,0 +1,243 @@
+<!doctype html>
+<!--
+  Portfólio Kleber Franzotti · versão simples (lista) em inglês
+  Requisitos: RF-01, RF-03 (troca PT | EN), RF-05, RF-06, RN-01,
+  RNF-SEG-01 (nenhum script ou estilo dentro deste arquivo), RNF-LEG-01.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kleber Franzotti · Web Developer</title>
+  <meta name="description" content="Kleber Franzotti, full stack web developer in Mogi Mirim, Brazil. Websites and web systems, from layout to database, with a strong electrical and electronics background.">
+  <meta name="theme-color" content="#050707">
+  <link rel="alternate" hreflang="pt-BR" href="/simples/">
+  <link rel="alternate" hreflang="en" href="/en/simples/">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Kleber Franzotti · Web Developer">
+  <meta property="og:description" content="Websites and web systems, from layout to database. I come from electrical work, so I like things that work without shortcuts.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="in">
+    <a class="logo" href="#topo"><b>&gt;</b> kleber_</a>
+    <ul>
+      <li><a href="#sobre">About</a></li>
+      <li><a href="#projetos">Projects</a></li>
+      <li><a href="#campo">Field work</a></li>
+      <li><a href="#experiencia">Experience</a></li>
+      <li><a href="#habilidades">Skills</a></li>
+      <li><a href="#contato">Contact</a></li>
+    </ul>
+    <div class="lang"><a href="../">HMI</a> · <a href="../../simples/" lang="pt-BR">PT</a> | <a href="./" aria-current="true" lang="en">EN</a></div>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="in">
+    <p class="kick"><b>&gt;</b> web developer · full stack · Mogi Mirim, Brazil</p>
+    <h1 class="name" id="nome" aria-label="Kleber Franzotti"><span>Kleber</span><span>Franzotti</span></h1>
+    <p class="sub">Websites and web systems, from layout to database. I come from electrical work, so I like things that work without shortcuts.</p>
+    <div class="row">
+      <a class="btn" href="#projetos">See projects</a>
+      <a class="btn ghost" href="#contato">Get in touch</a>
+    </div>
+    <p class="ticker" id="ticker">compiling… <b>0</b> lines</p>
+  </div>
+</header>
+
+<main id="content">
+
+<section class="s" id="sobre">
+  <div class="in">
+    <p class="lab">// about</p>
+    <h2>From wires to code</h2>
+    <div class="about">
+      <div>
+        <p>I have worked in electrical maintenance, telecom networks, CNC machining and production lines. Today I am an <strong>Electrical Technician</strong> and, in parallel, a <strong>web developer</strong>, finishing a degree in Systems Analysis and Development at Fatec Mogi Mirim.</p>
+        <p>From electrical work I brought the habit of documenting, testing before switching on and leaving no loose ends. In code, that means server-side validation, automated tests and documentation another person can read.</p>
+        <p>I am looking for a developer position and freelance projects: websites, systems and payment pages for small businesses.</p>
+      </div>
+      <dl class="facts">
+        <dt>focus</dt><dd>Full stack web development</dd>
+        <dt>education</dt><dd>Systems Analysis and Development, Fatec Mogi Mirim (finishing in late 2026) · Electronics Technician, ETEC (2010)</dd>
+        <dt>current</dt><dd>Electrical Technician at Multibioenergia</dd>
+        <dt>languages</dt><dd>Portuguese (native) · English (basic)</dd>
+        <dt>location</dt><dd>Mogi Mirim, São Paulo, Brazil</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="projetos">
+  <div class="in">
+    <p class="lab">// projects</p>
+    <h2>Things that are already running (or almost)</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="top"><span>real project · internship</span><span class="pill on">live</span></div>
+        <h3>Spin Educação</h3>
+        <p>Course website with enrollment and online payment, built from scratch for the company during my internship. It started as a payment landing page and grew into the full site.</p>
+        <ul>
+          <li>PagBank checkout with signed webhook</li>
+          <li>Server-side validation, LGPD (Brazilian GDPR) and anti-bot</li>
+          <li>159 automated tests</li>
+        </ul>
+        <div class="stack">Node.js · Express · Firestore · PagBank · Render</div>
+        <a class="lnk" href="https://spin-educacao.onrender.com" target="_blank" rel="noopener">spin-educacao.onrender.com ↗</a>
+        <span class="note">Free server: it may take about 30 seconds to wake up.</span>
+      </article>
+      <article class="card">
+        <div class="top"><span>Multibioenergia</span><span class="pill">approved</span></div>
+        <h3>NR-12 safe loading dock</h3>
+        <p>Safety system for truck loading: physical barrier, traffic light and siren. The loader operator releases the dock by remote control when loading is done.</p>
+        <ul>
+          <li>Working prototype on Arduino (C++): servo-driven barrier, traffic light, siren and buttons</li>
+          <li>Final version on a PLC, as safety requires</li>
+          <li>Electrical installation and panel assembly</li>
+        </ul>
+        <div class="stack">C++ · Arduino · PLC · NR-12</div>
+        <a class="lnk" href="https://github.com/klebber1/Dock_project" target="_blank" rel="noopener">prototype code ↗</a>
+      </article>
+      <article class="card">
+        <div class="top"><span>this site</span><span class="pill on">you are here</span></div>
+        <h3>This portfolio</h3>
+        <p>Handmade in plain HTML, CSS and JavaScript. No frameworks were harmed in the making of this site.</p>
+        <ul>
+          <li>Canvas animation that respects "reduce motion"</li>
+          <li>Portuguese and English</li>
+          <li>No inline scripts or styles</li>
+        </ul>
+        <div class="stack">HTML · CSS · JavaScript · Render</div>
+      </article>
+    </div>
+    <p class="acad">College projects (Java, Spring and C): library management, time tracking and Spring Security, on <a href="https://github.com/klebber1" target="_blank" rel="noopener">GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="s" id="campo">
+  <div class="in">
+    <p class="lab">// field work</p>
+    <h2>Before code, lots of wire</h2>
+    <div class="case">
+      <div>
+        <span class="tag">in progress</span>
+        <h3>Warehouse lighting: less loss, a third of the cost</h3>
+        <p>The lighting panel was fed by a 6 mm² cable from 250 m away. Voltage drop was over 10% and the cable ran hot. Replacing it with 70 mm² cable on the same route would cost over R$ 80,000.</p>
+        <p>I proposed moving the panel. The new feed is 96 m of 35 mm² cable, at roughly R$ 20,000 to 30,000.</p>
+        <table class="calc">
+          <caption class="small">Relative cable resistance (length ÷ cross-section, lower is better)</caption>
+          <thead><tr><th scope="col">Option</th><th scope="col">Cable</th><th scope="col">L ÷ S</th></tr></thead>
+          <tbody>
+            <tr><td>Before</td><td>250 m · 6 mm²</td><td class="n">41.7</td></tr>
+            <tr><td>R$ 80,000 option</td><td>250 m · 70 mm²</td><td class="n">3.6</td></tr>
+            <tr class="me"><td>Chosen solution</td><td>96 m · 35 mm²</td><td class="n">2.7</td></tr>
+          </tbody>
+        </table>
+        <p>I built the new panel: 10 selector switches and 10 circuits (9 lighting, 1 spare). The work is done in stages, with the wood chip warehouse still running.</p>
+        <p class="small">Other work: control and maintenance of 2 wood chippers, and the whole emergency lighting system of the warehouse.</p>
+      </div>
+      <div class="gal">
+        <figure>
+          <button type="button"><img src="../../assets/img/trabalhos/painel-iluminacao-porta.jpg" alt="Inside of the panel door, with 10 selector switches connected by a tied cable harness" width="750" height="1000" loading="lazy"></button>
+          <figcaption>Lighting panel door: tied harness and ferrule-terminated wires.</figcaption>
+        </figure>
+        <figure>
+          <button type="button"><img src="../../assets/img/trabalhos/painel-iluminacao-frente.jpg" alt="Grey panel on a block wall with 10 black selector switches" width="750" height="1000" loading="lazy"></button>
+          <figcaption>The same panel installed: one switch per circuit.</figcaption>
+        </figure>
+        <figure>
+          <button type="button"><img src="../../assets/img/trabalhos/painel-montagem.jpg" alt="Inside of an electrical panel with orange back plate, wiring ducts, breakers and contactors on rails" width="904" height="1000" loading="lazy"></button>
+          <figcaption>Internal assembly: wiring ducts, rails, breakers and contactors.</figcaption>
+        </figure>
+        <figure>
+          <button type="button"><img src="../../assets/img/trabalhos/quadro-220-440.jpg" alt="Open WEG distribution board with breakers labelled 220 V and 440 V" width="750" height="1000" loading="lazy"></button>
+          <figcaption>Board with labelled 220 V and 440 V circuits.</figcaption>
+        </figure>
+        <figure class="wide">
+          <button type="button"><img src="../../assets/img/trabalhos/tomadas-industriais.jpg" alt="Blue 220 V and red 440 V industrial sockets with voltage labels" width="1000" height="750" loading="lazy"></button>
+          <figcaption>Industrial sockets for 220 V and 440 V, each labelled with its voltage.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="experiencia">
+  <div class="in">
+    <p class="lab">// experience</p>
+    <h2>Where I have been</h2>
+    <ul class="exp">
+      <li class="now"><span class="when">Dec 2025 → now</span><div><h3>Electrical Technician · Multibioenergia</h3><p>Acting as lead for electrical maintenance. I train new team members and handle after-hours emergencies so production does not stop.</p></div></li>
+      <li><span class="when">Dec 2024 → Dec 2025</span><div><h3>Junior Electrician · Multibioenergia</h3><p>After 2 months I became the company's only electrician for a long time. Promoted to technician after 1 year.</p></div></li>
+      <li class="now"><span class="when">2022 → 2026</span><div><h3>Systems Analysis and Development · Fatec Mogi Mirim</h3><p>Finishing in late 2026. During my internship I built the full Spin Educação website, with online payment. Took part in the 2023 programming marathon.</p></div></li>
+      <li><span class="when">Feb 2021 → Oct 2024</span><div><h3>CNC Lathe Operator · Eaton</h3><p>Pilot shaft and main shaft line for truck gearboxes. Measurement with calipers, Renishaw probe, Zeiss machines and profile projector.</p></div></li>
+      <li><span class="when">Jan 2019 → Feb 2021</span><div><h3>Production Assistant · Mars</h3><p>Production line, focused on product quality and safety.</p></div></li>
+      <li><span class="when">May 2017 → Jan 2019</span><div><h3>Self-employed Electrician</h3><p>Residential and commercial installations. Highlight: the complete wiring of a house, from the service entrance to the panel, lighting, outlets and network cabling.</p></div></li>
+      <li><span class="when">Apr 2013 → May 2017</span><div><h3>Network Technician · NET (now Claro)</h3><p>Network installation and maintenance, from the pole to inside the customer's home.</p></div></li>
+      <li><span class="when">Nov 2007 → Jun 2011</span><div><h3>Electrical Assistant · Dominantte</h3><p>Electrical maintenance in print shops and metalworking plants, trusted to handle jobs on my own. Along the way, Electronics Technician at ETEC (2010).</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s" id="habilidades">
+  <div class="in">
+    <p class="lab">// skills</p>
+    <h2>Toolbox</h2>
+    <div class="skills">
+      <div>
+        <h3>web</h3>
+        <ul><li>JavaScript</li><li>TypeScript</li><li>HTML</li><li>CSS</li><li>Node.js</li><li>Express</li><li>Next.js</li><li>React</li><li>PHP</li></ul>
+      </div>
+      <div>
+        <h3>data and languages</h3>
+        <ul><li>PostgreSQL</li><li>Supabase</li><li>Firestore</li><li>MySQL</li><li>Java</li><li>Spring Boot</li><li>C</li><li>C++</li><li>Git</li></ul>
+      </div>
+      <div>
+        <h3>electrical and certifications</h3>
+        <ul><li>Control panels</li><li>Industrial installations</li><li>PLC · NR-12</li><li>Metrology</li><li>NR-10 with SEP</li><li>NR-35</li><li>MEWP (aerial lift)</li></ul>
+        <p class="small">NR-10, NR-35 and MEWP renewed in 2026 (Brazilian safety standards).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="cta" id="contato">
+  <div class="in">
+    <p class="lab">// contact</p>
+    <h2>Got a project? I've got coffee.</h2>
+    <p>For freelance work or a developer role. Reach me by email or on LinkedIn.</p>
+    <div class="row">
+      <a class="btn" href="https://www.linkedin.com/in/kleber-franzotti-das-neves-122060149" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn ghost" href="https://github.com/klebber1" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <ul class="contacts">
+      <li><span>email</span><a href="mailto:kleberfronsnows@gmail.com">kleberfronsnows@gmail.com</a><button class="copy" type="button" data-copy="kleberfronsnows@gmail.com">copy</button></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <span>© 2026 Kleber Franzotti</span>
+    <span>Plain HTML, CSS and JS · no cookies · hosted on Render</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged photo" hidden>
+  <button class="x" type="button" aria-label="Close">×</button>
+  <div><img alt=""><p></p></div>
+</div>
+</body>
+</html>

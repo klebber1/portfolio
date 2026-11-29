@@ -1,18 +1,29 @@
 # Portfólio · Kleber Franzotti
 
 Site pessoal em HTML, CSS e JavaScript puros, em português (`/`) e inglês (`/en/`).
+A página principal é uma IHM (tela de tubo num galpão). Há também uma versão simples, em lista (`/simples/` e `/en/simples/`).
 Requisitos completos no documento "Portfólio Kleber: conteúdo e requisitos".
 
 ## Estrutura
 
 ```
-index.html            página em português
-en/index.html         página em inglês
-assets/css/style.css  todos os estilos (cores no bloco :root)
-assets/js/main.js     animação do topo, menu, fotos, botões de copiar
-assets/img/           favicon e fotos de trabalho (já otimizadas)
-render.yaml           configuração do Render (site estático + cabeçalhos de segurança)
+index.html                IHM em português (gerada por tools/gen_ihm.py)
+en/index.html             IHM em inglês (gerada por tools/gen_ihm.py)
+simples/index.html        versão simples em português
+en/simples/index.html     versão simples em inglês
+assets/css/ihm.css        estilos da IHM
+assets/css/style.css      estilos da versão simples
+assets/js/ihm.js          lógica da IHM (telas, botões, cena e faíscas)
+assets/js/ihm-pt.js       textos da IHM em português
+assets/js/ihm-en.js       textos da IHM em inglês
+assets/js/main.js         versão simples: animação do topo, menu, fotos, copiar
+assets/img/fundo/         fundo do galpão (computador e celular, geradas por IA)
+assets/img/trabalhos/     fotos de trabalho
+render.yaml               configuração do Render (site estático + cabeçalhos de segurança)
 ```
+
+Para mudar a moldura da IHM (botões, rótulos), edite `tools/gen_ihm.py` e rode `python3 tools/gen_ihm.py` na raiz.
+Para mudar o texto das telas, edite `assets/js/ihm-pt.js` e `assets/js/ihm-en.js`.
 
 ## Como ver no computador
 

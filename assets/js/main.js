@@ -18,7 +18,7 @@
      linhas acendem. Com "reduzir movimento", desenha uma vez e para.
      ------------------------------------------------------------------ */
   var CODE = [
-    "const dev = { nome: 'Kleber', nivel: 'junior' };",
+    "const dev = { nome: 'Kleber', cargo: 'desenvolvedor' };",
     "app.get('/projetos', listar);",
     "if (!pagamento.ok) throw new Erro('PagBank');",
     "await supabase.from('lojas').select('*');",
