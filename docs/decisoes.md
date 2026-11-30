@@ -89,3 +89,15 @@ Retirados da lista de habilidades (IHM e versão simples, PT e EN) a pedido do K
 O site passa a ser `https://kleberfranzotti.com` (registrado na Hostinger, apontado para o Render). Canonical, `og:url`, `og:image`, `hreflang`, `sitemap.xml` e a imagem de prévia do link usam esse endereço.
 **Por quê sem www:** endereço mais curto para falar, digitar e pôr no currículo. O `www` continua funcionando, mas redireciona para o endereço sem www, para os buscadores verem um endereço só.
 **Custo aceito:** o endereço antigo (`kleber-franzotti.onrender.com`) continua abrindo o site; o canonical avisa os buscadores de que o oficial é o domínio próprio. A imagem de prévia ganhou `?v=2`, porque o LinkedIn e o WhatsApp guardam a antiga por dias.
+
+## 19. Alarme de café vazio (30/11/2026)
+
+O café da IHM agora desce até 0% (antes parava em 18%). Em 0% aparece o alarme `ALM 04 · café esgotado`, com o rótulo em vermelho piscando devagar, a lâmpada ALM piscando e o número do medidor em vermelho. O botão REABASTECER CAFÉ volta tudo ao normal.
+**Por quê:** pedido do Kleber, para a piada do café ter um final.
+**Regras:** é discreto de propósito. Não toca som, não cobre a tela e não trava nenhum botão. Com "reduzir movimento" ligado no sistema, nada pisca e fica só o vermelho. A emergência continua com prioridade sobre o alarme de café.
+
+## 20. Novas seções do manual de instruções (30/11/2026)
+
+Tela 06, em PT e EN: condições ideais de operação, ponto forte de fábrica, limitações conhecidas, frase de fábrica e histórico de versões. Os textos são os que o Kleber aprovou na entrevista do manual, sem acréscimos.
+**Por quê:** a frase de fábrica ("Se está funcionando, não mexe.") fica logo depois da limitação "precisa saber como funciona", porque uma brinca com a outra.
+**Cuidados:** as condições ideais não citam trabalhar sozinho nem à noite, a pedido do Kleber. No histórico de versões, ADS aparece como "concluindo", porque o curso ainda não terminou.

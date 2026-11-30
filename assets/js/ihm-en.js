@@ -23,6 +23,7 @@ window.IHM = {
     more: '▼ scroll for more',
     almStop: '<b>ALM 01</b> · emergency stop pressed · operator on the way',
     almCafe: '<b>ALM 03</b> · coffee level low · press REFILL COFFEE on the panel',
+    almCafe0: '<b>ALM 04</b> · coffee tank empty · operator in power-saving mode',
     almOk: '<b>OK</b> · no active alarms · last-minute requests: none detected',
     almLang: '<b>INFO</b> · versão em português: carregando…',
     egg: {
@@ -227,8 +228,27 @@ window.IHM = {
           '<div><b>Communication</b><span>In person is the preferred channel. Last-minute changes are not supported by the manufacturer.</span></div>' +
           '<div><b>Stuck?</b><span>Switches tasks or plays a game. Sometimes the solution comes back with it.</span></div>' +
           '<div><b>Warranty</b><span>Agreed deadline, everything documented, questions answered.*</span></div>' +
+          '<div><b>Ideal operating conditions</b><span>Performs best with focus and few interruptions. Soundtrack required.</span></div>' +
+          '<div><b>Factory strength</b><span>If it broke and it has wires, they call me.</span></div>' +
         '</div>' +
-        '<p class="nota mt">* valid for the original scope.</p>'
+        '<p class="nota mt">* valid for the original scope.</p>' +
+        /* Limitações: a frase de fábrica vem logo depois da curiosidade, de propósito (uma contradiz a outra) */
+        '<h3 class="mh">Known limitations</h3>' +
+        '<ul class="lim">' +
+          '<li>When switched on in the morning, runs in power-saving mode: little conversation until the first coffee.</li>' +
+          '<li>Knowing that it works is not enough: needs to know how it works, even when nobody asked.</li>' +
+        '</ul>' +
+        '<p class="frase"><small>factory motto</small>“If it works, don’t touch it.”</p>' +
+        /* Histórico de versões: marcos pessoais, do mais recente para o mais antigo (mesma tabela da tela 04) */
+        '<h3 class="mh">Version history</h3>' +
+        '<table class="hist">' +
+          '<tbody>' +
+            '<tr class="now"><td>2026</td><td>Finishing Systems Analysis and Development at Fatec Mogi Mirim.</td></tr>' +
+            '<tr><td>Feb 2025</td><td>Son was born.</td></tr>' +
+            '<tr><td>Jan 24, 2024</td><td>Civil marriage.</td></tr>' +
+            '<tr><td>2012</td><td>Moved from São Paulo to Mogi Mirim.</td></tr>' +
+          '</tbody>' +
+        '</table>'
       );
     }],
 
