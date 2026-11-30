@@ -1,0 +1,65 @@
+# Registro de decisões
+
+Decisões que moldaram o site, com o motivo de cada uma. A mais nova fica embaixo.
+Os requisitos citados (RF, RNF, RN) estão no documento "Portfólio Kleber: conteúdo e requisitos".
+
+## 1. Foco em desenvolvimento web (29/11/2026)
+
+O site apresenta um **desenvolvedor web**. Elétrica e eletrônica aparecem como experiência e base técnica, não como título.
+Sistemas embarcados ficaram de fora por enquanto, porque ainda não há um projeto publicado que mostre isso.
+O cargo aparece só como "desenvolvedor", sem nível (RN-01).
+
+## 2. HTML, CSS e JavaScript puros, sem build (29/11/2026)
+
+**Por quê:** é um site estático de poucas páginas. Framework traria dependências para manter e um passo de build para quebrar, sem ganho para o visitante.
+**Custo aceito:** os textos da IHM existem em dois arquivos (PT e EN) que precisam ser mudados juntos.
+
+## 3. Render Static Site com Blueprint (29/11/2026)
+
+**Por quê:** grátis, publica sozinho a cada push na `main`, e o `render.yaml` deixa a configuração (inclusive os cabeçalhos de segurança) versionada no repositório.
+**Custo aceito:** o endereço é um subdomínio do Render por enquanto. Domínio próprio fica para depois.
+
+## 4. Português e inglês em pastas separadas (29/11/2026)
+
+`/` para português e `/en/` para inglês, cada uma com HTML próprio. É mais simples que trocar o texto por JavaScript e funciona melhor para buscadores.
+
+## 5. Política de segurança sem `'unsafe-inline'` (29/11/2026)
+
+Nenhum script ou estilo dentro do HTML (RNF-SEG-01). Ajustes que o JavaScript precisa fazer em tempo real (tamanho do painel, posição da foto) usam o CSSOM, que a política permite.
+Sem formulário, sem cookies e sem analytics (RNF-LEG-01): o contato é por link direto.
+
+## 6. Página principal como IHM (29/11/2026)
+
+Foram testados vários conceitos: osciloscópio, "compilando" (código caindo), jogo de estratégia e nove modelos de IHM.
+A escolha final foi uma IHM de tela de tubo, preta com verde-água, com botões de painel, chave seletora de idioma, potenciômetro de tamanho de texto e botão de emergência, sobre a foto de um galpão com faíscas de solda.
+**Por quê:** é a interface que o Kleber usa no trabalho de verdade, então o conceito conta a história dele sem precisar de texto.
+**Custo aceito:** uma página assim é menos direta para quem só quer ler. Por isso existe a versão simples.
+
+## 7. Versão simples em lista (29/11/2026)
+
+`/simples/` e `/en/simples/` têm todo o conteúdo em texto corrido, no mesmo visual escuro. Atende quem está sem JavaScript, quem usa leitor de tela e o recrutador com pressa.
+
+## 8. Moldura da IHM gerada por script (29/11/2026)
+
+O HTML da IHM em PT e EN é gerado por `tools/gen_ihm.py` a partir de um só modelo, para que os dois idiomas nunca fiquem com botões diferentes.
+
+## 9. Fontes: Space Grotesk, IBM Plex Sans e IBM Plex Mono (29/11/2026)
+
+Escolhidas numa comparação lado a lado ("opção 2, Técnica"): títulos com personalidade, texto fácil de ler e uma mono para os detalhes de painel.
+
+## 10. Fundo gerado por IA (29/11/2026)
+
+O galpão foi gerado por IA (Microsoft Designer no computador, Gemini no celular). As faíscas e a luz giratória são desenhadas por cima, em código, nas posições da solda e do giroflex na imagem.
+**Limite conhecido:** na imagem do celular, o braço do robô está cortado na própria borda da imagem.
+
+## 11. Sem foto de perfil por enquanto (29/11/2026)
+
+Na prévia com as fotos disponíveis, o resultado não agradou. Decidido ficar sem foto em vez de usar uma foto fraca. Pode entrar depois, com uma foto nova.
+
+## 12. Versão nos links de CSS e JS (30/11/2026)
+
+O Render guarda `/assets/` no navegador por 7 dias. Para a mudança aparecer na hora, cada alteração de CSS ou JS aumenta o `?v=N` nos links.
+
+## 13. Nome completo no site (30/11/2026)
+
+"Kleber Franzotti das Neves", com o sobrenome sempre numa linha só.

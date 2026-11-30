@@ -1,8 +1,57 @@
 # Portfólio · Kleber Franzotti das Neves
 
-Site pessoal em HTML, CSS e JavaScript puros, em português (`/`) e inglês (`/en/`).
-A página principal é uma IHM (tela de tubo num galpão). Há também uma versão simples, em lista (`/simples/` e `/en/simples/`).
-Requisitos completos no documento "Portfólio Kleber: conteúdo e requisitos".
+Site pessoal de portfólio, feito com HTML, CSS e JavaScript puros, sem framework e sem etapa de build.
+A página principal imita uma **IHM industrial** (Interface Homem-Máquina): uma tela de tubo com botões físicos, num galpão escuro com faíscas de solda. Cada botão abre uma "tela" com uma parte do portfólio.
+
+- **No ar:** https://kleber-franzotti.onrender.com (português) · https://kleber-franzotti.onrender.com/en/ (inglês)
+- **Versão simples, em lista:** `/simples/` e `/en/simples/` (para quem prefere ler sem a IHM, ou está sem JavaScript)
+
+> **In English:** personal portfolio of Kleber Franzotti das Neves, web developer. Plain HTML/CSS/JS, no build step, hosted as a Render static site. The home page is an interactive HMI (industrial control screen); a plain list version lives at `/en/simples/`.
+
+## Por que uma IHM
+
+Antes de programar, trabalhei com elétrica, eletrônica e chão de fábrica (painéis, comandos, tornos CNC). Uma IHM é o tipo de tela que eu uso no trabalho para operar máquinas. O site usa essa linguagem para mostrar as duas coisas de uma vez: o desenvolvedor web e a base técnica que vem antes dele.
+
+## O que a IHM tem
+
+| Comando | O que faz |
+|---|---|
+| Teclas de tela (0 a 7) | Início, Sobre, Projetos, Em campo, Histórico, Habilidades, Manual, Contato |
+| Toque na tela | Os botões dentro da tela também navegam |
+| Chave seletora | Troca entre português e inglês |
+| Potenciômetro | Tamanho do texto: 90%, 100% ou 115% |
+| Botão de emergência | Abre direto o contato |
+| ⊖ afastar / ⊕ aproximar | No computador, mostra o painel de perto ou o galpão inteiro |
+
+Teclado: `0` a `7` trocam de tela, `Esc` volta ao início, qualquer tecla pula a animação de partida.
+
+## Tecnologias e decisões
+
+- **HTML, CSS e JavaScript puros.** Um portfólio estático não precisa de framework; sem dependências, não há nada para atualizar nem quebrar. O único passo "gerado" é a moldura da IHM, montada por um script Python (`tools/gen_ihm.py`) para que as versões PT e EN não fiquem diferentes uma da outra.
+- **Render Static Site** (plano grátis), configurado por `render.yaml` (Blueprint). Cada push na `main` publica o site.
+- **Dois idiomas** em pastas separadas (`/` e `/en/`), com `hreflang` nas páginas.
+- **Fontes:** Space Grotesk (títulos), IBM Plex Sans (texto) e IBM Plex Mono (detalhes técnicos), pelo Google Fonts.
+- **Imagens de fundo geradas por IA** (Microsoft Designer no computador, Gemini no celular), com ajustes de recorte. As fotos de trabalho em `assets/img/trabalhos/` são reais, de serviços que eu fiz.
+
+## Segurança
+
+O `render.yaml` envia estes cabeçalhos em todas as páginas:
+
+- `Content-Security-Policy` sem `'unsafe-inline'`: só roda script e estilo vindos de arquivos do próprio site (e o CSS do Google Fonts). Por isso **não existe `<script>` nem `style=""` dentro dos HTML**; o que o JavaScript precisa ajustar (posição, largura) é feito pelo CSSOM.
+- `connect-src 'none'` e `form-action 'none'`: o site não faz requisições nem envia formulários.
+- `frame-ancestors 'none'`: ninguém pode colocar o site dentro de um iframe.
+- `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy` (câmera, microfone e localização desligados).
+
+Privacidade: o site não usa cookies, formulário, analytics nem rastreamento. A única chamada para fora é o carregamento das fontes no Google Fonts.
+
+## Acessibilidade
+
+- Quem tem "reduzir movimento" ligado no sistema não vê a animação de partida nem as faíscas.
+- Os controles da IHM são botões de verdade, com `aria-label`, e funcionam pelo teclado.
+- Sem JavaScript, a página mostra um aviso com link para a versão simples.
+- A versão simples (`/simples/`) tem todo o conteúdo em texto corrido.
+
+Testado em 11 larguras de tela, de 320 px a 2560 px, sem rolagem lateral. Não há testes automatizados no repositório.
 
 ## Estrutura
 
@@ -13,35 +62,49 @@ simples/index.html        versão simples em português
 en/simples/index.html     versão simples em inglês
 assets/css/ihm.css        estilos da IHM
 assets/css/style.css      estilos da versão simples
-assets/js/ihm.js          lógica da IHM (telas, botões, cena e faíscas)
-assets/js/ihm-pt.js       textos da IHM em português
-assets/js/ihm-en.js       textos da IHM em inglês
-assets/js/main.js         versão simples: animação do topo, menu, fotos, copiar
-assets/img/fundo/         fundo do galpão (computador e celular, geradas por IA)
+assets/js/ihm.js          lógica da IHM: telas, botões, partida, cena e faíscas
+assets/js/ihm-pt.js       textos das telas em português
+assets/js/ihm-en.js       textos das telas em inglês
+assets/js/main.js         versão simples: animação do topo, menu, fotos, copiar e-mail
+assets/img/fundo/         fundo do galpão (computador e celular)
 assets/img/trabalhos/     fotos de trabalho
-render.yaml               configuração do Render (site estático + cabeçalhos de segurança)
+tools/gen_ihm.py          gera os dois index.html da IHM
+render.yaml               configuração do Render e cabeçalhos de segurança
+docs/decisoes.md          registro das decisões do projeto
 ```
 
-Para mudar a moldura da IHM (botões, rótulos), edite `tools/gen_ihm.py` e rode `python3 tools/gen_ihm.py` na raiz.
-Para mudar o texto das telas, edite `assets/js/ihm-pt.js` e `assets/js/ihm-en.js`.
+## Como rodar no computador
 
-## Como ver no computador
-
-Abra a pasta no VS Code e use a extensão Live Server, ou rode:
+Não precisa instalar nada além de um servidor estático. Na raiz do repositório:
 
 ```
 npx serve .
 ```
 
-## Como publicar no Render (uma vez)
-
-1. Crie um repositório no GitHub (ex.: `portfolio`) e envie estes arquivos.
-2. No Render: **New → Blueprint**, escolha o repositório. O `render.yaml` cria o site sozinho.
-3. Cada push na `main` atualiza o site.
+ou abra a pasta no VS Code e use a extensão Live Server.
+Abrir o `index.html` direto pelo explorador de arquivos também funciona, mas sem os cabeçalhos de segurança, que só o Render envia.
 
 ## Como editar
 
-- Textos: direto no `index.html` (PT) e `en/index.html` (EN). Mude os dois.
-- Cores: bloco `:root` no começo do `style.css`.
-- Fotos novas: coloque em `assets/img/trabalhos/` com no máximo 1000 px no lado maior.
-- Nada de `<script>` ou `style=""` dentro do HTML: a política de segurança bloqueia (RNF-SEG-01).
+- **Texto das telas da IHM:** `assets/js/ihm-pt.js` e `assets/js/ihm-en.js`. Mude os dois.
+- **Moldura da IHM** (botões, rótulos, títulos da página): edite `tools/gen_ihm.py` e rode `python3 tools/gen_ihm.py` na raiz. Não edite os `index.html` da IHM à mão, porque o script sobrescreve.
+- **Versão simples:** direto em `simples/index.html` e `en/simples/index.html`.
+- **Fotos novas:** em `assets/img/trabalhos/`, com no máximo 1000 px no lado maior.
+- **Cache:** o Render guarda os arquivos de `/assets/` no navegador por 7 dias. Ao mudar qualquer CSS ou JS, aumente o número em `?v=N` nos links (em `tools/gen_ihm.py` e nas duas páginas simples), senão quem já visitou continua vendo a versão antiga.
+
+## Como publicar
+
+O site já está ligado ao Render: cada push na `main` publica sozinho.
+Para montar do zero em outra conta: no Render, **New → Blueprint**, escolha este repositório e o `render.yaml` cria o site.
+
+## Limitações conhecidas
+
+- No celular, a imagem vertical do fundo tem o braço do robô cortado na própria borda da imagem. Só uma nova imagem resolve.
+- As telas de detalhe de projeto ainda levam para a versão simples; páginas próprias por projeto estão nos planos.
+- O site está no subdomínio grátis do Render, que pode demorar alguns segundos para abrir depois de um tempo parado. Domínio próprio fica para depois.
+
+## Contato
+
+- LinkedIn: https://www.linkedin.com/in/kleber-franzotti-das-neves-122060149
+- GitHub: https://github.com/klebber1
+- E-mail: está no site, na tela Contato.

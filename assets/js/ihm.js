@@ -1,238 +1,524 @@
-/*
-  Portfólio Kleber Franzotti das Neves · lógica da IHM (PT e EN)
-  O texto de cada idioma fica em ihm-pt.js / ihm-en.js (window.IHM).
-  Requisitos: RF-01 (telas Início, Sobre, Projetos, Em campo, Histórico,
-  Habilidades, Manual, Contato), RF-03 (troca PT | EN pela chave de idioma),
-  RF-06 (IHM em tela de tubo), RNF-SEG-01 (sem script dentro do HTML;
-  nenhum style="" em HTML gerado: larguras são aplicadas pelo CSSOM),
-  RNF-ACE (prefers-reduced-motion desliga animações e faíscas).
-*/
+/* =====================================================================
+   Portfólio Kleber Franzotti das Neves · lógica da IHM (PT e EN)
+
+   O que este arquivo faz, na ordem em que aparece:
+     1. Prepara o básico (textos do idioma, atalhos, "reduzir movimento").
+     2. Monta a tela inicial (Início), que tem o medidor de café.
+     3. Cria as teclas da moldura (0 a 7) e a troca de telas.
+     4. Liga os controles do painel: toque na tela, voltar, emergência,
+        chave de idioma, potenciômetro de texto e teclado.
+     5. Relógio da barra de status e o café que vai acabando.
+     6. Configuração escondida: segurar o relógio por 10 s.
+     7. Partida do sistema (a animação de "ligar o tubo").
+     8. Cena de fundo: posiciona a foto do galpão.
+     9. Tamanho do painel no computador (de perto ou de longe).
+    10. Faíscas da solda, desenhadas num <canvas>.
+
+   De onde vêm os textos: ihm-pt.js ou ihm-en.js (carregado antes deste)
+   cria o objeto window.IHM com três partes:
+     T   = textos soltos (títulos, alarmes, rótulos)
+     NAV = lista das telas: [id, rótulo curto, rótulo longo opcional]
+     S   = telas: S[id] = [título da barra, função que devolve o HTML]
+
+   Requisitos: RF-01 (telas Início, Sobre, Projetos, Em campo, Histórico,
+   Habilidades, Manual, Contato), RF-03 (troca PT | EN pela chave de idioma),
+   RF-06 (IHM em tela de tubo), RNF-SEG-01 (sem script dentro do HTML;
+   nenhum style="" em HTML gerado: larguras e posições são aplicadas pelo
+   CSSOM, que a política de segurança permite), RNF-ACE (com "reduzir
+   movimento" ligado no sistema, não há animação de partida nem faíscas).
+   ===================================================================== */
 (function () {
   'use strict';
+
+  /* =================================================================
+     1. Básico
+     ================================================================= */
+
+  /* Sem o arquivo de textos não há o que mostrar: para aqui.
+     (O HTML já tem um aviso <noscript> e o link para a versão simples.) */
   var C = window.IHM;
   if (!C) return;
   var T = C.T, S = C.S, NAV = C.NAV;
+
+  /* Caminho até a raiz do site: '' em português, '../' em inglês (/en/).
+     Vem do atributo data-base da tag <html>, escrito pelo gen_ihm.py. */
   var BASE = document.documentElement.getAttribute('data-base') || '';
+
+  /* true quando o visitante pediu ao sistema para reduzir movimento */
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* atalho: $('id') em vez de document.getElementById('id') */
   var $ = function (id) { return document.getElementById(id); };
 
-  /* ---------- tela inicial (montada aqui porque mostra o nível de café) ---------- */
-  var cafe = 87;
+  /* Estado geral da IHM */
+  var cur = 'home';      /* id da tela que está aparecendo agora */
+  var cafe = 87;         /* nível de café em %: só uma brincadeira */
+  var gamer = false;     /* true enquanto o modo escondido (item 6) está ligado */
+  var booted = false;    /* true depois que a animação de partida termina */
+
+  /* =================================================================
+     2. Tela inicial
+     Fica aqui, e não em ihm-pt.js/ihm-en.js, porque precisa do nível
+     de café, que muda o tempo todo.
+     ================================================================= */
+
+  /* Medidor de café. É um botão: tocar nele "reabastece" para 100%. */
   function cafeTile() {
-    return '<button type="button" class="tile' + (cafe < 25 ? ' low' : '') + '" id="tcafe" data-cafe="1" aria-label="' + T.cafeAria + '"><small>' + T.cafe + '</small><strong>' + cafe + '<em>%</em></strong><span class="m"><i></i></span><span class="hint">' + T.cafeHint + '</span></button>';
+    return '<button type="button" class="tile' + (cafe < 25 ? ' low' : '') + '" id="tcafe" data-cafe="1" aria-label="' + T.cafeAria + '">' +
+      '<small>' + T.cafe + '</small>' +
+      '<strong>' + cafe + '<em>%</em></strong>' +
+      '<span class="m"><i></i></span>' +             /* barra; a largura é ajustada em paintCafe() */
+      '<span class="hint">' + T.cafeHint + '</span>' +
+      '</button>';
   }
+
+  /* Botões de toque dentro da tela, um para cada tela menos o Início.
+     O número mostrado é o mesmo da tecla da moldura (1 a 7). */
   function touch() {
-    return '<div class="touch">' + NAV.slice(1).map(function (n, i) { return '<button type="button" data-s="' + n[0] + '"><b>' + (i + 1) + '</b>' + (n[2] || n[1]) + '</button>'; }).join('') + '</div>';
+    return '<div class="touch">' + NAV.slice(1).map(function (n, i) {
+      return '<button type="button" data-s="' + n[0] + '"><b>' + (i + 1) + '</b>' + (n[2] || n[1]) + '</button>';
+    }).join('') + '</div>';
   }
+
   S.home = [T.homeTitle, function () {
-    return '<p class="k">' + T.homeKick + '</p><h1>Kleber<br><span>Franzotti das Neves</span></h1><p class="role">' + T.role + '</p>' +
-      '<div class="tiles">' + T.tiles.map(function (x) { return '<div class="tile"><small>' + x[0] + '</small><strong>' + x[1] + '</strong></div>'; }).join('') + cafeTile() + '</div>' +
-      touch() + '<p class="avail">' + T.avail + '</p><p class="hintk">' + T.homeHint + '</p>';
+    return '<p class="k">' + T.homeKick + '</p>' +
+      '<h1>Kleber<br><span>Franzotti das Neves</span></h1>' +   /* sobrenome num <span> para não quebrar no meio */
+      '<p class="role">' + T.role + '</p>' +
+      '<div class="tiles">' +
+        T.tiles.map(function (x) { return '<div class="tile"><small>' + x[0] + '</small><strong>' + x[1] + '</strong></div>'; }).join('') +
+        cafeTile() +
+      '</div>' +
+      touch() +
+      '<p class="avail">' + T.avail + '</p>' +
+      '<p class="hintk">' + T.homeHint + '</p>';
   }];
 
-  /* ---------- teclas da moldura ---------- */
-  var view = $('view'), t = $('t'), back = $('back'), alm = $('alm'), py = $('py'), pr = $('pr'), estop = $('estop');
+  /* =================================================================
+     3. Teclas da moldura e troca de telas
+     ================================================================= */
+
+  /* Elementos fixos da IHM (todos existem no HTML gerado por gen_ihm.py) */
+  var view = $('view');      /* área de conteúdo da tela */
+  var t = $('t');            /* título na barra de status */
+  var back = $('back');      /* botão "◂ início" na barra de status */
+  var alm = $('alm');        /* linha de alarme, embaixo da tela */
+  var py = $('py');          /* lâmpada piloto amarela (café baixo) */
+  var pr = $('pr');          /* lâmpada piloto vermelha (emergência) */
+  var estop = $('estop');    /* botão de emergência */
+
+  /* Cria uma tecla para cada tela: 0 a 3 à esquerda do tubo, 4 a 7 à direita */
   var keys = [];
   NAV.forEach(function (n, i) {
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'pb'; b.setAttribute('data-s', n[0]); b.setAttribute('aria-label', n[2] || n[1]);
+    b.type = 'button';
+    b.className = 'pb';
+    b.setAttribute('data-s', n[0]);
+    b.setAttribute('aria-label', n[2] || n[1]);
     b.innerHTML = '<span class="col"><span class="cap">' + i + '</span></span><span class="lb">' + n[1] + '</span>';
-    (i < 4 ? $('skl') : $('skr')).appendChild(b); keys.push(b);
+    (i < 4 ? $('skl') : $('skr')).appendChild(b);
+    keys.push(b);
   });
 
-  var cur = 'home';
+  /* Mostra a tela k. Todo o resto (teclas acesas, lâmpadas, alarme)
+     é atualizado a partir daqui, para nunca ficar fora de sincronia. */
   function show(k) {
-    if (!S[k]) return;
-    if (k !== 'gamer' && k !== 'cfg' && typeof gamer !== 'undefined' && gamer) setGamer(false);
+    if (!S[k]) return;                                   /* tela que não existe: ignora */
+    if (k !== 'gamer' && k !== 'cfg' && gamer) setGamer(false);   /* sair do modo escondido ao ir para outra tela */
     cur = k;
     t.textContent = S[k][0];
-    view.innerHTML = S[k][1](BASE);
+    view.innerHTML = S[k][1](BASE);                      /* BASE serve para os links de imagem nas telas */
     view.scrollTop = 0;
+
+    /* Reinicia a animação de troca de tela: tira a classe, força o
+       navegador a recalcular (offsetWidth) e põe de novo. */
     if (!reduce) { view.classList.remove('swap'); void view.offsetWidth; view.classList.add('swap'); }
+
     keys.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-s') === k); });
     back.hidden = k === 'home';
-    pr.classList.toggle('on', k === 'estop');
-    estop.classList.toggle('latched', k === 'estop');
-    paintCafe(); setAlm();
+    pr.classList.toggle('on', k === 'estop');            /* lâmpada vermelha acesa na emergência */
+    estop.classList.toggle('latched', k === 'estop');    /* botão fica "travado" afundado */
+    paintCafe();
+    setAlm();
   }
+
+  /* Escolhe a mensagem da linha de alarme. A ordem é a prioridade:
+     emergência > modo escondido > café baixo > tudo certo. */
   function setAlm() {
     if (cur === 'estop') { alm.className = 'alm'; alm.innerHTML = T.almStop; return; }
-    if (typeof gamer !== 'undefined' && gamer) { alm.className = 'alm'; alm.innerHTML = T.egg.alm; return; }
+    if (gamer) { alm.className = 'alm'; alm.innerHTML = T.egg.alm; return; }
     if (cafe < 25) { alm.className = 'alm'; alm.innerHTML = T.almCafe; }
     else { alm.className = 'alm ok'; alm.innerHTML = T.almOk; }
   }
-  function press(b, k) { b.classList.add('down'); setTimeout(function () { b.classList.remove('down'); }, 120); show(k); }
+
+  /* Usado pelo teclado: afunda a tecla por 120 ms, para o visitante ver
+     qual botão do painel corresponde à tecla que apertou. */
+  function press(b, k) {
+    b.classList.add('down');
+    setTimeout(function () { b.classList.remove('down'); }, 120);
+    show(k);
+  }
   keys.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-s')); }); });
 
-  /* toque na tela */
+  /* =================================================================
+     4. Controles do painel
+     ================================================================= */
+
+  /* Toque na tela. Um único "ouvinte" na área de conteúdo serve para
+     todos os botões que aparecem lá dentro, mesmo os criados depois. */
   view.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-s]'); if (b) { show(b.getAttribute('data-s')); return; }
-    if (e.target.closest('[data-cafe]')) { cafe = 100; paintCafe(); setAlm(); }
+    var b = e.target.closest('[data-s]');
+    if (b) { show(b.getAttribute('data-s')); return; }                  /* botão que leva a outra tela */
+    if (e.target.closest('[data-cafe]')) { cafe = 100; paintCafe(); setAlm(); }   /* reabastecer café */
   });
   back.addEventListener('click', function () { show('home'); });
+
+  /* Emergência: aperta para abrir a tela de contato urgente, aperta de novo para voltar */
   estop.addEventListener('click', function () { show(cur === 'estop' ? 'home' : 'estop'); });
 
-  /* chave de idioma: gira e abre a outra versão */
+  /* Chave seletora de idioma: gira, avisa no alarme e abre a outra versão.
+     A espera de 450 ms é só para dar tempo de ver a chave girar. */
   var sel = $('sel');
   sel.addEventListener('click', function () {
-    sel.style.setProperty('--a', T.lang === 'pt' ? '40deg' : '-40deg');
-    $('pt').classList.toggle('on', T.lang !== 'pt'); $('en').classList.toggle('on', T.lang === 'pt');
-    alm.className = 'alm'; alm.innerHTML = T.almLang;
+    sel.style.setProperty('--a', T.lang === 'pt' ? '40deg' : '-40deg');   /* --a = ângulo do manípulo, usado no CSS */
+    $('pt').classList.toggle('on', T.lang !== 'pt');
+    $('en').classList.toggle('on', T.lang === 'pt');
+    alm.className = 'alm';
+    alm.innerHTML = T.almLang;
     setTimeout(function () { location.href = T.otherLang; }, reduce ? 0 : 450);
   });
-  sel.style.setProperty('--a', T.lang === 'pt' ? '-40deg' : '40deg');
+  sel.style.setProperty('--a', T.lang === 'pt' ? '-40deg' : '40deg');     /* posição inicial: idioma atual */
 
-  /* potenciômetro: tamanho do texto */
-  var pot = $('pot'), Z = [['z-s', '-120deg', '90%'], ['', '0deg', '100%'], ['z-l', '120deg', '115%']], zi = 1;
+  /* Potenciômetro: cada clique passa para o próximo tamanho de texto.
+     Cada posição: [classe CSS na tela, ângulo do manípulo, valor falado ao leitor de tela] */
+  var pot = $('pot');
+  var Z = [['z-s', '-120deg', '90%'], ['', '0deg', '100%'], ['z-l', '120deg', '115%']];
+  var zi = 1;                                            /* começa em 100% */
   pot.style.setProperty('--a', '0deg');
   pot.addEventListener('click', function () {
-    zi = (zi + 1) % 3; view.classList.remove('z-s', 'z-l'); if (Z[zi][0]) view.classList.add(Z[zi][0]);
-    pot.style.setProperty('--a', Z[zi][1]); pot.setAttribute('aria-label', T.potAria.replace('%s', Z[zi][2]));
-    for (var j = 0; j < 3; j++) $('z' + j).classList.toggle('on', j === zi);
+    zi = (zi + 1) % 3;                                   /* 90 → 100 → 115 → 90 ... */
+    view.classList.remove('z-s', 'z-l');
+    if (Z[zi][0]) view.classList.add(Z[zi][0]);
+    pot.style.setProperty('--a', Z[zi][1]);
+    pot.setAttribute('aria-label', T.potAria.replace('%s', Z[zi][2]));
+    for (var j = 0; j < 3; j++) $('z' + j).classList.toggle('on', j === zi);   /* acende o número da escala */
   });
 
+  /* Teclado: 0 a 7 trocam de tela, Esc volta ao início.
+     Durante a animação de partida, qualquer tecla pula a animação. */
   var order = NAV.map(function (n) { return n[0]; });
   document.addEventListener('keydown', function (e) {
     if (!booted) { endBoot(); return; }
-    if (e.target.closest && e.target.closest('input, textarea')) return;
+    if (e.target.closest && e.target.closest('input, textarea')) return;   /* não atrapalhar quem estiver digitando */
     var n = '01234567'.indexOf(e.key);
-    if (n >= 0 && !e.ctrlKey && !e.metaKey && !e.altKey) { press(keys[n], order[n]); }
+    if (n >= 0 && !e.ctrlKey && !e.metaKey && !e.altKey) { press(keys[n], order[n]); }   /* Ctrl+1 etc. ficam com o navegador */
     else if (e.key === 'Escape') { press(keys[0], 'home'); }
   });
 
-  /* relógio e café */
+  /* =================================================================
+     5. Relógio e café
+     ================================================================= */
+
+  /* Relógio da barra de status, no formato do idioma (pt-BR ou en-US).
+     Atualiza a cada 10 s: só mostra horas e minutos. */
   function clk() { $('clk').textContent = new Date().toLocaleTimeString(T.locale, { hour: '2-digit', minute: '2-digit' }); }
-  clk(); setInterval(clk, 10000);
+  clk();
+  setInterval(clk, 10000);
+
+  /* Atualiza tudo o que mostra o café: lâmpada amarela e medidor (se a tela inicial estiver aberta) */
   function paintCafe() {
     py.classList.toggle('on', cafe < 25);
     var tc = $('tcafe');
-    if (tc) { tc.querySelector('strong').innerHTML = cafe + '<em>%</em>'; tc.querySelector('.m i').style.width = cafe + '%'; tc.classList.toggle('low', cafe < 25); }
+    if (tc) {
+      tc.querySelector('strong').innerHTML = cafe + '<em>%</em>';
+      tc.querySelector('.m i').style.width = cafe + '%';
+      tc.classList.toggle('low', cafe < 25);
+    }
   }
-  setInterval(function () { if (cafe <= 18) return; cafe -= 1; paintCafe(); if (cafe === 24) setAlm(); }, 2500);
 
-  /* ---------- easter egg: segurar o relógio por 10 s abre a configuração (como IHM de CLP) ----------
-     Links dos perfis de jogo: preencher aqui quando o Kleber passar (vazio = "link em breve"). */
+  /* O café baixa 1% a cada 2,5 s e para em 18%. Ao passar de 25% para 24%,
+     o alarme "café baixo" aparece (é uma piada, não um dado real). */
+  setInterval(function () {
+    if (cafe <= 18) return;
+    cafe -= 1;
+    paintCafe();
+    if (cafe === 24) setAlm();
+  }, 2500);
+
+  /* =================================================================
+     6. Configuração escondida
+     Como em IHM de CLP, segurar um ponto da tela por 10 s abre a
+     configuração de técnico. Aqui o ponto é o relógio.
+     Uma barra fina mostra o progresso, mas só depois de 1 s, para
+     não chamar atenção de quem só tocou de passagem.
+     ================================================================= */
+
+  /* Links dos perfis de jogo: preencher quando o Kleber passar.
+     Vazio = o botão aparece desligado, com "link em breve". */
   var GAMER = { steam: '', discord: '' };
-  var E = T.egg, HOLD = 10000, gamer = false, holdT = 0, holdRaf = 0;
-  var ck = $('clk'), hb = document.createElement('div'), ihmEl = $('ihm');
-  hb.className = 'holdbar'; hb.innerHTML = '<i></i>'; ck.parentNode.parentNode.appendChild(hb);
-  function holdStop() { holdT = 0; cancelAnimationFrame(holdRaf); hb.classList.remove('on'); hb.firstChild.style.width = '0%'; }
+
+  var E = T.egg;            /* textos desta parte, em ihm-pt.js / ihm-en.js */
+  var HOLD = 10000;         /* tempo que precisa segurar, em ms */
+  var holdT = 0;            /* momento em que começou a segurar (0 = não está segurando) */
+  var holdRaf = 0;          /* id do requestAnimationFrame, para poder cancelar */
+  var ck = $('clk');
+  var ihmEl = $('ihm');
+
+  /* Barra de progresso, criada aqui para não aparecer no HTML.
+     Fica embaixo da barra de status (o "avô" do relógio é a tela). */
+  var hb = document.createElement('div');
+  hb.className = 'holdbar';
+  hb.innerHTML = '<i></i>';
+  ck.parentNode.parentNode.appendChild(hb);
+
+  /* Soltou ou cancelou: zera tudo */
+  function holdStop() {
+    holdT = 0;
+    cancelAnimationFrame(holdRaf);
+    hb.classList.remove('on');
+    hb.firstChild.style.width = '0%';
+  }
+
+  /* Roda a cada quadro enquanto o dedo/mouse está no relógio */
   function holdTick() {
-    var p = (performance.now() - holdT) / HOLD;
-    if (p > .1) hb.classList.add('on');               /* só aparece depois de 1 s, para não chamar atenção */
+    var p = (performance.now() - holdT) / HOLD;          /* 0 a 1 */
+    if (p > .1) hb.classList.add('on');                  /* passou de 1 s: mostra a barra */
     hb.firstChild.style.width = Math.min(p, 1) * 100 + '%';
     if (p >= 1) { holdStop(); openCfg(); return; }
     holdRaf = requestAnimationFrame(holdTick);
   }
-  /* área de segurar: o chip AUTO e o relógio (alvo maior, mais fácil com o mouse) */
+
+  /* Área de segurar: o chip AUTO e o relógio juntos (alvo maior, mais fácil com o mouse).
+     pointerdown serve para mouse, toque e caneta. Com mouse, só o botão esquerdo conta. */
   var hz = document.querySelector('.sbar .chip');
   [ck, hz].forEach(function (el) {
     if (!el) return;
     el.classList.add('hold');
     el.addEventListener('pointerdown', function (e) {
       if (!booted || gamer || holdT || (e.pointerType === 'mouse' && e.button !== 0)) return;
-      e.preventDefault(); holdT = performance.now(); holdRaf = requestAnimationFrame(holdTick);
+      e.preventDefault();                                 /* não começa seleção de texto */
+      holdT = performance.now();
+      holdRaf = requestAnimationFrame(holdTick);
     });
+    /* No celular, segurar abre o menu de contexto; aqui isso é bloqueado */
     el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     el.addEventListener('dragstart', function (e) { e.preventDefault(); });
   });
-  /* soltar em qualquer lugar cancela (no documento, para não depender de captura do ponteiro) */
-  ['pointerup', 'pointercancel', 'blur'].forEach(function (ev) { (ev === 'blur' ? window : document).addEventListener(ev, function () { if (holdT) holdStop(); }); });
+  /* Soltar em qualquer lugar da página (ou trocar de janela) cancela.
+     Ouvir no documento, e não no relógio, faz o mouse poder escorregar um pouco sem perder a contagem. */
+  ['pointerup', 'pointercancel', 'blur'].forEach(function (ev) {
+    (ev === 'blur' ? window : document).addEventListener(ev, function () { if (holdT) holdStop(); });
+  });
 
-  /* modo jogador: painel magenta e o chip AUTO vira MANUAL */
+  /* Liga/desliga o modo jogador: painel magenta (classe .gamer no CSS) e chip AUTO → MANUAL */
   var chip = document.querySelector('.sbar .chip');
-  function setGamer(on) { gamer = on; ihmEl.classList.toggle('gamer', on); if (chip) chip.textContent = on ? 'MANUAL' : 'AUTO'; }
+  function setGamer(on) {
+    gamer = on;
+    ihmEl.classList.toggle('gamer', on);
+    if (chip) chip.textContent = on ? 'MANUAL' : 'AUTO';
+  }
+
+  /* Botão de perfil: link de verdade se houver endereço, senão um rótulo desligado */
   function gameLink(name, url) {
-    return url ? '<a class="btnl" href="' + url + '" target="_blank" rel="noopener">' + name + ' ↗</a>'
+    return url
+      ? '<a class="btnl" href="' + url + '" target="_blank" rel="noopener">' + name + ' ↗</a>'
       : '<span class="btnl off">' + name + ' · ' + E.soon + '</span>';
   }
+
+  /* Tela de configuração: linhas de texto; a última recebe a "senha" digitada sozinha */
   S.cfg = [E.cfgTitle, function () {
-    return '<div class="cfg">' + E.lines.map(function (l, i) { return '<p class="ln' + (i === E.lines.length - 1 ? ' pw' : '') + '">&gt; ' + l + (i === E.lines.length - 1 ? ' <b id="pw"></b>' : '') + '</p>'; }).join('') +
-      '<p class="ln okl" id="cfgok" hidden>' + E.ok + '</p></div>';
+    var lastI = E.lines.length - 1;
+    return '<div class="cfg">' +
+      E.lines.map(function (l, i) {
+        return '<p class="ln' + (i === lastI ? ' pw' : '') + '">&gt; ' + l + (i === lastI ? ' <b id="pw"></b>' : '') + '</p>';
+      }).join('') +
+      '<p class="ln okl" id="cfgok" hidden>' + E.ok + '</p>' +
+      '</div>';
   }];
+
+  /* Tela do modo jogador */
   S.gamer = [E.gameTitle, function () {
-    return '<p class="k">' + E.kick + '</p><h1><span>' + E.nick + '</span></h1>' +
+    return '<p class="k">' + E.kick + '</p>' +
+      '<h1><span>' + E.nick + '</span></h1>' +
       '<p class="gml">' + gameLink('Steam', GAMER.steam) + gameLink('Discord', GAMER.discord) + '</p>' +
       '<p><button type="button" class="btnl" id="unegg">' + E.back + '</button></p>';
   }];
+
+  /* Abre a configuração e "digita" 8 asteriscos (160 ms cada).
+     Depois mostra "acesso liberado" e, 0,9 s depois, entra no modo jogador.
+     Se o visitante trocar de tela no meio, tudo para. */
   function openCfg() {
     show('cfg');
-    var pw = $('pw'), n = 0, tm = setInterval(function () {
+    var pw = $('pw'), n = 0;
+    var tm = setInterval(function () {
       if (!pw || cur !== 'cfg') { clearInterval(tm); return; }
-      pw.textContent += '*'; if (++n < 8) return;
-      clearInterval(tm); $('cfgok').hidden = false;
-      setTimeout(function () { if (cur !== 'cfg') return; setGamer(true); show('gamer'); }, reduce ? 0 : 900);
+      pw.textContent += '*';
+      if (++n < 8) return;
+      clearInterval(tm);
+      $('cfgok').hidden = false;
+      setTimeout(function () {
+        if (cur !== 'cfg') return;
+        setGamer(true);
+        show('gamer');
+      }, reduce ? 0 : 900);
     }, reduce ? 0 : 160);
   }
+
+  /* "voltar à operação" (qualquer tecla da moldura também sai, via show()) */
   function exitGamer() { setGamer(false); show('home'); }
   view.addEventListener('click', function (e) { if (e.target.closest('#unegg')) exitGamer(); });
 
-  /* partida do sistema (liga o tubo) */
-  var boot = $('boot'), booted = false;
-  function endBoot() { if (booted) return; booted = true; boot.hidden = true; show('home'); }
-  if (reduce) { endBoot(); }
-  else {
+  /* =================================================================
+     7. Partida do sistema
+     Mostra linhas de "BIOS" uma a uma (220 ms cada) e abre a tela
+     inicial. Um toque ou tecla pula. Com "reduzir movimento", abre direto.
+     ================================================================= */
+  var boot = $('boot');
+  function endBoot() {
+    if (booted) return;                                  /* pode ser chamado mais de uma vez; só vale a primeira */
+    booted = true;
+    boot.hidden = true;
+    show('home');
+  }
+  if (reduce) {
+    endBoot();
+  } else {
     boot.classList.add('on');
     var i = 0;
-    setTimeout(function () {
+    setTimeout(function () {                             /* 450 ms de tela "aquecendo" antes do texto */
       var tm = setInterval(function () {
-        var s = document.createElement('div'); s.textContent = '> ' + T.boot[i++]; boot.insertBefore(s, boot.lastElementChild);
+        var s = document.createElement('div');
+        s.textContent = '> ' + T.boot[i++];
+        boot.insertBefore(s, boot.lastElementChild);     /* antes do aviso "toque para pular", que fica por último */
         if (i >= T.boot.length) { clearInterval(tm); setTimeout(endBoot, 450); }
       }, 220);
     }, 450);
     boot.addEventListener('click', endBoot);
   }
 
-  /* ---------- cena: imagem de fundo (computador: quadrada; celular: vertical) ---------- */
+  /* =================================================================
+     8. Cena de fundo: foto do galpão
+     Computador: imagem quadrada. Celular/tablet (até 900 px): vertical.
+     tip = ponta da solda e bea = giroflex, em % da imagem. É dali que
+     saem as faíscas e a luz giratória, então, se a imagem mudar, esses
+     números precisam ser medidos de novo.
+     ================================================================= */
   var IM = {
-    pc: { src: BASE + 'assets/img/fundo/galpao-pc.jpg', w: 1024, h: 1024, py: .5, tip: [14.6, 51.5], bea: [94.5, 39.6] },
-    cel: { src: BASE + 'assets/img/fundo/galpao-cel.jpg', w: 768, h: 1376, py: .5, tip: [18.2, 60.2], bea: [90.9, 31.5] }
+    pc:  { src: BASE + 'assets/img/fundo/galpao-pc.jpg',  w: 1024, h: 1024, py: .5, tip: [14.6, 51.5], bea: [94.5, 39.6] },
+    cel: { src: BASE + 'assets/img/fundo/galpao-cel.jpg', w: 768,  h: 1376, py: .5, tip: [18.2, 60.2], bea: [90.9, 31.5] }
   };
   var ph = $('photo'), tip = $('tip'), bea = $('pbeacon'), curSrc = '';
+
   function cover() {
-    /* computador: cobre a tela. celular/tablet: largura inteira (nada cortado dos lados, o robô aparece todo);
-       se sobrar espaço embaixo, a foto fica no topo e some num degradê para o preto */
-    var W = innerWidth, H = innerHeight, pc = W > 900, m = pc ? IM.pc : IM.cel, s = pc ? Math.max(W / m.w, H / m.h) : W / m.w, w = m.w * s, h = m.h * s;
+    var W = innerWidth, H = innerHeight;
+    var pc = W > 900;
+    var m = pc ? IM.pc : IM.cel;
+
+    /* Escala da imagem.
+       Computador: cobre a tela toda (pode cortar em cima/embaixo ou dos lados).
+       Celular: ocupa a largura inteira, nada cortado dos lados (o robô aparece todo). */
+    var s = pc ? Math.max(W / m.w, H / m.h) : W / m.w;
+    var w = m.w * s, h = m.h * s;
+
+    /* Só troca a imagem quando muda de computador para celular ou vice-versa */
     if (curSrc !== m.src) { ph.style.backgroundImage = 'url("' + m.src + '")'; curSrc = m.src; }
-    ph.style.width = w + 'px'; ph.style.height = h + 'px'; ph.style.left = (W - w) / 2 + 'px'; ph.style.top = (h < H ? 0 : (H - h) * m.py) + 'px';
-    tip.style.left = m.tip[0] + '%'; tip.style.top = m.tip[1] + '%'; bea.style.left = m.bea[0] + '%'; bea.style.top = m.bea[1] + '%';
+
+    ph.style.width = w + 'px';
+    ph.style.height = h + 'px';
+    ph.style.left = (W - w) / 2 + 'px';                  /* centralizada na horizontal */
+    /* Se a imagem é mais baixa que a tela, fica no topo (o CSS faz o degradê
+       para o preto embaixo). Se é mais alta, fica centralizada (py = 0,5). */
+    ph.style.top = (h < H ? 0 : (H - h) * m.py) + 'px';
+
+    tip.style.left = m.tip[0] + '%'; tip.style.top = m.tip[1] + '%';
+    bea.style.left = m.bea[0] + '%'; bea.style.top = m.bea[1] + '%';
   }
 
-  /* ---------- escala do painel no computador: começa de perto ---------- */
+  /* =================================================================
+     9. Tamanho do painel no computador
+     Começa "de perto" (painel grande). O botão ⊖/⊕ alterna para
+     "de longe", que mostra mais do galpão. O painel foi desenhado
+     com 1100 × 760 px; --s é a escala aplicada no CSS (transform).
+     No celular o CSS cuida do tamanho sozinho.
+     ================================================================= */
   var ihm = $('ihm'), zb = $('zoom'), near = true;
   function fit() {
     var W = innerWidth, H = innerHeight;
     if (W <= 900) { ihm.style.removeProperty('--s'); return; }
-    var far = Math.min(W * .6 / 1100, H * .66 / 760), close = Math.min(W * .92 / 1100, (H - 110) / 760);
+    var far = Math.min(W * .6 / 1100, H * .66 / 760);            /* até 60% da largura e 66% da altura */
+    var close = Math.min(W * .92 / 1100, (H - 110) / 760);       /* até 92% da largura, sobrando 110 px na altura */
     ihm.style.setProperty('--s', (near ? close : far).toFixed(3));
-    ihm.style.setProperty('--y', (near ? -20 : 40) + 'px');
+    ihm.style.setProperty('--y', (near ? -20 : 40) + 'px');      /* ajuste vertical fino */
   }
   zb.addEventListener('click', function () {
-    near = !near; zb.setAttribute('aria-pressed', String(!near)); zb.textContent = near ? T.zoomOut : T.zoomIn; fit();
+    near = !near;
+    zb.setAttribute('aria-pressed', String(!near));
+    zb.textContent = near ? T.zoomOut : T.zoomIn;
+    fit();
   });
   zb.textContent = T.zoomOut;
-  function layout() { cover(); fit(); }
-  addEventListener('resize', layout); layout();
 
-  /* ---------- faíscas da solda ---------- */
+  function layout() { cover(); fit(); }
+  addEventListener('resize', layout);
+  layout();
+
+  /* =================================================================
+     10. Faíscas da solda
+     Um sistema de partículas simples num <canvas> que cobre a tela.
+     Cada faísca nasce na ponta da solda, voa, cai pela gravidade,
+     quica no chão até 2 vezes e vai esfriando (branco → vermelho).
+     Com "reduzir movimento", nada disso roda.
+     ================================================================= */
   if (reduce) return;
+
   var cv = $('sparks'), cx = cv.getContext('2d'), arc = $('arc');
-  var W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), P = [], last = 0, weldOn = false;
-  function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-  size(); addEventListener('resize', size);
+  var W, H;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);   /* nitidez em tela retina, limitada a 2x para poupar o processador */
+  var P = [];                                            /* faíscas vivas */
+  var last = 0;                                          /* horário do quadro anterior */
+  var weldOn = false;                                    /* true enquanto o "soldador" está soldando */
+
+  /* Ajusta o canvas ao tamanho da janela */
+  function size() {
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  size();
+  addEventListener('resize', size);
+
+  /* Ponto de onde saem as faíscas (centro do marcador #tip, em px da tela).
+     Aproveita e põe o brilho do arco (#arc) no mesmo lugar. */
   function origin() {
     var r = tip.getBoundingClientRect(), rb = ph.getBoundingClientRect();
-    arc.style.left = (r.left - rb.left + r.width / 2) + 'px'; arc.style.top = (r.top - rb.top + r.height / 2) + 'px';
+    arc.style.left = (r.left - rb.left + r.width / 2) + 'px';
+    arc.style.top = (r.top - rb.top + r.height / 2) + 'px';
     return [r.left + r.width / 2, r.top + r.height / 2];
   }
+
+  /* Cria n faíscas. Sem x/y: nascem na solda. Com x/y: é um respingo
+     de uma faísca que quicou. k = escala (faíscas maiores em tela maior). */
   function spawn(n, x, y, k) {
-    var o = x === undefined ? origin() : [x, y], sc = k || Math.max(.7, Math.min(1.6, ph.offsetHeight / 1100));
+    var o = x === undefined ? origin() : [x, y];
+    var sc = k || Math.max(.7, Math.min(1.6, ph.offsetHeight / 1100));
     for (var i = 0; i < n; i++) {
-      var a = -Math.PI / 2 + .35 + (Math.random() - .5) * 3.0, s = (1.5 + Math.random() * Math.random() * 9) * sc;
-      P.push({ x: o[0], y: o[1], vx: Math.cos(a) * s, vy: Math.sin(a) * s - .5, life: 1, d: .011 + Math.random() * .024, b: 0, w: .7 + Math.random() * .9, sc: sc });
+      /* direção: para cima e um pouco para a direita, espalhando ±1,5 rad */
+      var a = -Math.PI / 2 + .35 + (Math.random() - .5) * 3.0;
+      /* velocidade: random × random deixa a maioria lenta e poucas bem rápidas */
+      var s = (1.5 + Math.random() * Math.random() * 9) * sc;
+      P.push({
+        x: o[0], y: o[1],
+        vx: Math.cos(a) * s, vy: Math.sin(a) * s - .5,
+        life: 1,                                         /* 1 = acabou de nascer, 0 = apagou */
+        d: .011 + Math.random() * .024,                  /* quanto de vida perde por quadro */
+        b: 0,                                            /* quantas vezes já quicou */
+        w: .7 + Math.random() * .9,                      /* espessura */
+        sc: sc
+      });
     }
   }
-  /* cor pela temperatura: branco, amarelo, laranja, vermelho escuro */
+
+  /* Cor pela "temperatura" (vida que resta): branco → amarelo → laranja → vermelho escuro */
   function col(l, a) {
     var r = 255, g, b;
     if (l > .7) { g = 235 + (l - .7) * 66; b = 150 + (l - .7) * 300; }
@@ -240,21 +526,47 @@
     else { r = 140 + l * 330; g = 40 + l * 314; b = 10; }
     return 'rgba(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ',' + a + ')';
   }
+
+  /* Um quadro da animação (cerca de 60 por segundo) */
   function frame(ts) {
-    var dt = Math.min((ts - last) / 16.7, 3) || 1; last = ts;
+    /* dt = quantos "quadros de 60 Hz" se passaram; deixa a velocidade igual
+       em tela de 60 Hz ou 144 Hz. Limitado a 3 para não dar salto ao voltar de outra aba. */
+    var dt = Math.min((ts - last) / 16.7, 3) || 1;
+    last = ts;
+
     cx.clearRect(0, 0, W, H);
-    cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
-    if (weldOn) spawn(4 + (Math.random() * 5 | 0));
+    cx.globalCompositeOperation = 'lighter';             /* faíscas sobrepostas somam brilho */
+    cx.lineCap = 'round';
+
+    if (weldOn) spawn(4 + (Math.random() * 5 | 0));      /* 4 a 8 faíscas novas por quadro */
+
+    /* "Chão" onde as faíscas quicam: um pouco abaixo da solda, nunca fora da tela */
     var floor = Math.min(H * .97, origin()[1] + ph.offsetHeight * .1);
+
+    /* Percorre de trás para frente para poder remover sem pular nenhuma */
     for (var i = P.length - 1; i >= 0; i--) {
       var p = P[i];
-      p.vx *= Math.pow(.985, dt); p.vy += .2 * p.sc * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= p.d * dt;
+      p.vx *= Math.pow(.985, dt);                        /* resistência do ar */
+      p.vy += .2 * p.sc * dt;                            /* gravidade */
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= p.d * dt;
+
+      /* bateu no chão: quica perdendo força; no 1º quique às vezes solta 2 respingos */
       if (p.y > floor && p.b < 2) {
         p.y = floor; p.vy *= -.3; p.vx *= .55; p.b++;
         if (p.b === 1 && p.life > .4 && Math.random() < .35) spawn(2, p.x, p.y - 1, p.sc * .5);
       }
+
+      /* apagou ou saiu da tela: remove */
       if (p.life <= 0 || p.y > H || p.x < -20 || p.x > W + 20) { P.splice(i, 1); continue; }
-      var sp = Math.hypot(p.vx, p.vy) || 1, L = Math.min(12 * p.sc, sp * 2.2), ux = p.vx / sp * L, uy = p.vy / sp * L, al = Math.min(1, p.life * 1.4);
+
+      /* Desenha como um risco na direção do movimento (rastro), mais longo quanto mais rápida */
+      var sp = Math.hypot(p.vx, p.vy) || 1;
+      var L = Math.min(12 * p.sc, sp * 2.2);
+      var ux = p.vx / sp * L, uy = p.vy / sp * L;
+      var al = Math.min(1, p.life * 1.4);
+      /* primeiro um risco largo e fraco (brilho), depois um fino e forte (núcleo) */
       cx.strokeStyle = col(p.life, al * .22); cx.lineWidth = 3.4 * p.w;
       cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - ux, p.y - uy); cx.stroke();
       cx.strokeStyle = col(p.life, al); cx.lineWidth = 1.1 * p.w;
@@ -262,11 +574,20 @@
     }
     requestAnimationFrame(frame);
   }
-  /* ciclo da solda: cordão, pausa, repete */
+
+  /* Ciclo da solda: solda por 0,7 a 2,5 s (arco piscando), para por 0,7 a 2,9 s, repete */
   function weld() {
-    weldOn = true; arc.style.opacity = 1;
-    var fl = setInterval(function () { arc.style.opacity = .55 + Math.random() * .45; }, 50);
-    setTimeout(function () { weldOn = false; clearInterval(fl); arc.style.opacity = 0; setTimeout(weld, 700 + Math.random() * 2200); }, 700 + Math.random() * 1800);
+    weldOn = true;
+    arc.style.opacity = 1;
+    var fl = setInterval(function () { arc.style.opacity = .55 + Math.random() * .45; }, 50);   /* arco tremulando */
+    setTimeout(function () {
+      weldOn = false;
+      clearInterval(fl);
+      arc.style.opacity = 0;
+      setTimeout(weld, 700 + Math.random() * 2200);
+    }, 700 + Math.random() * 1800);
   }
-  requestAnimationFrame(frame); setTimeout(weld, 1200);
+
+  requestAnimationFrame(frame);
+  setTimeout(weld, 1200);                                /* primeira solda 1,2 s depois de abrir */
 })();

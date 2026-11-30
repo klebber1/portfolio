@@ -1,27 +1,126 @@
-# Gera index.html (PT) e en/index.html (EN) da IHM. Rodar na raiz do repositório.
+# =====================================================================
+# Portfólio Kleber Franzotti das Neves · gerador da IHM
+#
+# Gera index.html (português) e en/index.html (inglês) a partir de um
+# único modelo (TPL), para que as duas versões tenham sempre os mesmos
+# botões e a mesma estrutura. Só muda o texto, que vem do dicionário L.
+#
+# Como usar (na raiz do repositório):
+#     python3 tools/gen_ihm.py
+#
+# Não edite os index.html da IHM à mão: este script sobrescreve os dois.
+# O texto de dentro das telas NÃO fica aqui: fica em assets/js/ihm-pt.js
+# e assets/js/ihm-en.js. Aqui fica só a moldura (painel, botões, rótulos).
+#
+# Cache: ao mudar ihm.css ou algum .js, aumente o número em "?v=" nos
+# links do TPL (e nas páginas simples), senão o navegador de quem já
+# visitou continua usando o arquivo antigo por até 7 dias (render.yaml).
+# =====================================================================
 import sys
+
+# ---------------------------------------------------------------------
+# L: os textos de cada idioma. Cada chave vira um {nome} no modelo TPL.
+# ---------------------------------------------------------------------
 L = {
- 'pt': dict(out='index.html', base='', html_lang='pt-BR', title='Kleber Franzotti das Neves · Desenvolvedor Web',
-   desc='Kleber Franzotti das Neves, desenvolvedor web full stack em Mogi Mirim, SP. Sites e sistemas web, do layout ao banco de dados, com base forte em elétrica e eletrônica.',
-   ogd='Portfólio em forma de IHM: sites e sistemas web, com base forte em elétrica. Aperte os botões.',
-   alt_pt='/', alt_en='/en/', content='ihm-pt.js', h1='Kleber Franzotti das Neves, desenvolvedor web',
-   plate='24 VCC · IP65 · resistente a café', foot='KF-CRT 15" · tela sensível ao toque', back='◂ início', screen0='TELA 00 · PRINCIPAL',
-   skip='toque ou tecle para pular', idioma='idioma', texto='texto %', falar='falar comigo', emerg='EMERGÊNCIA',
-   sel_aria='Idioma: português. Girar para inglês', pot_aria='Tamanho do texto: 100%. Girar para mudar', es_aria='Emergência: falar comigo agora',
-   keys_aria='Telas', simple='versão simples (lista)', simple_href='simples/',
-   nojs='Esta página é uma IHM interativa e precisa de JavaScript. Veja a <a href="simples/">versão simples</a>.',
-   pt_on=' class="on"', en_on='', zoom='⊖ afastar', op='op: kleber', pilots=('OPER','CAFÉ','ALM')),
- 'en': dict(out='en/index.html', base='../', html_lang='en', title='Kleber Franzotti das Neves · Web Developer',
-   desc='Kleber Franzotti das Neves, full stack web developer in Mogi Mirim, Brazil. Websites and web systems, from layout to database, with a strong background in electrical and electronics work.',
-   ogd='A portfolio shaped like an HMI: websites and web systems, with a strong electrical background. Press the buttons.',
-   alt_pt='/', alt_en='/en/', content='ihm-en.js', h1='Kleber Franzotti das Neves, web developer',
-   plate='24 VDC · IP65 · coffee resistant', foot='KF-CRT 15" · touch screen', back='◂ home', screen0='SCREEN 00 · MAIN',
-   skip='tap or press a key to skip', idioma='language', texto='text %', falar='talk to me', emerg='EMERGENCY',
-   sel_aria='Language: English. Turn for Portuguese', pot_aria='Text size: 100%. Turn to change', es_aria='Emergency: talk to me now',
-   keys_aria='Screens', simple='simple version (list)', simple_href='simples/',
-   nojs='This page is an interactive HMI and needs JavaScript. See the <a href="simples/">simple version</a>.',
-   pt_on='', en_on=' class="on"', zoom='⊖ zoom out', op='op: kleber', pilots=('RUN','COFFEE','ALM')),
+ 'pt': dict(
+    # --- Arquivo de saída e caminhos ---
+    # out = arquivo gerado; base = caminho até a raiz ('' ou '../');
+    # content = arquivo de textos das telas; alt_* = endereços das duas versões (hreflang)
+    out='index.html',
+    base='',
+    html_lang='pt-BR',
+    content='ihm-pt.js',
+    alt_pt='/',
+    alt_en='/en/',
+    simple_href='simples/',
+    # --- Cabeçalho da página (aba, buscadores, compartilhamento) ---
+    # title = título da aba; desc = descrição para buscadores; ogd = descrição ao compartilhar o link;
+    # h1 = título escondido, lido por leitor de tela e buscadores
+    title='Kleber Franzotti das Neves · Desenvolvedor Web',
+    desc='Kleber Franzotti das Neves, desenvolvedor web full stack em Mogi Mirim, SP. Sites e sistemas web, do layout ao banco de dados, com base forte em elétrica e eletrônica.',
+    ogd='Portfólio em forma de IHM: sites e sistemas web, com base forte em elétrica. Aperte os botões.',
+    h1='Kleber Franzotti das Neves, desenvolvedor web',
+    # --- Textos da moldura da IHM ---
+    # plate = especificações na plaqueta; foot = rodapé do monitor; screen0 = título antes da partida;
+    # skip = aviso para pular a partida; op = operador na linha de alarme; nojs = aviso sem JavaScript
+    plate='24 VCC · IP65 · resistente a café',
+    foot='KF-CRT 15" · tela sensível ao toque',
+    back='◂ início',
+    screen0='TELA 00 · PRINCIPAL',
+    skip='toque ou tecle para pular',
+    op='op: kleber',
+    zoom='⊖ afastar',
+    simple='versão simples (lista)',
+    nojs='Esta página é uma IHM interativa e precisa de JavaScript. Veja a <a href="simples/">versão simples</a>.',
+    # --- Controles da coluna de comando ---
+    # rótulos das plaquinhas; *_aria = o que o leitor de tela fala em cada controle;
+    # pt_on/en_on = qual lado da escala da chave começa aceso; pilots = rótulos das 3 lâmpadas (verde, amarela, vermelha)
+    idioma='idioma',
+    texto='texto %',
+    falar='falar comigo',
+    emerg='EMERGÊNCIA',
+    sel_aria='Idioma: português. Girar para inglês',
+    pot_aria='Tamanho do texto: 100%. Girar para mudar',
+    es_aria='Emergência: falar comigo agora',
+    keys_aria='Telas',
+    pt_on=' class="on"',
+    en_on='',
+    pilots=('OPER', 'CAFÉ', 'ALM'),
+ ),
+ 'en': dict(
+    # --- Arquivo de saída e caminhos ---
+    # out = arquivo gerado; base = caminho até a raiz ('' ou '../');
+    # content = arquivo de textos das telas; alt_* = endereços das duas versões (hreflang)
+    out='en/index.html',
+    base='../',
+    html_lang='en',
+    content='ihm-en.js',
+    alt_pt='/',
+    alt_en='/en/',
+    simple_href='simples/',
+    # --- Cabeçalho da página (aba, buscadores, compartilhamento) ---
+    # title = título da aba; desc = descrição para buscadores; ogd = descrição ao compartilhar o link;
+    # h1 = título escondido, lido por leitor de tela e buscadores
+    title='Kleber Franzotti das Neves · Web Developer',
+    desc='Kleber Franzotti das Neves, full stack web developer in Mogi Mirim, Brazil. Websites and web systems, from layout to database, with a strong background in electrical and electronics work.',
+    ogd='A portfolio shaped like an HMI: websites and web systems, with a strong electrical background. Press the buttons.',
+    h1='Kleber Franzotti das Neves, web developer',
+    # --- Textos da moldura da IHM ---
+    # plate = especificações na plaqueta; foot = rodapé do monitor; screen0 = título antes da partida;
+    # skip = aviso para pular a partida; op = operador na linha de alarme; nojs = aviso sem JavaScript
+    plate='24 VDC · IP65 · coffee resistant',
+    foot='KF-CRT 15" · touch screen',
+    back='◂ home',
+    screen0='SCREEN 00 · MAIN',
+    skip='tap or press a key to skip',
+    op='op: kleber',
+    zoom='⊖ zoom out',
+    simple='simple version (list)',
+    nojs='This page is an interactive HMI and needs JavaScript. See the <a href="simples/">simple version</a>.',
+    # --- Controles da coluna de comando ---
+    # rótulos das plaquinhas; *_aria = o que o leitor de tela fala em cada controle;
+    # pt_on/en_on = qual lado da escala da chave começa aceso; pilots = rótulos das 3 lâmpadas (verde, amarela, vermelha)
+    idioma='language',
+    texto='text %',
+    falar='talk to me',
+    emerg='EMERGENCY',
+    sel_aria='Language: English. Turn for Portuguese',
+    pot_aria='Text size: 100%. Turn to change',
+    es_aria='Emergency: talk to me now',
+    keys_aria='Screens',
+    pt_on='',
+    en_on=' class="on"',
+    pilots=('RUN', 'COFFEE', 'ALM'),
+ ),
 }
+
+# ---------------------------------------------------------------------
+# TPL: o modelo da página. {nome} é trocado pelo texto do idioma.
+# Por causa do .format(), chaves de verdade no HTML teriam de ser
+# escritas dobradas ({{ }}); hoje o modelo não usa nenhuma.
+# Regra de segurança (CSP): nada de <script> com código nem style=""
+# aqui dentro. Os scripts entram só como arquivos (src=...).
+# ---------------------------------------------------------------------
 TPL = '''<!doctype html>
 <!--
   Portfólio Kleber Franzotti das Neves · página principal ({lang}): IHM de tela de tubo num galpão.
@@ -52,26 +151,38 @@ TPL = '''<!doctype html>
   <script src="{base}assets/js/ihm.js?v=9" defer></script>
 </head>
 <body>
+<!-- Cena do galpão (fundo). A foto, o giroflex (pbeacon), o arco da solda e o ponto da solda (tip)
+     são posicionados pelo ihm.js. aria-hidden: é só decoração. -->
 <div class="scene" aria-hidden="true">
   <div class="photo" id="photo"><div class="pbeacon" id="pbeacon"></div><div class="arc" id="arc"></div><i id="tip"></i></div>
   <div class="shade2"></div>
 </div>
+<!-- Faíscas da solda, desenhadas pelo ihm.js -->
 <canvas id="sparks" aria-hidden="true"></canvas>
 
+<!-- Sem JavaScript a IHM não funciona: mostra aviso com link para a versão simples -->
 <noscript><div class="nojs">{nojs}</div></noscript>
 
+<!-- ===================== O painel (IHM) ===================== -->
 <main class="ihm" id="ihm">
   <h1 class="sr">{h1}</h1>
+  <!-- parafusos dos cantos e plaqueta de identificação -->
   <i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
   <div class="plate"><span class="tag"><i></i>IHM-KF 2026 · KLEBER FRANZOTTI DAS NEVES<i></i></span><span>{plate}</span></div>
 
+
+  <!-- Monitor de tubo: teclas à esquerda (0 a 3, criadas pelo ihm.js), tela, teclas à direita (4 a 7) -->
   <div class="crt">
     <nav class="sk l" id="skl" aria-label="{keys_aria}"></nav>
     <div class="tube">
       <div class="screen flick" id="screen">
+        <!-- barra de status: voltar | título da tela | AUTO | relógio (segurar 10 s abre a configuração) -->
         <div class="sbar"><button class="back" id="back" type="button" hidden>{back}</button><span class="t" id="t">{screen0}</span><span class="chip">AUTO</span><span id="clk">--:--</span></div>
+        <!-- conteúdo da tela, trocado pelo ihm.js; aria-live avisa o leitor de tela quando muda -->
         <div class="view" id="view" aria-live="polite"></div>
+        <!-- linha de alarme -->
         <div class="abar"><span class="alm" id="alm"></span><span>{op}</span></div>
+        <!-- animação de partida (cobre a tela até terminar) -->
         <div class="boot" id="boot"><span class="skip">{skip}</span></div>
       </div>
     </div>
@@ -79,6 +190,7 @@ TPL = '''<!doctype html>
     <div class="crtfoot"><i class="pw"></i>{foot}</div>
   </div>
 
+  <!-- Coluna de comando: lâmpadas piloto, chave de idioma, potenciômetro de texto, emergência -->
   <div class="side">
     <div class="grp pl">
       <div class="pilots" aria-hidden="true">
@@ -99,6 +211,7 @@ TPL = '''<!doctype html>
     </div>
     <div class="grp">
       <button class="es" id="estop" type="button" aria-label="{es_aria}">
+        <!-- texto "EMERGÊNCIA" em arco na base amarela -->
         <svg viewBox="0 0 118 118" aria-hidden="true"><defs><path id="arcpath" d="M59,59 m-48,0 a48,48 0 1,1 96,0"/></defs><text font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="2" fill="#2a2000"><textPath href="#arcpath" startOffset="50%" text-anchor="middle">{emerg}</textPath></text></svg>
         <span class="ring"></span><span class="mush"></span>
       </button>
@@ -107,12 +220,19 @@ TPL = '''<!doctype html>
   </div>
 </main>
 
+<!-- botões fixos nos cantos: versão simples (esquerda) e afastar/aproximar (direita, só no computador) -->
 <a class="alt" href="{simple_href}">{simple}</a>
 <button class="zoom" id="zoom" type="button" aria-pressed="false">{zoom}</button>
 </body>
 </html>
 '''
+
+# ---------------------------------------------------------------------
+# Gera os dois arquivos
+# ---------------------------------------------------------------------
 for k, d in L.items():
+    # lang = 'pt' ou 'en' (usado no comentário do topo da página);
+    # p0, p1, p2 = rótulos das três lâmpadas piloto, separados para o modelo
     d = dict(d, lang=k, p0=d['pilots'][0], p1=d['pilots'][1], p2=d['pilots'][2])
     open(d['out'], 'w', encoding='utf-8').write(TPL.format(**d))
     print('ok', d['out'])
