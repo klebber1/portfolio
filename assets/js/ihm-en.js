@@ -16,6 +16,15 @@ window.IHM = {
     almCafe: '<b>ALM 03</b> · coffee level low · tap the coffee tile to refill',
     almOk: '<b>OK</b> · no active alarms · last-minute requests: none detected',
     almLang: '<b>INFO</b> · versão em português: carregando…',
+    egg: {
+      cfgTitle: 'SCREEN 99 · SETUP', gameTitle: 'SCREEN 99 · PLAYER MODE',
+      lines: ['technician access requested', 'operator: kleber', 'technician password:'],
+      ok: 'ACCESS GRANTED · player mode on',
+      kick: 'player mode · user', nick: 'PSYCOPATA',
+      soon: 'link coming soon', back: '← back to operation',
+      alm: '<b>MAINT</b> · player mode on · productivity: under review',
+      holdAria: 'Clock'
+    },
     potAria: 'Text size: %s. Turn to change',
     zoomIn: '⊕ zoom in', zoomOut: '⊖ zoom out',
     boot: ['HMI-KF BIOS v2026.11', 'warming up the tube ............ OK', 'checking memory ............... OK', 'loading drivers: electrical, web, coffee ... OK', 'calibrating touch screen ........ OK', 'lamp test ....................... OK', 'starting main screen']

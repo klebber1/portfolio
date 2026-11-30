@@ -43,6 +43,7 @@
   var cur = 'home';
   function show(k) {
     if (!S[k]) return;
+    if (k !== 'gamer' && k !== 'cfg' && typeof gamer !== 'undefined' && gamer) setGamer(false);
     cur = k;
     t.textContent = S[k][0];
     view.innerHTML = S[k][1](BASE);
@@ -56,6 +57,7 @@
   }
   function setAlm() {
     if (cur === 'estop') { alm.className = 'alm'; alm.innerHTML = T.almStop; return; }
+    if (typeof gamer !== 'undefined' && gamer) { alm.className = 'alm'; alm.innerHTML = T.egg.alm; return; }
     if (cafe < 25) { alm.className = 'alm'; alm.innerHTML = T.almCafe; }
     else { alm.className = 'alm ok'; alm.innerHTML = T.almOk; }
   }
@@ -107,6 +109,63 @@
     if (tc) { tc.querySelector('strong').innerHTML = cafe + '<em>%</em>'; tc.querySelector('.m i').style.width = cafe + '%'; tc.classList.toggle('low', cafe < 25); }
   }
   setInterval(function () { if (cafe <= 18) return; cafe -= 1; paintCafe(); if (cafe === 24) setAlm(); }, 2500);
+
+  /* ---------- easter egg: segurar o relógio por 10 s abre a configuração (como IHM de CLP) ----------
+     Links dos perfis de jogo: preencher aqui quando o Kleber passar (vazio = "link em breve"). */
+  var GAMER = { steam: '', discord: '' };
+  var E = T.egg, HOLD = 10000, gamer = false, holdT = 0, holdRaf = 0;
+  var ck = $('clk'), hb = document.createElement('div'), ihmEl = $('ihm');
+  hb.className = 'holdbar'; hb.innerHTML = '<i></i>'; ck.parentNode.parentNode.appendChild(hb);
+  function holdStop() { holdT = 0; cancelAnimationFrame(holdRaf); hb.classList.remove('on'); hb.firstChild.style.width = '0%'; }
+  function holdTick() {
+    var p = (performance.now() - holdT) / HOLD;
+    if (p > .1) hb.classList.add('on');               /* só aparece depois de 1 s, para não chamar atenção */
+    hb.firstChild.style.width = Math.min(p, 1) * 100 + '%';
+    if (p >= 1) { holdStop(); openCfg(); return; }
+    holdRaf = requestAnimationFrame(holdTick);
+  }
+  /* área de segurar: o chip AUTO e o relógio (alvo maior, mais fácil com o mouse) */
+  var hz = document.querySelector('.sbar .chip');
+  [ck, hz].forEach(function (el) {
+    if (!el) return;
+    el.classList.add('hold');
+    el.addEventListener('pointerdown', function (e) {
+      if (!booted || gamer || holdT || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      e.preventDefault(); holdT = performance.now(); holdRaf = requestAnimationFrame(holdTick);
+    });
+    el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  });
+  /* soltar em qualquer lugar cancela (no documento, para não depender de captura do ponteiro) */
+  ['pointerup', 'pointercancel', 'blur'].forEach(function (ev) { (ev === 'blur' ? window : document).addEventListener(ev, function () { if (holdT) holdStop(); }); });
+
+  /* modo jogador: painel magenta e o chip AUTO vira MANUAL */
+  var chip = document.querySelector('.sbar .chip');
+  function setGamer(on) { gamer = on; ihmEl.classList.toggle('gamer', on); if (chip) chip.textContent = on ? 'MANUAL' : 'AUTO'; }
+  function gameLink(name, url) {
+    return url ? '<a class="btnl" href="' + url + '" target="_blank" rel="noopener">' + name + ' ↗</a>'
+      : '<span class="btnl off">' + name + ' · ' + E.soon + '</span>';
+  }
+  S.cfg = [E.cfgTitle, function () {
+    return '<div class="cfg">' + E.lines.map(function (l, i) { return '<p class="ln' + (i === E.lines.length - 1 ? ' pw' : '') + '">&gt; ' + l + (i === E.lines.length - 1 ? ' <b id="pw"></b>' : '') + '</p>'; }).join('') +
+      '<p class="ln okl" id="cfgok" hidden>' + E.ok + '</p></div>';
+  }];
+  S.gamer = [E.gameTitle, function () {
+    return '<p class="k">' + E.kick + '</p><h1><span>' + E.nick + '</span></h1>' +
+      '<p class="gml">' + gameLink('Steam', GAMER.steam) + gameLink('Discord', GAMER.discord) + '</p>' +
+      '<p><button type="button" class="btnl" id="unegg">' + E.back + '</button></p>';
+  }];
+  function openCfg() {
+    show('cfg');
+    var pw = $('pw'), n = 0, tm = setInterval(function () {
+      if (!pw || cur !== 'cfg') { clearInterval(tm); return; }
+      pw.textContent += '*'; if (++n < 8) return;
+      clearInterval(tm); $('cfgok').hidden = false;
+      setTimeout(function () { if (cur !== 'cfg') return; setGamer(true); show('gamer'); }, reduce ? 0 : 900);
+    }, reduce ? 0 : 160);
+  }
+  function exitGamer() { setGamer(false); show('home'); }
+  view.addEventListener('click', function (e) { if (e.target.closest('#unegg')) exitGamer(); });
 
   /* partida do sistema (liga o tubo) */
   var boot = $('boot'), booted = false;

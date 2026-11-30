@@ -47,9 +47,9 @@ TPL = '''<!doctype html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=4">
-  <script src="{base}assets/js/{content}?v=4" defer></script>
-  <script src="{base}assets/js/ihm.js?v=4" defer></script>
+  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=9">
+  <script src="{base}assets/js/{content}?v=9" defer></script>
+  <script src="{base}assets/js/ihm.js?v=9" defer></script>
 </head>
 <body>
 <div class="scene" aria-hidden="true">

@@ -16,6 +16,15 @@ window.IHM = {
     almCafe: '<b>ALM 03</b> · nível de café baixo · toque no café para reabastecer',
     almOk: '<b>OK</b> · sem alarmes ativos · demanda de última hora: nenhuma detectada',
     almLang: '<b>INFO</b> · English version: carregando…',
+    egg: {
+      cfgTitle: 'TELA 99 · CONFIGURAÇÃO', gameTitle: 'TELA 99 · MODO JOGADOR',
+      lines: ['acesso técnico solicitado', 'operador: kleber', 'senha de técnico:'],
+      ok: 'ACESSO LIBERADO · modo jogador ativo',
+      kick: 'modo jogador · usuário', nick: 'PSYCOPATA',
+      soon: 'link em breve', back: '← voltar à operação',
+      alm: '<b>MANUT</b> · modo jogador ativo · produtividade: em análise',
+      holdAria: 'Relógio'
+    },
     potAria: 'Tamanho do texto: %s. Girar para mudar',
     zoomIn: '⊕ aproximar', zoomOut: '⊖ afastar',
     boot: ['IHM-KF BIOS v2026.11', 'aquecendo o tubo ............... OK', 'verificando memória .......... OK', 'carregando drivers: elétrica, web, café ... OK', 'calibrando tela de toque ........ OK', 'teste de lâmpadas ............... OK', 'iniciando tela principal']
