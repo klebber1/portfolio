@@ -1,5 +1,5 @@
 /*
-  Kleber Franzotti portfolio · HMI text in English.
+  Kleber Franzotti das Neves portfolio · HMI text in English.
   Read by assets/js/ihm.js. Content rules: role is "developer" with no level
   (RN-01), never "intern", the degree is not finished yet.
 */

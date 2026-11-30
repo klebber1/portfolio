@@ -1,5 +1,5 @@
 /*
-  Portfólio Kleber Franzotti · textos da IHM em português.
+  Portfólio Kleber Franzotti das Neves · textos da IHM em português.
   Lidos por assets/js/ihm.js. Regras de conteúdo: cargo "desenvolvedor" sem
   nível (RN-01), nada de "estagiário", ADS ainda não concluído.
 */

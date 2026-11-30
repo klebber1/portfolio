@@ -1,4 +1,4 @@
-# Portfólio · Kleber Franzotti
+# Portfólio · Kleber Franzotti das Neves
 
 Site pessoal em HTML, CSS e JavaScript puros, em português (`/`) e inglês (`/en/`).
 A página principal é uma IHM (tela de tubo num galpão). Há também uma versão simples, em lista (`/simples/` e `/en/simples/`).

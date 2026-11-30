@@ -1,5 +1,5 @@
 /* =====================================================================
-   Portfólio Kleber Franzotti · comportamento da página
+   Portfólio Kleber Franzotti das Neves · comportamento da página
    Requisitos: RF-06 (animação do topo), RNF-AP-01 (o conteúdo nunca espera
    a animação), RNF-US-02 (com "reduzir movimento" tudo fica parado),
    RNF-SEG-01 (script em arquivo separado, sem nada inline).
@@ -24,7 +24,7 @@
     "await supabase.from('lojas').select('*');",
     "digitalWrite(SIRENE, HIGH);",
     "servo.write(angulo); // barreira",
-    "<h1>Kleber Franzotti</h1>",
+    "<h1>Kleber Franzotti das Neves</h1>",
     "git commit -m 'fix: fábrica sem energia'",
     "res.status(200).json(dados);",
     "SELECT * FROM cursos WHERE ativo;",

@@ -1,20 +1,20 @@
 # Gera index.html (PT) e en/index.html (EN) da IHM. Rodar na raiz do repositório.
 import sys
 L = {
- 'pt': dict(out='index.html', base='', html_lang='pt-BR', title='Kleber Franzotti · Desenvolvedor Web',
-   desc='Kleber Franzotti, desenvolvedor web full stack em Mogi Mirim, SP. Sites e sistemas web, do layout ao banco de dados, com base forte em elétrica e eletrônica.',
+ 'pt': dict(out='index.html', base='', html_lang='pt-BR', title='Kleber Franzotti das Neves · Desenvolvedor Web',
+   desc='Kleber Franzotti das Neves, desenvolvedor web full stack em Mogi Mirim, SP. Sites e sistemas web, do layout ao banco de dados, com base forte em elétrica e eletrônica.',
    ogd='Portfólio em forma de IHM: sites e sistemas web, com base forte em elétrica. Aperte os botões.',
-   alt_pt='/', alt_en='/en/', content='ihm-pt.js', h1='Kleber Franzotti, desenvolvedor web',
+   alt_pt='/', alt_en='/en/', content='ihm-pt.js', h1='Kleber Franzotti das Neves, desenvolvedor web',
    plate='24 VCC · IP65 · resistente a café', foot='KF-CRT 15" · tela sensível ao toque', back='◂ início', screen0='TELA 00 · PRINCIPAL',
    skip='toque ou tecle para pular', idioma='idioma', texto='texto %', falar='falar comigo', emerg='EMERGÊNCIA',
    sel_aria='Idioma: português. Girar para inglês', pot_aria='Tamanho do texto: 100%. Girar para mudar', es_aria='Emergência: falar comigo agora',
    keys_aria='Telas', simple='versão simples (lista)', simple_href='simples/',
    nojs='Esta página é uma IHM interativa e precisa de JavaScript. Veja a <a href="simples/">versão simples</a>.',
    pt_on=' class="on"', en_on='', zoom='⊖ afastar', op='op: kleber', pilots=('OPER','CAFÉ','ALM')),
- 'en': dict(out='en/index.html', base='../', html_lang='en', title='Kleber Franzotti · Web Developer',
-   desc='Kleber Franzotti, full stack web developer in Mogi Mirim, Brazil. Websites and web systems, from layout to database, with a strong background in electrical and electronics work.',
+ 'en': dict(out='en/index.html', base='../', html_lang='en', title='Kleber Franzotti das Neves · Web Developer',
+   desc='Kleber Franzotti das Neves, full stack web developer in Mogi Mirim, Brazil. Websites and web systems, from layout to database, with a strong background in electrical and electronics work.',
    ogd='A portfolio shaped like an HMI: websites and web systems, with a strong electrical background. Press the buttons.',
-   alt_pt='/', alt_en='/en/', content='ihm-en.js', h1='Kleber Franzotti, web developer',
+   alt_pt='/', alt_en='/en/', content='ihm-en.js', h1='Kleber Franzotti das Neves, web developer',
    plate='24 VDC · IP65 · coffee resistant', foot='KF-CRT 15" · touch screen', back='◂ home', screen0='SCREEN 00 · MAIN',
    skip='tap or press a key to skip', idioma='language', texto='text %', falar='talk to me', emerg='EMERGENCY',
    sel_aria='Language: English. Turn for Portuguese', pot_aria='Text size: 100%. Turn to change', es_aria='Emergency: talk to me now',
@@ -24,7 +24,7 @@ L = {
 }
 TPL = '''<!doctype html>
 <!--
-  Portfólio Kleber Franzotti · página principal ({lang}): IHM de tela de tubo num galpão.
+  Portfólio Kleber Franzotti das Neves · página principal ({lang}): IHM de tela de tubo num galpão.
   O texto das telas fica em assets/js/{content}; a lógica em assets/js/ihm.js.
   Versão sem animação, em lista: {simple_href}
   Requisitos: RF-01, RF-03 (troca PT | EN), RF-05 (contato com um clique), RF-06 (conceito visual),
@@ -47,9 +47,9 @@ TPL = '''<!doctype html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=2">
-  <script src="{base}assets/js/{content}?v=2" defer></script>
-  <script src="{base}assets/js/ihm.js?v=2" defer></script>
+  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=3">
+  <script src="{base}assets/js/{content}?v=3" defer></script>
+  <script src="{base}assets/js/ihm.js?v=3" defer></script>
 </head>
 <body>
 <div class="scene" aria-hidden="true">
@@ -63,7 +63,7 @@ TPL = '''<!doctype html>
 <main class="ihm" id="ihm">
   <h1 class="sr">{h1}</h1>
   <i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
-  <div class="plate"><span class="tag"><i></i>IHM-KF 2026 · KLEBER FRANZOTTI<i></i></span><span>{plate}</span></div>
+  <div class="plate"><span class="tag"><i></i>IHM-KF 2026 · KLEBER FRANZOTTI DAS NEVES<i></i></span><span>{plate}</span></div>
 
   <div class="crt">
     <nav class="sk l" id="skl" aria-label="{keys_aria}"></nav>

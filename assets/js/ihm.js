@@ -1,5 +1,5 @@
 /*
-  Portfólio Kleber Franzotti · lógica da IHM (PT e EN)
+  Portfólio Kleber Franzotti das Neves · lógica da IHM (PT e EN)
   O texto de cada idioma fica em ihm-pt.js / ihm-en.js (window.IHM).
   Requisitos: RF-01 (telas Início, Sobre, Projetos, Em campo, Histórico,
   Habilidades, Manual, Contato), RF-03 (troca PT | EN pela chave de idioma),
@@ -25,7 +25,7 @@
     return '<div class="touch">' + NAV.slice(1).map(function (n, i) { return '<button type="button" data-s="' + n[0] + '"><b>' + (i + 1) + '</b>' + (n[2] || n[1]) + '</button>'; }).join('') + '</div>';
   }
   S.home = [T.homeTitle, function () {
-    return '<p class="k">' + T.homeKick + '</p><h1>Kleber<br><span>Franzotti</span></h1><p class="role">' + T.role + '</p>' +
+    return '<p class="k">' + T.homeKick + '</p><h1>Kleber<br><span>Franzotti das Neves</span></h1><p class="role">' + T.role + '</p>' +
       '<div class="tiles">' + T.tiles.map(function (x) { return '<div class="tile"><small>' + x[0] + '</small><strong>' + x[1] + '</strong></div>'; }).join('') + cafeTile() + '</div>' +
       touch() + '<p class="avail">' + T.avail + '</p><p class="hintk">' + T.homeHint + '</p>';
   }];
