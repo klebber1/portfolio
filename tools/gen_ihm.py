@@ -45,6 +45,9 @@ L = {
     # skip = aviso para pular a partida; op = operador na linha de alarme; nojs = aviso sem JavaScript
     plate='24 VCC · IP65 · resistente a café',
     foot='KF-CRT 15" · tela sensível ao toque',
+    # refill = plaquinha do botão de café na coluna de comando; refill_aria = o que o leitor de tela fala
+    refill='reabastecer café',
+    refill_aria='Reabastecer café',
     back='◂ início',
     screen0='TELA 00 · PRINCIPAL',
     skip='toque ou tecle para pular',
@@ -90,6 +93,8 @@ L = {
     # skip = aviso para pular a partida; op = operador na linha de alarme; nojs = aviso sem JavaScript
     plate='24 VDC · IP65 · coffee resistant',
     foot='KF-CRT 15" · touch screen',
+    refill='refill coffee',
+    refill_aria='Refill coffee',
     back='◂ home',
     screen0='SCREEN 00 · MAIN',
     skip='tap or press a key to skip',
@@ -146,9 +151,9 @@ TPL = '''<!doctype html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=10">
-  <script src="{base}assets/js/{content}?v=10" defer></script>
-  <script src="{base}assets/js/ihm.js?v=10" defer></script>
+  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=13">
+  <script src="{base}assets/js/{content}?v=13" defer></script>
+  <script src="{base}assets/js/ihm.js?v=13" defer></script>
 </head>
 <body>
 <!-- Cena do galpão (fundo). A foto, o giroflex (pbeacon), o arco da solda e o ponto da solda (tip)
@@ -190,7 +195,7 @@ TPL = '''<!doctype html>
     <div class="crtfoot"><i class="pw"></i>{foot}</div>
   </div>
 
-  <!-- Coluna de comando: lâmpadas piloto, chave de idioma, potenciômetro de texto, emergência -->
+  <!-- Coluna de comando: lâmpadas piloto, chave de idioma, potenciômetro de texto, café, emergência -->
   <div class="side">
     <div class="grp pl">
       <div class="pilots" aria-hidden="true">
@@ -208,6 +213,12 @@ TPL = '''<!doctype html>
       <div class="scale"><span id="z0">90</span><span class="on" id="z1">100</span><span id="z2">115</span></div>
       <button class="dial pot" id="pot" type="button" aria-label="{pot_aria}"><span class="kn"></span></button>
       <div class="lbl">{texto}</div>
+    </div>
+    <!-- botão iluminado de reabastecer café: a lente acende amarela e pisca
+         quando o café está baixo (ver paintCafe() no ihm.js) -->
+    <div class="grp cf">
+      <button class="refill" id="refill" type="button" aria-label="{refill_aria}"><span class="rb"></span></button>
+      <div class="lbl">{refill}</div>
     </div>
     <div class="grp">
       <button class="es" id="estop" type="button" aria-label="{es_aria}">

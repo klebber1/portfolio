@@ -62,14 +62,14 @@
      de café, que muda o tempo todo.
      ================================================================= */
 
-  /* Medidor de café. É um botão: tocar nele "reabastece" para 100%. */
+  /* Medidor de café. Só mostra o nível: quem reabastece é o botão
+     "reabastecer café" na coluna de comando (#refill, criado no gen_ihm.py). */
   function cafeTile() {
-    return '<button type="button" class="tile' + (cafe < 25 ? ' low' : '') + '" id="tcafe" data-cafe="1" aria-label="' + T.cafeAria + '">' +
+    return '<div class="tile' + (cafe < 25 ? ' low' : '') + '" id="tcafe">' +
       '<small>' + T.cafe + '</small>' +
       '<strong>' + cafe + '<em>%</em></strong>' +
       '<span class="m"><i></i></span>' +             /* barra; a largura é ajustada em paintCafe() */
-      '<span class="hint">' + T.cafeHint + '</span>' +
-      '</button>';
+      '</div>';
   }
 
   /* Botões de toque dentro da tela, um para cada tela menos o Início.
@@ -126,7 +126,8 @@
     if (k !== 'gamer' && k !== 'cfg' && gamer) setGamer(false);   /* sair do modo escondido ao ir para outra tela */
     cur = k;
     t.textContent = S[k][0];
-    view.innerHTML = S[k][1](BASE);                      /* BASE serve para os links de imagem nas telas */
+    view.innerHTML = S[k][1](BASE) +                     /* BASE serve para os links de imagem nas telas */
+      '<div class="more" aria-hidden="true" data-t="' + (T.more || '▼') + '"></div>';   /* aviso "tem mais embaixo" (ver moreCheck) */
     view.scrollTop = 0;
 
     /* Reinicia a animação de troca de tela: tira a classe, força o
@@ -168,8 +169,11 @@
   view.addEventListener('click', function (e) {
     var b = e.target.closest('[data-s]');
     if (b) { show(b.getAttribute('data-s')); return; }                  /* botão que leva a outra tela */
-    if (e.target.closest('[data-cafe]')) { cafe = 100; paintCafe(); setAlm(); }   /* reabastecer café */
   });
+
+  /* Botão "reabastecer café" na coluna de comando: enche o café para 100%,
+     apaga a lâmpada amarela e limpa o alarme de café baixo. */
+  $('refill').addEventListener('click', function () { cafe = 100; paintCafe(); setAlm(); });
   back.addEventListener('click', function () { show('home'); });
 
   /* Emergência: aperta para abrir a tela de contato urgente, aperta de novo para voltar */
@@ -215,6 +219,52 @@
   });
 
   /* =================================================================
+     4b. Rolagem do conteúdo da tela
+     No computador a página não rola (body com overflow: hidden): quem rola
+     é só a área de conteúdo (#view). Assim dá para pôr mais texto numa tela
+     sem a IHM crescer. No celular a tela cresce e a página rola normal,
+     então nada disto atrapalha (a #view nunca fica maior que o conteúdo).
+     ================================================================= */
+
+  /* Tem conteúdo escondido? (sobra de 4 px para arredondamento do zoom) */
+  function overflows() { return view.scrollHeight - view.clientHeight > 4; }
+
+  /* Mostra o aviso "▼ role para ver mais" só quando ainda há conteúdo
+     abaixo. A classe "more-on" na #view acende o aviso (ver ihm.css). */
+  function moreCheck() {
+    var left = view.scrollHeight - view.clientHeight - view.scrollTop;   /* pixels que faltam rolar */
+    view.classList.toggle('more-on', overflows() && left > 8);
+  }
+  view.addEventListener('scroll', moreCheck, { passive: true });
+  window.addEventListener('resize', moreCheck);
+  /* Depois de cada troca de tela: espera o navegador desenhar e as fotos carregarem */
+  new MutationObserver(function () {
+    requestAnimationFrame(moreCheck);
+    view.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', moreCheck, { once: true }); });
+  }).observe(view, { childList: true });
+
+  /* Roda do mouse em qualquer lugar da IHM (moldura, teclas, fundo) também
+     rola a tela. Em cima da própria #view o navegador já rola sozinho. */
+  document.addEventListener('wheel', function (e) {
+    if (!overflows() || view.contains(e.target)) return;
+    view.scrollTop += e.deltaY;
+  }, { passive: true });
+
+  /* Teclado: setas, PageUp/PageDown, Home/End rolam a tela.
+     (As teclas 0 a 7 e Esc continuam trocando de tela, no bloco acima.) */
+  var STEP = { ArrowDown: 60, ArrowUp: -60, PageDown: 0.85, PageUp: -0.85 };
+  document.addEventListener('keydown', function (e) {
+    if (!booted || !overflows() || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest && e.target.closest('input, textarea, #view')) return;   /* dentro da #view o navegador já cuida */
+    var d = STEP[e.key];
+    if (e.key === 'Home') view.scrollTop = 0;
+    else if (e.key === 'End') view.scrollTop = view.scrollHeight;
+    else if (d) view.scrollTop += Math.abs(d) < 1 ? d * view.clientHeight : d;   /* Page = 85% da altura da tela */
+    else return;
+    e.preventDefault();
+  });
+
+  /* =================================================================
      5. Relógio e café
      ================================================================= */
 
@@ -227,6 +277,7 @@
   /* Atualiza tudo o que mostra o café: lâmpada amarela e medidor (se a tela inicial estiver aberta) */
   function paintCafe() {
     py.classList.toggle('on', cafe < 25);
+    $('refill').classList.toggle('low', cafe < 25);   /* lente do botão de café acende amarela */
     var tc = $('tcafe');
     if (tc) {
       tc.querySelector('strong').innerHTML = cafe + '<em>%</em>';

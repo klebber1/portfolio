@@ -16,11 +16,12 @@ window.IHM = {
     homeTitle: 'TELA 00 · PRINCIPAL', homeKick: 'sistema em operação',
     role: 'DESENVOLVEDOR WEB · FULL STACK · TÉCNICO EM ELÉTRICA',
     tiles: [['projetos no ar', '2'], ['testes no Spin', '159'], ['em campo desde', '2007']],
-    cafe: 'nível de café', cafeHint: 'toque p/ reabastecer', cafeAria: 'Nível de café. Toque para reabastecer',
+    cafe: 'nível de café',
     avail: 'Disponível para vaga de desenvolvedor e freela · Mogi Mirim, SP',
     homeHint: 'Toque na tela ou use os botões da moldura (teclas 0 a 7 no teclado).',
+    more: '▼ role para ver mais',
     almStop: '<b>ALM 01</b> · parada de emergência acionada · operador a caminho',
-    almCafe: '<b>ALM 03</b> · nível de café baixo · toque no café para reabastecer',
+    almCafe: '<b>ALM 03</b> · nível de café baixo · aperte REABASTECER CAFÉ no painel',
     almOk: '<b>OK</b> · sem alarmes ativos · demanda de última hora: nenhuma detectada',
     almLang: '<b>INFO</b> · English version: carregando…',
     egg: {
@@ -126,11 +127,11 @@ window.IHM = {
             '<p>O painel era alimentado por cabo de 6 mm² vindo de 250 m. A queda de tensão passava de 10%. Trocar por 70 mm² no mesmo trajeto custaria mais de R$ 80 mil.</p>' +
             '<p>Minha proposta: mudar o painel de lugar. Alimentação nova de 96 m em 35 mm², por R$ 20 a 30 mil.</p>' +
             '<div class="bars" role="img" aria-label="Resistência relativa do cabo: antes 41,7; opção de 80 mil 3,6; solução adotada 2,7">' +
-              '<div class="bar bad"><span>antes · 6 mm²</span><span class="tr"><i class="w100"></i></span><span>41,7</span>' +
+              '<div class="bar bad"><span>antes · 6&nbsp;mm²</span><span class="tr"><i class="w100"></i></span><span>41,7</span>' +
               '</div>' +
-              '<div class="bar"><span>R$ 80 mil · 70 mm²</span><span class="tr"><i class="w9"></i></span><span>3,6</span>' +
+              '<div class="bar"><span>R$ 80 mil · 70&nbsp;mm²</span><span class="tr"><i class="w9"></i></span><span>3,6</span>' +
               '</div>' +
-              '<div class="bar me"><span>adotada · 35 mm²</span><span class="tr"><i class="w7"></i></span><span>2,7</span>' +
+              '<div class="bar me"><span>adotada · 35&nbsp;mm²</span><span class="tr"><i class="w7"></i></span><span>2,7</span>' +
               '</div>' +
             '</div>' +
             '<p class="nota">L ÷ S: comprimento dividido pela bitola. Menor é melhor.</p>' +

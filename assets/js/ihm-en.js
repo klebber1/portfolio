@@ -17,11 +17,12 @@ window.IHM = {
     homeTitle: 'SCREEN 00 · MAIN', homeKick: 'system running',
     role: 'WEB DEVELOPER · FULL STACK · ELECTRICAL TECHNICIAN',
     tiles: [['live projects', '2'], ['tests on Spin', '159'], ['in the field since', '2007']],
-    cafe: 'coffee level', cafeHint: 'tap to refill', cafeAria: 'Coffee level. Tap to refill',
+    cafe: 'coffee level',
     avail: 'Available for developer roles and freelance work · Mogi Mirim, Brazil',
     homeHint: 'Tap the screen or use the bezel buttons (keys 0 to 7 on a keyboard).',
+    more: '▼ scroll for more',
     almStop: '<b>ALM 01</b> · emergency stop pressed · operator on the way',
-    almCafe: '<b>ALM 03</b> · coffee level low · tap the coffee tile to refill',
+    almCafe: '<b>ALM 03</b> · coffee level low · press REFILL COFFEE on the panel',
     almOk: '<b>OK</b> · no active alarms · last-minute requests: none detected',
     almLang: '<b>INFO</b> · versão em português: carregando…',
     egg: {
@@ -127,11 +128,11 @@ window.IHM = {
             '<p>The panel was fed by a 6 mm² cable from 250 m away. Voltage drop was over 10%. Replacing it with 70 mm² on the same route would cost over R$ 80,000.</p>' +
             '<p>My proposal: move the panel. A new 96 m feed in 35 mm², for R$ 20,000 to 30,000.</p>' +
             '<div class="bars" role="img" aria-label="Relative cable resistance: before 41.7; R$ 80,000 option 3.6; chosen solution 2.7">' +
-              '<div class="bar bad"><span>before · 6 mm²</span><span class="tr"><i class="w100"></i></span><span>41.7</span>' +
+              '<div class="bar bad"><span>before · 6&nbsp;mm²</span><span class="tr"><i class="w100"></i></span><span>41.7</span>' +
               '</div>' +
-              '<div class="bar"><span>R$ 80k · 70 mm²</span><span class="tr"><i class="w9"></i></span><span>3.6</span>' +
+              '<div class="bar"><span>R$ 80k · 70&nbsp;mm²</span><span class="tr"><i class="w9"></i></span><span>3.6</span>' +
               '</div>' +
-              '<div class="bar me"><span>chosen · 35 mm²</span><span class="tr"><i class="w7"></i></span><span>2.7</span>' +
+              '<div class="bar me"><span>chosen · 35&nbsp;mm²</span><span class="tr"><i class="w7"></i></span><span>2.7</span>' +
               '</div>' +
             '</div>' +
             '<p class="nota">L ÷ S: length divided by cross-section. Lower is better.</p>' +

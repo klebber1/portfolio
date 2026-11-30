@@ -23,9 +23,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="../assets/css/ihm.css?v=10">
-  <script src="../assets/js/ihm-en.js?v=10" defer></script>
-  <script src="../assets/js/ihm.js?v=10" defer></script>
+  <link rel="stylesheet" href="../assets/css/ihm.css?v=13">
+  <script src="../assets/js/ihm-en.js?v=13" defer></script>
+  <script src="../assets/js/ihm.js?v=13" defer></script>
 </head>
 <body>
 <!-- Cena do galpão (fundo). A foto, o giroflex (pbeacon), o arco da solda e o ponto da solda (tip)
@@ -67,7 +67,7 @@
     <div class="crtfoot"><i class="pw"></i>KF-CRT 15" · touch screen</div>
   </div>
 
-  <!-- Coluna de comando: lâmpadas piloto, chave de idioma, potenciômetro de texto, emergência -->
+  <!-- Coluna de comando: lâmpadas piloto, chave de idioma, potenciômetro de texto, café, emergência -->
   <div class="side">
     <div class="grp pl">
       <div class="pilots" aria-hidden="true">
@@ -85,6 +85,12 @@
       <div class="scale"><span id="z0">90</span><span class="on" id="z1">100</span><span id="z2">115</span></div>
       <button class="dial pot" id="pot" type="button" aria-label="Text size: 100%. Turn to change"><span class="kn"></span></button>
       <div class="lbl">text %</div>
+    </div>
+    <!-- botão iluminado de reabastecer café: a lente acende amarela e pisca
+         quando o café está baixo (ver paintCafe() no ihm.js) -->
+    <div class="grp cf">
+      <button class="refill" id="refill" type="button" aria-label="Refill coffee"><span class="rb"></span></button>
+      <div class="lbl">refill coffee</div>
     </div>
     <div class="grp">
       <button class="es" id="estop" type="button" aria-label="Emergency: talk to me now">
