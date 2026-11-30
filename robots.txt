@@ -1,0 +1,8 @@
+# Portfólio Kleber Franzotti das Neves · robots.txt
+# Diz aos buscadores (Google, Bing) que podem ler o site inteiro
+# e onde fica a lista de páginas (sitemap.xml).
+# A pasta tools/ não é página do site: só tem os scripts que geram arquivos.
+User-agent: *
+Disallow: /tools/
+
+Sitemap: https://kleberfranzotti.com/sitemap.xml

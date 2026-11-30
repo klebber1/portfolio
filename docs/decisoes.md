@@ -17,7 +17,7 @@ O cargo aparece só como "desenvolvedor", sem nível (RN-01).
 ## 3. Render Static Site com Blueprint (29/11/2026)
 
 **Por quê:** grátis, publica sozinho a cada push na `main`, e o `render.yaml` deixa a configuração (inclusive os cabeçalhos de segurança) versionada no repositório.
-**Custo aceito:** o endereço é um subdomínio do Render por enquanto. Domínio próprio fica para depois.
+**Custo aceito:** o endereço era um subdomínio do Render. Resolvido na decisão 18 (domínio próprio).
 
 ## 4. Português e inglês em pastas separadas (29/11/2026)
 
@@ -83,3 +83,9 @@ A cascata que saía dos cantos de cima do painel foi retirada a pedido do Kleber
 ## 17. Java e Spring Boot fora das habilidades (30/11/2026)
 
 Retirados da lista de habilidades (IHM e versão simples, PT e EN) a pedido do Kleber. Os projetos da faculdade em Java continuam citados na versão simples, como projetos, não como habilidade.
+
+## 18. Domínio próprio, sem www (30/11/2026)
+
+O site passa a ser `https://kleberfranzotti.com` (registrado na Hostinger, apontado para o Render). Canonical, `og:url`, `og:image`, `hreflang`, `sitemap.xml` e a imagem de prévia do link usam esse endereço.
+**Por quê sem www:** endereço mais curto para falar, digitar e pôr no currículo. O `www` continua funcionando, mas redireciona para o endereço sem www, para os buscadores verem um endereço só.
+**Custo aceito:** o endereço antigo (`kleber-franzotti.onrender.com`) continua abrindo o site; o canonical avisa os buscadores de que o oficial é o domínio próprio. A imagem de prévia ganhou `?v=2`, porque o LinkedIn e o WhatsApp guardam a antiga por dias.

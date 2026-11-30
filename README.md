@@ -3,10 +3,10 @@
 Site pessoal de portfólio, feito com HTML, CSS e JavaScript puros, sem framework e sem etapa de build.
 A página principal imita uma **IHM industrial** (Interface Homem-Máquina): uma tela de tubo com botões físicos, num galpão escuro com faíscas de solda. Cada botão abre uma "tela" com uma parte do portfólio.
 
-- **No ar:** https://kleber-franzotti.onrender.com (português) · https://kleber-franzotti.onrender.com/en/ (inglês)
+- **No ar:** https://kleberfranzotti.com (português) · https://kleberfranzotti.com/en/ (inglês)
 - **Versão simples, em lista:** `/simples/` e `/en/simples/` (para quem prefere ler sem a IHM, ou está sem JavaScript)
 
-> **In English:** personal portfolio of Kleber Franzotti das Neves, web developer. Plain HTML/CSS/JS, no build step, hosted as a Render static site. The home page is an interactive HMI (industrial control screen); a plain list version lives at `/en/simples/`.
+> **In English:** personal portfolio of Kleber Franzotti das Neves, web developer. Plain HTML/CSS/JS, no build step, hosted as a Render static site at https://kleberfranzotti.com. The home page is an interactive HMI (industrial control screen); a plain list version lives at `/en/simples/`.
 
 ## Por que uma IHM
 
@@ -74,6 +74,8 @@ tools/og/cartao.html      molde da imagem de prévia do link (não é página do
 tools/og/gerar.js         fotografa o molde e gera assets/img/og/og-pt.jpg e og-en.jpg
 assets/img/og/            imagens de prévia do link (1200 x 630)
 render.yaml               configuração do Render e cabeçalhos de segurança
+robots.txt                avisa aos buscadores que podem ler o site e onde está o sitemap
+sitemap.xml               lista das 4 páginas (PT, EN e as versões simples) para os buscadores
 docs/decisoes.md          registro das decisões do projeto
 ```
 
@@ -100,13 +102,14 @@ Abrir o `index.html` direto pelo explorador de arquivos também funciona, mas se
 ## Como publicar
 
 O site já está ligado ao Render: cada push na `main` publica sozinho.
+
+**Domínio:** `kleberfranzotti.com` (registrado na Hostinger). O DNS da Hostinger aponta para o Render: registro `A` de `@` para `216.24.57.1` e `CNAME` de `www` para `kleber-franzotti.onrender.com`. O endereço oficial é **sem www**; o `www` só redireciona para ele. Se o domínio mudar, troque `SITE` em `tools/gen_ihm.py` (e rode o script), o `<head>` das duas páginas simples, o `robots.txt`, o `sitemap.xml` e o `tools/og/cartao.html` (depois rode `node tools/og/gerar.js`).
 Para montar do zero em outra conta: no Render, **New → Blueprint**, escolha este repositório e o `render.yaml` cria o site.
 
 ## Limitações conhecidas
 
 - No celular, a imagem vertical do fundo tem o braço do robô cortado na própria borda da imagem. Só uma nova imagem resolve.
 - Só o Spin tem tela de detalhes. O código dele não é público (é da empresa), então a tela mostra o site no ar e os fatos, sem link de código.
-- O site está no subdomínio grátis do Render, que pode demorar alguns segundos para abrir depois de um tempo parado. Domínio próprio fica para depois.
 
 ## Contato
 

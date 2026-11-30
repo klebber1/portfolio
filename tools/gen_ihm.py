@@ -19,19 +19,29 @@
 import sys
 
 # ---------------------------------------------------------------------
+# SITE: endereço oficial do site (domínio próprio, sem www e sem barra
+# no fim). Usado no canonical, no og:url, no og:image e no hreflang.
+# Esses campos precisam de endereço completo: os robôs do Google, do
+# LinkedIn e do WhatsApp não entendem caminho relativo.
+# Se o domínio mudar um dia, troque só aqui (e nas páginas simples,
+# no robots.txt e no sitemap.xml, que são arquivos feitos à mão).
+# ---------------------------------------------------------------------
+SITE = 'https://kleberfranzotti.com'
+
+# ---------------------------------------------------------------------
 # L: os textos de cada idioma. Cada chave vira um {nome} no modelo TPL.
 # ---------------------------------------------------------------------
 L = {
  'pt': dict(
     # --- Arquivo de saída e caminhos ---
     # out = arquivo gerado; base = caminho até a raiz ('' ou '../');
-    # content = arquivo de textos das telas; alt_* = endereços das duas versões (hreflang)
+    # content = arquivo de textos das telas; alt_* = endereços completos das duas versões (hreflang)
     out='index.html',
     base='',
     html_lang='pt-BR',
     content='ihm-pt.js',
-    alt_pt='/',
-    alt_en='/en/',
+    alt_pt=SITE + '/',
+    alt_en=SITE + '/en/',
     simple_href='simples/',
     # --- Cabeçalho da página (aba, buscadores, compartilhamento) ---
     # title = título da aba; desc = descrição para buscadores; ogd = descrição ao compartilhar o link;
@@ -42,9 +52,9 @@ L = {
     # --- Prévia do link (Open Graph / X) ---
     # url = endereço completo desta página; og_locale = idioma da prévia; og_alt = o outro idioma;
     # og_img = imagem 1200x630 gerada por tools/og/gerar.js; og_img_alt = descrição da imagem
-    url='https://kleber-franzotti.onrender.com/',
+    url=SITE + '/',
     og_locale='pt_BR', og_alt='en_US',
-    og_img='https://kleber-franzotti.onrender.com/assets/img/og/og-pt.jpg?v=1',
+    og_img=SITE + '/assets/img/og/og-pt.jpg?v=2',
     og_img_alt='Cartão em forma de tela de IHM com o nome Kleber Franzotti das Neves, desenvolvedor web full stack',
     h1='Kleber Franzotti das Neves, desenvolvedor web',
     # --- Textos da moldura da IHM ---
@@ -80,13 +90,13 @@ L = {
  'en': dict(
     # --- Arquivo de saída e caminhos ---
     # out = arquivo gerado; base = caminho até a raiz ('' ou '../');
-    # content = arquivo de textos das telas; alt_* = endereços das duas versões (hreflang)
+    # content = arquivo de textos das telas; alt_* = endereços completos das duas versões (hreflang)
     out='en/index.html',
     base='../',
     html_lang='en',
     content='ihm-en.js',
-    alt_pt='/',
-    alt_en='/en/',
+    alt_pt=SITE + '/',
+    alt_en=SITE + '/en/',
     simple_href='simples/',
     # --- Cabeçalho da página (aba, buscadores, compartilhamento) ---
     # title = título da aba; desc = descrição para buscadores; ogd = descrição ao compartilhar o link;
@@ -94,9 +104,9 @@ L = {
     title='Kleber Franzotti das Neves · Web Developer',
     desc='Kleber Franzotti das Neves, full stack web developer in Mogi Mirim, Brazil. Websites and web systems, from layout to database, with a strong background in electrical and electronics work.',
     ogd='A portfolio shaped like an HMI: websites and web systems, with a strong electrical background. Press the buttons.',
-    url='https://kleber-franzotti.onrender.com/en/',
+    url=SITE + '/en/',
     og_locale='en_US', og_alt='pt_BR',
-    og_img='https://kleber-franzotti.onrender.com/assets/img/og/og-en.jpg?v=1',
+    og_img=SITE + '/assets/img/og/og-en.jpg?v=2',
     og_img_alt='HMI-style screen card with the name Kleber Franzotti das Neves, full stack web developer',
     h1='Kleber Franzotti das Neves, web developer',
     # --- Textos da moldura da IHM ---
@@ -176,9 +186,9 @@ TPL = '''<!doctype html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=17">
-  <script src="{base}assets/js/{content}?v=17" defer></script>
-  <script src="{base}assets/js/ihm.js?v=17" defer></script>
+  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=19">
+  <script src="{base}assets/js/{content}?v=19" defer></script>
+  <script src="{base}assets/js/ihm.js?v=19" defer></script>
 </head>
 <body>
 <!-- Cena do galpão (fundo). A foto, o giroflex (pbeacon), o arco da solda e o ponto da solda (tip)

@@ -303,9 +303,17 @@
      não chamar atenção de quem só tocou de passagem.
      ================================================================= */
 
-  /* Links dos perfis de jogo: preencher quando o Kleber passar.
+  /* Links dos perfis de jogo (abrem em nova aba).
+     steam = perfil do Kleber na Steam, pelo número da conta (Steam ID 64),
+             que não muda mesmo se ele trocar o nome de perfil.
+     discord = convite permanente ("nunca expira") para o servidor do Kleber
+               no Discord. Se trocar, crie o convite novo também como
+               "nunca expira": o padrão do Discord vence em 7 dias.
      Vazio = o botão aparece desligado, com "link em breve". */
-  var GAMER = { steam: '', discord: '' };
+  var GAMER = {
+    steam: 'https://steamcommunity.com/profiles/76561198368001851',
+    discord: 'https://discord.gg/v83Qt6ZhgR'
+  };
 
   var E = T.egg;            /* textos desta parte, em ihm-pt.js / ihm-en.js */
   var HOLD = 10000;         /* tempo que precisa segurar, em ms */
