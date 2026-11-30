@@ -63,3 +63,23 @@ O Render guarda `/assets/` no navegador por 7 dias. Para a mudança aparecer na 
 ## 13. Nome completo no site (30/11/2026)
 
 "Kleber Franzotti das Neves", com o sobrenome sempre numa linha só.
+
+## 14. Tela de detalhes do Spin, sem link de código (30/11/2026)
+
+O cartão do Spin na tela Projetos abre a tela 02.1, com o que o site faz, as tecnologias e números conferidos na base de conhecimento do projeto (159 testes em 20 arquivos, 2 dependências em produção).
+**Por quê:** é o projeto web mais completo do Kleber e merece mais que um cartão.
+**Sem link de código:** o repositório é da empresa e não é público. Publicar uma cópia, mesmo sem a marca, precisa de autorização escrita da Spin.
+
+## 15. Prévia do link ao compartilhar (30/11/2026)
+
+Cada página tem as tags Open Graph e `twitter:card` com título, descrição, endereço completo e uma imagem 1200 x 630 no idioma da página (`assets/img/og/`).
+A imagem é gerada a partir de um molde HTML (`tools/og/cartao.html`) com as mesmas cores e fontes da IHM, para poder ser refeita quando o texto mudar.
+Também entrou o `<link rel="canonical">` em cada página.
+
+## 16. Sem a cascata de faíscas atrás do painel (30/11/2026)
+
+A cascata que saía dos cantos de cima do painel foi retirada a pedido do Kleber: distraía quem estava lendo e não tinha origem na cena. Ficaram só as faíscas da solda do robô.
+
+## 17. Java e Spring Boot fora das habilidades (30/11/2026)
+
+Retirados da lista de habilidades (IHM e versão simples, PT e EN) a pedido do Kleber. Os projetos da faculdade em Java continuam citados na versão simples, como projetos, não como habilidade.

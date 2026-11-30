@@ -18,6 +18,7 @@ Antes de programar, trabalhei com elétrica, eletrônica e chão de fábrica (pa
 |---|---|
 | Teclas de tela (0 a 7) | Início, Sobre, Projetos, Em campo, Histórico, Habilidades, Manual, Contato |
 | Toque na tela | Os botões dentro da tela também navegam |
+| Projetos → "detalhes" | Abre a tela 02.1 com os detalhes do Spin Educação (sem tecla própria; "◂ projetos" volta) |
 | Chave seletora | Troca entre português e inglês |
 | Potenciômetro | Tamanho do texto: 90%, 100% ou 115% |
 | Botão de emergência | Abre direto o contato |
@@ -46,7 +47,7 @@ Privacidade: o site não usa cookies, formulário, analytics nem rastreamento. A
 
 ## Acessibilidade
 
-- Quem tem "reduzir movimento" ligado no sistema não vê a animação de partida nem as faíscas.
+- Quem tem "reduzir movimento" ligado no sistema não vê a animação de partida nem as faíscas (o canvas das faíscas nem começa).
 - Os controles da IHM são botões de verdade, com `aria-label`, e funcionam pelo teclado.
 - Sem JavaScript, a página mostra um aviso com link para a versão simples.
 - A versão simples (`/simples/`) tem todo o conteúdo em texto corrido.
@@ -69,6 +70,9 @@ assets/js/main.js         versão simples: animação do topo, menu, fotos, copi
 assets/img/fundo/         fundo do galpão (computador e celular)
 assets/img/trabalhos/     fotos de trabalho
 tools/gen_ihm.py          gera os dois index.html da IHM
+tools/og/cartao.html      molde da imagem de prévia do link (não é página do site)
+tools/og/gerar.js         fotografa o molde e gera assets/img/og/og-pt.jpg e og-en.jpg
+assets/img/og/            imagens de prévia do link (1200 x 630)
 render.yaml               configuração do Render e cabeçalhos de segurança
 docs/decisoes.md          registro das decisões do projeto
 ```
@@ -90,6 +94,7 @@ Abrir o `index.html` direto pelo explorador de arquivos também funciona, mas se
 - **Moldura da IHM** (botões, rótulos, títulos da página): edite `tools/gen_ihm.py` e rode `python3 tools/gen_ihm.py` na raiz. Não edite os `index.html` da IHM à mão, porque o script sobrescreve.
 - **Versão simples:** direto em `simples/index.html` e `en/simples/index.html`.
 - **Fotos novas:** em `assets/img/trabalhos/`, com no máximo 1000 px no lado maior.
+- **Prévia do link** (o cartão que aparece ao colar o link no WhatsApp, LinkedIn etc.): título e descrição ficam em `tools/gen_ihm.py` (`title`, `ogd`) e no `<head>` das páginas simples. A imagem vem de `tools/og/cartao.html`; para gerar de novo, rode `node tools/og/gerar.js` (precisa do pacote `playwright`) e aumente o `?v=` do `og:image`. LinkedIn e WhatsApp guardam a prévia antiga por um tempo; no LinkedIn dá para forçar pelo Post Inspector (https://www.linkedin.com/post-inspector/).
 - **Cache:** o Render guarda os arquivos de `/assets/` no navegador por 7 dias. Ao mudar qualquer CSS ou JS, aumente o número em `?v=N` nos links (em `tools/gen_ihm.py` e nas duas páginas simples), senão quem já visitou continua vendo a versão antiga.
 
 ## Como publicar
@@ -100,7 +105,7 @@ Para montar do zero em outra conta: no Render, **New → Blueprint**, escolha es
 ## Limitações conhecidas
 
 - No celular, a imagem vertical do fundo tem o braço do robô cortado na própria borda da imagem. Só uma nova imagem resolve.
-- As telas de detalhe de projeto ainda levam para a versão simples; páginas próprias por projeto estão nos planos.
+- Só o Spin tem tela de detalhes. O código dele não é público (é da empresa), então a tela mostra o site no ar e os fatos, sem link de código.
 - O site está no subdomínio grátis do Render, que pode demorar alguns segundos para abrir depois de um tempo parado. Domínio próprio fica para depois.
 
 ## Contato

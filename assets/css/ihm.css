@@ -1136,6 +1136,60 @@ h3 {
   font-size: 12.5px;
 }
 
+/* Botão que parece link (troca de tela dentro do conteúdo): "detalhes →"
+   no cartão do Spin e "◂ projetos" na tela de detalhes. É <button> e não <a>
+   porque não abre endereço nenhum, só chama show() pelo data-s. */
+.lk {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--f-mono);
+  font-size: 12.5px;
+  color: var(--rain);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Lista de destaques da tela de detalhes de projeto: um traço verde-água
+   no lugar da bolinha, e o começo de cada item (<b>) como rótulo. */
+.chk {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.chk li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.chk li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .65em;
+  width: 8px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* Ficha larga da tela de detalhes de projeto: dois pares rótulo | valor
+   por linha, ocupando a largura da tela (no celular volta a um par por linha,
+   ver o @media mais abaixo). */
+.kv.kv2 {
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
+  margin: 14px 0 4px;
+}
+
+/* Na tela de detalhes, o "◂ projetos" fica acima do título com um respiro */
+.view > .lk:first-child {
+  margin-bottom: 10px;
+}
+
 /* Gráfico de barras do caso da iluminação (resistência do cabo). .me = solução do Kleber, .bad = antes */
 .bars {
   display: grid;
@@ -1512,6 +1566,9 @@ h3 {
   }
   .cards, .io, .man, .cols {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .kv.kv2 {
+    grid-template-columns: auto minmax(0, 1fr);
   }
   .bar {
     font-size: 10.5px;

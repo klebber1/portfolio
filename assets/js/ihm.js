@@ -525,9 +525,9 @@
      Um sistema de partículas simples num <canvas> que cobre a tela.
      Cada faísca nasce na ponta da solda, voa, cai pela gravidade,
      quica no chão até 2 vezes e vai esfriando (branco → vermelho).
-     No computador há uma segunda fonte, escondida atrás do painel (CLP):
-     de tempos em tempos sai uma "cascata" de faíscas pelos cantos de
-     cima do painel, que escorre pela lateral até o chão.
+     Só existe essa fonte: a solda do robô. (Até a v15 havia também uma
+     "cascata" saindo de trás do painel; foi retirada a pedido do Kleber
+     em 30/11/2026, porque distraía e não tinha origem na cena.)
      Com "reduzir movimento", nada disso roda.
      ================================================================= */
   if (reduce) return;
@@ -582,28 +582,6 @@
     }
   }
 
-  /* Cascata atrás do painel: n faíscas saindo do canto de cima do painel
-     (lado = -1 esquerdo, +1 direito), jogadas para fora e caindo pela
-     lateral. f = true marca que o "chão" delas é o pé da janela. */
-  function spawnBack(n, side) {
-    var r = $('ihm').getBoundingClientRect();
-    var x = side > 0 ? r.right - r.width * .06 : r.left + r.width * .06;   /* escondido atrás do canto */
-    var sc = Math.max(.7, Math.min(1.4, r.height / 700));
-    for (var i = 0; i < n; i++) {
-      var s = (1 + Math.random() * 3.2) * sc;
-      P.push({
-        x: x + (Math.random() - .5) * 20, y: r.top + 6,
-        vx: side * s, vy: -Math.random() * 2.5 * sc,     /* para fora e um pouco para cima */
-        life: 1,
-        d: .004 + Math.random() * .007,                  /* vivem mais: a queda é longa */
-        b: 0,
-        w: .6 + Math.random() * .7,
-        sc: sc,
-        f: true
-      });
-    }
-  }
-
   /* Cor pela "temperatura" (vida que resta): branco → amarelo → laranja → vermelho escuro */
   function col(l, a) {
     var r = 255, g, b;
@@ -625,7 +603,6 @@
     cx.lineCap = 'round';
 
     if (weldOn) spawn(4 + (Math.random() * 5 | 0));      /* 4 a 8 faíscas novas por quadro */
-    if (backOn) spawnBack(1 + (Math.random() * 3 | 0), backSide);   /* cascata atrás do painel */
 
     /* "Chão" onde as faíscas da solda quicam: bem abaixo da solda (o dobro
        da queda de antes, que era 10% da altura da foto), perto do pé da
@@ -642,9 +619,8 @@
       p.life -= p.d * dt;
 
       /* bateu no chão: quica perdendo força; no 1º quique às vezes solta 2 respingos */
-      var fl = p.f ? H - 14 : floor;                     /* cascata: o chão é o pé da janela */
-      if (p.y > fl && p.b < 2) {
-        p.y = fl; p.vy *= -.3; p.vx *= .55; p.b++;
+      if (p.y > floor && p.b < 2) {
+        p.y = floor; p.vy *= -.3; p.vx *= .55; p.b++;
         if (p.b === 1 && p.life > .4 && Math.random() < .35) spawn(2, p.x, p.y - 1, p.sc * .5);
       }
 
@@ -678,20 +654,6 @@
     }, 700 + Math.random() * 1800);
   }
 
-  /* Cascata atrás do painel (só no computador; no celular o painel ocupa a
-     largura toda e ela não apareceria). Dura 0,6 a 1,6 s, num canto
-     sorteado, e volta depois de 2,5 a 6,5 s. */
-  var backOn = false, backSide = 1;
-  function cascade() {
-    if (innerWidth > 900) {
-      backSide = Math.random() < .5 ? -1 : 1;
-      backOn = true;
-      setTimeout(function () { backOn = false; }, 600 + Math.random() * 1000);
-    }
-    setTimeout(cascade, 2500 + Math.random() * 4000);
-  }
-
   requestAnimationFrame(frame);
   setTimeout(weld, 1200);                                /* primeira solda 1,2 s depois de abrir */
-  setTimeout(cascade, 2600);                             /* primeira cascata um pouco depois */
 })();

@@ -86,7 +86,7 @@ window.IHM = {
       );
     }],
 
-    /* Tela 02: cartões de projeto. "detalhes" leva para a versão simples por enquanto */
+    /* Tela 02: cartões de projeto. "detalhes" do Spin abre a tela spin (abaixo) */
     projetos: ['TELA 02 · PROJETOS', function (B) {
       return (
         '<p class="k">coisas que já estão rodando (ou quase)</p>' +
@@ -97,7 +97,7 @@ window.IHM = {
             '<h3>Spin Educação</h3>' +
             '<p>Site de cursos com matrícula e pagamento online, feito do zero. Checkout PagBank, validação no servidor, LGPD e 159 testes.</p>' +
             '<span class="stk">Node.js · Express · Firestore · PagBank</span>' +
-            '<a href="simples/#projetos">detalhes →</a>' +
+            '<button class="lk" type="button" data-s="spin">detalhes →</button>' +
             '<a href="https://spin-educacao.onrender.com" target="_blank" rel="noopener">site no ar ↗</a>' +
           '</div>' +
           '<div class="card">' +
@@ -114,6 +114,37 @@ window.IHM = {
             '<span class="stk">HTML · CSS · JavaScript</span>' +
           '</div>' +
         '</div>'
+      );
+    }],
+
+    /* Tela 02.1: detalhes do Spin Educação. Não tem tecla própria: abre pelo
+       botão "detalhes" do cartão na tela Projetos e volta por "◂ projetos".
+       Fonte dos números e decisões: base de conhecimento do Spin (Rev. 26).
+       Nada aqui pode ser inventado: se mudar no projeto, mude aqui também. */
+    spin: ['TELA 02.1 · PROJETO SPIN', function (B) {
+      return (
+        '<button class="lk" type="button" data-s="projetos">◂ projetos</button>' +
+        '<p class="k">projeto real · estágio · no ar</p>' +
+        '<h2>Spin Educação</h2>' +
+        '<p>Site de cursos com matrícula e pagamento online, feito do zero para a empresa durante o estágio. Começou como uma página de pagamento e virou o site completo.</p>' +
+        '<dl class="kv kv2">' +
+          '<dt>testes</dt><dd>159 automatizados, em 20 arquivos</dd>' +
+          '<dt>servidor</dt><dd>Node.js 22 · Express</dd>' +
+          '<dt>dependências</dt><dd>só 2 em produção: express e dotenv</dd>' +
+          '<dt>front-end</dt><dd>HTML, CSS e JS puros, sem build</dd>' +
+          '<dt>serviços</dt><dd>PagBank · Firestore · Turnstile · ViaCEP</dd>' +
+          '<dt>hospedagem</dt><dd>Render</dd>' +
+          '<dt>documentos</dt><dd>LGPD, MER, diagramas e manuais</dd>' +
+        '</dl>' +
+        '<ul class="chk">' +
+          '<li><b>Pagamento:</b> checkout do PagBank, então o cartão nunca passa pelo servidor. O preço vem sempre do catálogo no servidor, nunca do navegador. O aviso de pagamento (webhook) tem a assinatura conferida e pode chegar repetido sem duplicar nada.</li>' +
+          '<li><b>Validação no servidor:</b> CPF com dígito verificador, e-mail, telefone, CEP e idade mínima de 18 anos. Sem o aceite da LGPD, o servidor recusa.</li>' +
+          '<li><b>Anti-robô:</b> Cloudflare Turnstile, limite de envios por IP e campo-armadilha. Se a verificação falhar, não grava nada.</li>' +
+          '<li><b>Banco:</b> Firestore em São Paulo, acessado pela API REST com um JWT assinado no próprio Node, sem a biblioteca do Firebase. Só o servidor grava.</li>' +
+          '<li><b>Segurança:</b> política de conteúdo sem script dentro do HTML e logs sem dados pessoais.</li>' +
+        '</ul>' +
+        '<a class="btnl" href="https://spin-educacao.onrender.com" target="_blank" rel="noopener">ver o site no ar ↗</a>' +
+        '<p class="nota mt">Servidor grátis: pode levar uns 30 segundos para acordar.</p>'
       );
     }],
 
@@ -180,7 +211,7 @@ window.IHM = {
         '<h2>Caixa de ferramentas</h2>' +
         '<div class="io">' +
           '<div><h3>DI · web</h3><ul>' + l(['JavaScript', 'TypeScript', 'HTML', 'CSS', 'Node.js', 'Express', 'Next.js', 'React', 'PHP']) + '</ul></div>' +
-          '<div><h3>DI · dados e linguagens</h3><ul>' + l(['PostgreSQL', 'Supabase', 'Firestore', 'MySQL', 'Java', 'Spring Boot', 'C', 'C++', 'Git']) + '</ul></div>' +
+          '<div><h3>DI · dados e linguagens</h3><ul>' + l(['PostgreSQL', 'Supabase', 'Firestore', 'MySQL', 'C', 'C++', 'Git']) + '</ul></div>' +
           '<div><h3>DO · elétrica</h3><ul>' + l(['Comandos e painéis', 'Instal. industriais', 'CLP · NR-12', 'Metrologia', 'NR-10 com SEP', 'NR-35', 'PEMT']) + '</ul></div>' +
         '</div>'
       );

@@ -39,6 +39,13 @@ L = {
     title='Kleber Franzotti das Neves · Desenvolvedor Web',
     desc='Kleber Franzotti das Neves, desenvolvedor web full stack em Mogi Mirim, SP. Sites e sistemas web, do layout ao banco de dados, com base forte em elétrica e eletrônica.',
     ogd='Portfólio em forma de IHM: sites e sistemas web, com base forte em elétrica. Aperte os botões.',
+    # --- Prévia do link (Open Graph / X) ---
+    # url = endereço completo desta página; og_locale = idioma da prévia; og_alt = o outro idioma;
+    # og_img = imagem 1200x630 gerada por tools/og/gerar.js; og_img_alt = descrição da imagem
+    url='https://kleber-franzotti.onrender.com/',
+    og_locale='pt_BR', og_alt='en_US',
+    og_img='https://kleber-franzotti.onrender.com/assets/img/og/og-pt.jpg?v=1',
+    og_img_alt='Cartão em forma de tela de IHM com o nome Kleber Franzotti das Neves, desenvolvedor web full stack',
     h1='Kleber Franzotti das Neves, desenvolvedor web',
     # --- Textos da moldura da IHM ---
     # plate = especificações na plaqueta; foot = rodapé do monitor; screen0 = título antes da partida;
@@ -87,6 +94,10 @@ L = {
     title='Kleber Franzotti das Neves · Web Developer',
     desc='Kleber Franzotti das Neves, full stack web developer in Mogi Mirim, Brazil. Websites and web systems, from layout to database, with a strong background in electrical and electronics work.',
     ogd='A portfolio shaped like an HMI: websites and web systems, with a strong electrical background. Press the buttons.',
+    url='https://kleber-franzotti.onrender.com/en/',
+    og_locale='en_US', og_alt='pt_BR',
+    og_img='https://kleber-franzotti.onrender.com/assets/img/og/og-en.jpg?v=1',
+    og_img_alt='HMI-style screen card with the name Kleber Franzotti das Neves, full stack web developer',
     h1='Kleber Franzotti das Neves, web developer',
     # --- Textos da moldura da IHM ---
     # plate = especificações na plaqueta; foot = rodapé do monitor; screen0 = título antes da partida;
@@ -145,15 +156,29 @@ TPL = '''<!doctype html>
   <link rel="alternate" hreflang="pt-BR" href="{alt_pt}">
   <link rel="alternate" hreflang="en" href="{alt_en}">
   <link rel="icon" href="{base}assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="{url}">
+  <!-- Prévia do link ao compartilhar (WhatsApp, LinkedIn, Facebook, X).
+       Os endereços precisam ser completos (com https://): os robôs desses sites
+       não entendem caminho relativo. A imagem é gerada por tools/og/gerar.js. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kleber Franzotti das Neves">
+  <meta property="og:url" content="{url}">
+  <meta property="og:locale" content="{og_locale}">
+  <meta property="og:locale:alternate" content="{og_alt}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{ogd}">
-  <meta property="og:type" content="website">
+  <meta property="og:image" content="{og_img}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{og_img_alt}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=15">
-  <script src="{base}assets/js/{content}?v=15" defer></script>
-  <script src="{base}assets/js/ihm.js?v=15" defer></script>
+  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=17">
+  <script src="{base}assets/js/{content}?v=17" defer></script>
+  <script src="{base}assets/js/ihm.js?v=17" defer></script>
 </head>
 <body>
 <!-- Cena do galpão (fundo). A foto, o giroflex (pbeacon), o arco da solda e o ponto da solda (tip)
