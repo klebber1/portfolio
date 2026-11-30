@@ -1609,7 +1609,7 @@ body {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -3px 0 rgba(0,0,0,.6), 0 2px 0 #000, 0 50px 90px rgba(0,0,0,.9), 0 0 60px rgba(25,194,176,.06) !important;
 }
 
-/* Computador: painel com tamanho fixo de 1100 × 760 px, centralizado e escalado pelo
+/* Computador: painel com tamanho fixo de 1100 × 780 px, centralizado e escalado pelo
    ihm.js (--s). A transição deixa o "afastar/aproximar" suave. */
 @media (min-width: 901px) {
   .ihm {
@@ -1617,7 +1617,7 @@ body {
     left: 50%;
     top: 50%;
     width: 1100px;
-    height: 760px !important;
+    height: 780px !important;
     max-width: none !important;
     margin: 0 !important;
     transform: translate(-50%, -50%) translateY(var(--y, 0px)) scale(var(--s, .9));
@@ -1835,5 +1835,55 @@ button.btnl {
   .holdbar {
     left: 18px;
     right: 18px;
+  }
+}
+
+/* ================= TELA INICIAL NO COMPUTADOR: TUDO SEM ROLAR =================
+   No computador o painel tem tamanho fixo (1100 × 780, escalado pelo ihm.js),
+   então a tela inicial precisa caber nessa altura. Antes o nome usava "vw"
+   (largura da janela) e crescia demais em monitor largo, empurrando os botões
+   e a linha "Disponível…" para fora da tela. Aqui tudo usa tamanho fixo e
+   espaçamentos um pouco mais curtos. No celular nada disto vale (a tela cresce). */
+@media (min-width: 901px) {
+  .view h1 {
+    font-size: 70px;
+  }
+  .view h1 span {
+    font-size: min(1em, 11.8cqi);   /* sobrenome não encosta na borda curva da tela */
+  }
+  .view .role {
+    margin: 10px 0 14px !important;
+  }
+  .tile {
+    padding: 9px 12px;
+  }
+  .tile small {
+    font-size: 10.5px;
+    white-space: nowrap;        /* rótulo numa linha só ("PROJETOS NO AR") */
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tile strong {
+    font-size: 26px;
+  }
+  .touch {
+    margin-top: 10px;
+  }
+  .touch button {
+    padding: 8px 12px;
+  }
+  .avail {
+    margin: 12px 0 4px !important;
+  }
+  .hintk {
+    margin: 4px 0 0 !important;
+  }
+  /* respiro em cima e embaixo da área de conteúdo um pouco menor (todas as telas) */
+  .view {
+    padding-top: 20px;
+    padding-bottom: 16px;
+  }
+  .view .more {
+    bottom: -16px;              /* acompanha o padding de baixo acima */
   }
 }

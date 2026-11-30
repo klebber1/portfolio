@@ -53,7 +53,7 @@ L = {
     skip='toque ou tecle para pular',
     op='op: kleber',
     zoom='⊖ afastar',
-    simple='versão simples (lista)',
+    simple='versão simples',
     nojs='Esta página é uma IHM interativa e precisa de JavaScript. Veja a <a href="simples/">versão simples</a>.',
     # --- Controles da coluna de comando ---
     # rótulos das plaquinhas; *_aria = o que o leitor de tela fala em cada controle;
@@ -100,7 +100,7 @@ L = {
     skip='tap or press a key to skip',
     op='op: kleber',
     zoom='⊖ zoom out',
-    simple='simple version (list)',
+    simple='simple version',
     nojs='This page is an interactive HMI and needs JavaScript. See the <a href="simples/">simple version</a>.',
     # --- Controles da coluna de comando ---
     # rótulos das plaquinhas; *_aria = o que o leitor de tela fala em cada controle;
@@ -151,9 +151,9 @@ TPL = '''<!doctype html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=13">
-  <script src="{base}assets/js/{content}?v=13" defer></script>
-  <script src="{base}assets/js/ihm.js?v=13" defer></script>
+  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=15">
+  <script src="{base}assets/js/{content}?v=15" defer></script>
+  <script src="{base}assets/js/ihm.js?v=15" defer></script>
 </head>
 <body>
 <!-- Cena do galpão (fundo). A foto, o giroflex (pbeacon), o arco da solda e o ponto da solda (tip)
