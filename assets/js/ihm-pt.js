@@ -22,7 +22,7 @@ window.IHM = {
     more: '▼ role para ver mais',
     almStop: '<b>ALM 01</b> · parada de emergência acionada · operador a caminho',
     almCafe: '<b>ALM 03</b> · nível de café baixo · aperte REABASTECER CAFÉ no painel',
-    almCafe0: '<b>ALM 04</b> · café esgotado · operador em modo economia',
+    almCafe0: '<b>ALM 04</b> · café crítico · operador entrando em modo economia',
     almOk: '<b>OK</b> · sem alarmes ativos · demanda de última hora: nenhuma detectada',
     almLang: '<b>INFO</b> · English version: carregando…',
     egg: {
@@ -172,6 +172,36 @@ window.IHM = {
             '<img src="' + B + 'assets/img/trabalhos/painel-iluminacao-porta.jpg" alt="Porta do painel com 10 chaves seletoras">' +
             '<img src="' + B + 'assets/img/trabalhos/painel-montagem.jpg" alt="Interior de painel com disjuntores e contatores">' +
           '</div>' +
+        '</div>' +
+        /* Segundo trabalho da tela: OUTRO painel, o da iluminação externa do almoxarifado
+           (não é o painel do galpão acima). .sep = linha separando os dois trabalhos */
+        '<p class="k sep">outro painel · almoxarifado</p>' +
+        '<h2>Iluminação externa</h2>' +
+        '<div class="cols">' +
+          '<div>' +
+            '<p>Montei o painel de automação da iluminação externa do almoxarifado e coordenei a instalação. Uma chave seletora de 3 posições escolhe o modo: manual, desligado ou automático, comandado por fotocélula.</p>' +
+            '<p>Um sinaleiro para cada modo: âmbar no manual, verde no automático. Desligado, os dois ficam apagados.</p>' +
+          '</div>' +
+          '<div class="pics one">' +
+            '<img src="' + B + 'assets/img/trabalhos/painel-externa-interno.jpg" alt="Painel aberto: fiação da porta amarrada, disjuntor bipolar, contator e bornes em trilho DIN">' +
+          '</div>' +
+        '</div>' +
+        /* Os 3 estados da chave seletora, lado a lado. A bolinha (.lt) repete a cor do sinaleiro aceso */
+        '<div class="est">' +
+          '<figure><img src="' + B + 'assets/img/trabalhos/painel-externa-manual.jpg" alt="Chave em MANUAL, sinaleiro âmbar aceso"><figcaption><i class="lt am"></i>manual</figcaption></figure>' +
+          '<figure><img src="' + B + 'assets/img/trabalhos/painel-externa-desligado.jpg" alt="Chave em DESLIGADO, nenhum sinaleiro aceso"><figcaption><i class="lt"></i>desligado</figcaption></figure>' +
+          '<figure><img src="' + B + 'assets/img/trabalhos/painel-externa-automatico.jpg" alt="Chave em AUTOMÁTICO, sinaleiro verde aceso"><figcaption><i class="lt vd"></i>automático</figcaption></figure>' +
+        '</div>' +
+        /* Terceiro trabalho da tela: painel da iluminação externa da OFICINA (2 circuitos).
+           Mesmo funcionamento do painel do almoxarifado; instalado, mas ainda sem a fiação */
+        '<p class="k sep">outro painel · oficina · instalado, aguardando fiação</p>' +
+        '<h2>Iluminação externa da oficina</h2>' +
+        '<p>Montei também o painel da oficina e coordenei a instalação. O funcionamento é o mesmo do almoxarifado (manual, desligado ou automático por fotocélula), mas com 2 circuitos: a iluminação externa lateral e a frontal da oficina. Cada circuito tem a sua chave seletora e os seus sinaleiros, âmbar e verde.</p>' +
+        '<p>Já está instalado no local. Falta puxar a fiação para entrar em operação.</p>' +
+        /* .duo: foto em pé + foto deitada com a mesma altura, embaixo do texto (ver ihm.css) */
+        '<div class="pics duo">' +
+          '<img src="' + B + 'assets/img/trabalhos/painel-oficina-frente.jpg" alt="Frente do painel da oficina: duas chaves seletoras e dois pares de sinaleiros, âmbar e verde">' +
+          '<img src="' + B + 'assets/img/trabalhos/painel-oficina-interno.jpg" alt="Painel da oficina aberto: disjuntores e dois contatores em trilho DIN, porta com a fiação amarrada">' +
         '</div>'
       );
     }],

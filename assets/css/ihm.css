@@ -440,9 +440,13 @@ a {
   color: var(--ok);
 }
 
-/* Alarme crítico (café vazio): só o rótulo "ALM 04" fica vermelho e pisca devagar.
-   Discreto de propósito: não toca som, não cobre a tela e não trava nenhum botão.
+/* Alarme crítico (café em 10% ou menos): a linha inteira fica vermelha e o rótulo "ALM 04" pisca devagar.
+   Não toca som, não cobre a tela e não trava nenhum botão.
    Com "reduzir movimento" ligado no sistema, fica vermelho fixo (regra no fim do arquivo). */
+.abar .alm.crit {
+  color: var(--bad);
+}
+
 .abar .alm.crit b {
   color: var(--bad);
   animation: almblink 1.4s steps(2) infinite;
@@ -1015,9 +1019,33 @@ h3 {
   background: var(--warn);
 }
 
-/* Café em 0%: número em vermelho no medidor da tela inicial */
+/* Café crítico (10% ou menos): número e barra em vermelho no medidor da tela inicial */
 .tile.empty strong {
   color: var(--bad);
+}
+
+.tile.empty .m i {
+  background: var(--bad);
+}
+
+/* Selo "ALM 04" dentro do medidor: escondido, só aparece no café crítico e pisca
+   no mesmo ritmo da linha de alarme (no celular é o único alarme à vista na tela inicial) */
+.tile .ta {
+  display: none;
+}
+
+.tile.empty .ta {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 6px;
+  border: 1px solid var(--bad);
+  border-radius: 3px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  color: var(--bad);
+  vertical-align: middle;
+  animation: almblink 1.4s steps(2) infinite;
 }
 
 /* Botões de toque da tela inicial */
@@ -1285,6 +1313,88 @@ h3 {
   border-radius: 4px;
   display: block;
   filter: saturate(.85);
+}
+
+/* Uma foto só, deitada (interior do painel de iluminação externa) */
+.pics.one {
+  grid-template-columns: 1fr;
+}
+
+.pics.one img {
+  aspect-ratio: 4/3;
+}
+
+/* Duas fotos lado a lado com a mesma altura: uma em pé (3:4) e uma deitada (4:3).
+   Larguras 9 e 16 = 0,75 : 1,33, a proporção das duas fotos */
+.pics.duo {
+  grid-template-columns: 9fr 16fr;
+  max-width: 620px;
+  margin-top: 4px;
+}
+
+.pics.duo img + img {
+  aspect-ratio: 4/3;
+}
+
+/* Linha que separa dois trabalhos na mesma tela (tela 03) */
+.view .k.sep {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+/* Os 3 estados da chave seletora (manual, desligado, automático), lado a lado.
+   Mesma proporção 3:4 das outras fotos; a legenda em mono imita a plaquinha do painel. */
+.est {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+  max-width: 620px;
+}
+
+.est figure {
+  margin: 0;
+}
+
+.est img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+  filter: saturate(.85);
+}
+
+.est figcaption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* Bolinha = sinaleiro. Sem classe: apagado; .am = âmbar aceso; .vd = verde aceso */
+.est .lt {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: #3a3a3a;
+}
+
+.est .lt.am {
+  background: #ffb21a;
+  box-shadow: 0 0 6px #ffb21a;
+}
+
+.est .lt.vd {
+  background: #39e46f;
+  box-shadow: 0 0 6px #39e46f;
 }
 
 /* Tabela do histórico. .now = emprego atual (data em verde) */
