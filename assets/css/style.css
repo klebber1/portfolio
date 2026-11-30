@@ -106,7 +106,8 @@ button { font: inherit; cursor: pointer; }
 }
 .name > span { display: block; }
 .name .ch.scr { color: var(--rain); }
-.name > span:last-child { color: var(--accent); text-shadow: 0 0 22px rgba(25,194,176,.35); }
+.name { container-type: inline-size; }
+.name > span:last-child { color: var(--accent); text-shadow: 0 0 22px rgba(25,194,176,.35); white-space: nowrap; font-size: min(1em, 11.1cqi); } /* sobrenome sempre numa linha só */
 .sub { max-width: 54ch; font-size: clamp(17px, 1.9vw, 20px); margin: 0; opacity: .9; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; }
 .btn {
