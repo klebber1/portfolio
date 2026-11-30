@@ -92,7 +92,7 @@ O site passa a ser `https://kleberfranzotti.com` (registrado na Hostinger, apont
 
 ## 19. Alarme de café vazio (30/11/2026)
 
-O café da IHM agora desce até 0% (antes parava em 18%). Em 0% aparece o alarme `ALM 04 · café esgotado`, com o rótulo em vermelho piscando devagar, a lâmpada ALM piscando e o número do medidor em vermelho. O botão REABASTECER CAFÉ volta tudo ao normal.
+O café da IHM agora desce até 0% (antes parava em 18%). Em 0% aparecia o alarme `ALM 04 · café esgotado` (mudou na decisão 22), com o rótulo em vermelho piscando devagar, a lâmpada ALM piscando e o número do medidor em vermelho. O botão REABASTECER CAFÉ volta tudo ao normal.
 **Por quê:** pedido do Kleber, para a piada do café ter um final.
 **Regras:** é discreto de propósito. Não toca som, não cobre a tela e não trava nenhum botão. Com "reduzir movimento" ligado no sistema, nada pisca e fica só o vermelho. A emergência continua com prioridade sobre o alarme de café.
 
@@ -101,3 +101,19 @@ O café da IHM agora desce até 0% (antes parava em 18%). Em 0% aparece o alarme
 Tela 06, em PT e EN: condições ideais de operação, ponto forte de fábrica, limitações conhecidas, frase de fábrica e histórico de versões. Os textos são os que o Kleber aprovou na entrevista do manual, sem acréscimos.
 **Por quê:** a frase de fábrica ("Se está funcionando, não mexe.") fica logo depois da limitação "precisa saber como funciona", porque uma brinca com a outra.
 **Cuidados:** as condições ideais não citam trabalhar sozinho nem à noite, a pedido do Kleber. No histórico de versões, ADS aparece como "concluindo", porque o curso ainda não terminou.
+
+## 21. Mais dois trabalhos em campo: painéis de iluminação externa (30/11/2026)
+
+A tela 03 (e a seção "em campo" da versão simples) ganhou dois trabalhos, além do caso do galpão:
+- **Almoxarifado:** painel de automação da iluminação externa. Uma foto por dentro e três da frente, uma para cada posição da chave seletora (manual, desligado, automático), lado a lado.
+- **Oficina:** painel com o mesmo funcionamento, mas com 2 circuitos (iluminação externa lateral e frontal). Instalado, aguardando a fiação. Uma foto da frente e uma por dentro.
+
+São **outros painéis**, não o da iluminação do galpão, e o texto diz isso.
+**Por quê:** os três estados mostram o funcionamento sem precisar de texto: âmbar aceso no manual, nada aceso no desligado, verde aceso no automático.
+**Cuidados:** as legendas falam só do que aparece nas fotos. Confirmado pelo Kleber: o modo automático é por fotocélula; ele montou os painéis e coordenou a instalação (a equipe dele instalou), então o texto diz "montei e coordenei a instalação". As fotos foram reduzidas para no máximo 1000 px e salvas sem os dados do celular (EXIF, que pode ter localização).
+
+## 22. Alarme crítico do café em 10%, visível também no celular (30/11/2026)
+
+O alarme vermelho (`ALM 04`) passou de 0% para **10%** (`CAFE_CRIT` em `assets/js/ihm.js`; para usar 5%, troque só esse número). Do 10% para baixo, o medidor da tela inicial fica vermelho, mostra um selo `ALM 04` piscando, a linha de alarme fica toda vermelha e a lâmpada ALM pisca.
+**Por quê:** o Kleber viu o café chegar a 0% sem ver alarme. No teste, o alarme disparava, mas só na linha de alarme e nas lâmpadas, que no celular ficam abaixo da tela inicial (fora da vista de quem olha o medidor). O selo dentro do próprio medidor resolve isso.
+**Também:** a linha de alarme agora é recalculada a cada passo do café, e não só nos valores exatos em que muda.

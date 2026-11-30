@@ -23,7 +23,7 @@ window.IHM = {
     more: '▼ scroll for more',
     almStop: '<b>ALM 01</b> · emergency stop pressed · operator on the way',
     almCafe: '<b>ALM 03</b> · coffee level low · press REFILL COFFEE on the panel',
-    almCafe0: '<b>ALM 04</b> · coffee tank empty · operator in power-saving mode',
+    almCafe0: '<b>ALM 04</b> · coffee critical · operator entering power-saving mode',
     almOk: '<b>OK</b> · no active alarms · last-minute requests: none detected',
     almLang: '<b>INFO</b> · versão em português: carregando…',
     egg: {
@@ -172,6 +172,36 @@ window.IHM = {
             '<img src="' + B + 'assets/img/trabalhos/painel-iluminacao-porta.jpg" alt="Panel door with 10 selector switches">' +
             '<img src="' + B + 'assets/img/trabalhos/painel-montagem.jpg" alt="Inside of a panel with breakers and contactors">' +
           '</div>' +
+        '</div>' +
+        /* Segundo trabalho da tela: OUTRO painel, o da iluminação externa do almoxarifado
+           (não é o painel do galpão acima). .sep = linha separando os dois trabalhos */
+        '<p class="k sep">another panel · storeroom</p>' +
+        '<h2>Outdoor lighting</h2>' +
+        '<div class="cols">' +
+          '<div>' +
+            '<p>I built the automation panel for the storeroom outdoor lighting and coordinated its installation. A 3-position selector switch sets the mode: manual, off, or automatic, controlled by a photocell.</p>' +
+            '<p>One pilot light per mode: amber for manual, green for automatic. In off, both stay dark.</p>' +
+          '</div>' +
+          '<div class="pics one">' +
+            '<img src="' + B + 'assets/img/trabalhos/painel-externa-interno.jpg" alt="Open panel: tied door wiring, two-pole breaker, contactor and terminal blocks on DIN rail">' +
+          '</div>' +
+        '</div>' +
+        /* Os 3 estados da chave seletora, lado a lado. A bolinha (.lt) repete a cor do sinaleiro aceso */
+        '<div class="est">' +
+          '<figure><img src="' + B + 'assets/img/trabalhos/painel-externa-manual.jpg" alt="Switch on MANUAL, amber pilot light on"><figcaption><i class="lt am"></i>manual</figcaption></figure>' +
+          '<figure><img src="' + B + 'assets/img/trabalhos/painel-externa-desligado.jpg" alt="Switch on OFF, no pilot light on"><figcaption><i class="lt"></i>off</figcaption></figure>' +
+          '<figure><img src="' + B + 'assets/img/trabalhos/painel-externa-automatico.jpg" alt="Switch on AUTOMATIC, green pilot light on"><figcaption><i class="lt vd"></i>automatic</figcaption></figure>' +
+        '</div>' +
+        /* Terceiro trabalho da tela: painel da iluminação externa da OFICINA (2 circuitos).
+           Mesmo funcionamento do painel do almoxarifado; instalado, mas ainda sem a fiação */
+        '<p class="k sep">another panel · workshop · installed, awaiting wiring</p>' +
+        '<h2>Workshop outdoor lighting</h2>' +
+        '<p>I also built the workshop panel and coordinated its installation. It works the same as the storeroom one (manual, off, or automatic by photocell), but with 2 circuits: the side and the front outdoor lighting of the workshop. Each circuit has its own selector switch and its own amber and green pilot lights.</p>' +
+        '<p>Already installed on site. The field wiring still has to be pulled before it goes into operation.</p>' +
+        /* .duo: foto em pé + foto deitada com a mesma altura, embaixo do texto (ver ihm.css) */
+        '<div class="pics duo">' +
+          '<img src="' + B + 'assets/img/trabalhos/painel-oficina-frente.jpg" alt="Front of the workshop panel: two selector switches and two pairs of amber and green pilot lights">' +
+          '<img src="' + B + 'assets/img/trabalhos/painel-oficina-interno.jpg" alt="Workshop panel open: breakers and two contactors on DIN rail, door with tied wiring">' +
         '</div>'
       );
     }],

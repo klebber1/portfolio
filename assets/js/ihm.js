@@ -53,6 +53,9 @@
   /* Estado geral da IHM */
   var cur = 'home';      /* id da tela que está aparecendo agora */
   var cafe = 87;         /* nível de café em %: só uma brincadeira */
+  var CAFE_BAIXO = 25;   /* abaixo disto: alarme amarelo (ALM 03), lâmpada CAFÉ acesa */
+  var CAFE_CRIT = 10;    /* deste valor para baixo: alarme vermelho (ALM 04), medidor vermelho, ALM piscando.
+                            Para mudar o ponto do alarme (ex.: 5%), troque só este número. */
   var gamer = false;     /* true enquanto o modo escondido (item 6) está ligado */
   var booted = false;    /* true depois que a animação de partida termina */
 
@@ -63,11 +66,15 @@
      ================================================================= */
 
   /* Medidor de café. Só mostra o nível: quem reabastece é o botão
-     "reabastecer café" na coluna de comando (#refill, criado no gen_ihm.py). */
+     "reabastecer café" na coluna de comando (#refill, criado no gen_ihm.py).
+     .ta = selo "ALM 04" dentro do próprio medidor, que só aparece no nível crítico.
+     Ele existe porque, no celular, a linha de alarme e as lâmpadas ficam abaixo
+     da tela inicial: sem o selo, quem olha o medidor não vê alarme nenhum. */
   function cafeTile() {
-    return '<div class="tile' + (cafe < 25 ? ' low' : '') + '" id="tcafe">' +
+    return '<div class="tile' + (cafe < CAFE_BAIXO ? ' low' : '') + (cafe <= CAFE_CRIT ? ' empty' : '') + '" id="tcafe">' +
       '<small>' + T.cafe + '</small>' +
       '<strong>' + cafe + '<em>%</em></strong>' +
+      '<span class="ta">ALM 04</span>' +              /* selo de alarme; só aparece com a classe .empty */
       '<span class="m"><i></i></span>' +             /* barra; a largura é ajustada em paintCafe() */
       '</div>';
   }
@@ -143,14 +150,14 @@
   }
 
   /* Escolhe a mensagem da linha de alarme. A ordem é a prioridade:
-     emergência > modo escondido > café vazio > café baixo > tudo certo.
-     Café vazio usa a classe "crit": rótulo vermelho piscando (ver ihm.css).
+     emergência > modo escondido > café crítico (<= CAFE_CRIT) > café baixo > tudo certo.
+     Café crítico usa a classe "crit": linha toda em vermelho e rótulo piscando (ver ihm.css).
      É só texto na linha de alarme: não toca som e não bloqueia nenhum botão. */
   function setAlm() {
     if (cur === 'estop') { alm.className = 'alm'; alm.innerHTML = T.almStop; return; }
     if (gamer) { alm.className = 'alm'; alm.innerHTML = T.egg.alm; return; }
-    if (cafe === 0) { alm.className = 'alm crit'; alm.innerHTML = T.almCafe0; }
-    else if (cafe < 25) { alm.className = 'alm'; alm.innerHTML = T.almCafe; }
+    if (cafe <= CAFE_CRIT) { alm.className = 'alm crit'; alm.innerHTML = T.almCafe0; }
+    else if (cafe < CAFE_BAIXO) { alm.className = 'alm'; alm.innerHTML = T.almCafe; }
     else { alm.className = 'alm ok'; alm.innerHTML = T.almOk; }
   }
 
@@ -278,29 +285,30 @@
   setInterval(clk, 10000);
 
   /* Atualiza tudo o que mostra o café: lâmpadas e medidor (se a tela inicial estiver aberta).
-     Abaixo de 25%: lâmpada amarela acesa. Em 0%: a lâmpada vermelha (ALM) também pisca,
+     Abaixo de CAFE_BAIXO: lâmpada amarela acesa. Em CAFE_CRIT ou menos: a lâmpada vermelha (ALM) também pisca,
      a não ser que a emergência esteja acionada (aí ela fica acesa fixa, como antes). */
   function paintCafe() {
-    py.classList.toggle('on', cafe < 25);
-    pr.classList.toggle('blink', cafe === 0 && cur !== 'estop');
-    $('refill').classList.toggle('low', cafe < 25);   /* lente do botão de café acende amarela */
+    py.classList.toggle('on', cafe < CAFE_BAIXO);
+    pr.classList.toggle('blink', cafe <= CAFE_CRIT && cur !== 'estop');
+    $('refill').classList.toggle('low', cafe < CAFE_BAIXO);   /* lente do botão de café acende amarela */
     var tc = $('tcafe');
     if (tc) {
       tc.querySelector('strong').innerHTML = cafe + '<em>%</em>';
       tc.querySelector('.m i').style.width = cafe + '%';
-      tc.classList.toggle('low', cafe < 25);
-      tc.classList.toggle('empty', cafe === 0);       /* número e barra em vermelho */
+      tc.classList.toggle('low', cafe < CAFE_BAIXO);
+      tc.classList.toggle('empty', cafe <= CAFE_CRIT);  /* número e barra em vermelho */
     }
   }
 
-  /* O café baixa 1% a cada 2,5 s até zerar (de 87% leva uns 3,5 minutos).
-     Ao passar de 25% para 24%, aparece o alarme "café baixo"; em 0%, o alarme
-     de café vazio. É uma piada, não um dado real. */
+  /* O café baixa 1% a cada 2,5 s até zerar (de 87% até 10% leva uns 3 minutos).
+     Ao passar de 25% para 24%, aparece o alarme "café baixo"; em 10%, o alarme
+     crítico. A linha de alarme é recalculada a cada passo, para nunca ficar
+     com a mensagem errada. É uma piada, não um dado real. */
   setInterval(function () {
     if (cafe <= 0) return;
     cafe -= 1;
     paintCafe();
-    if (cafe === 24 || cafe === 0) setAlm();
+    setAlm();
   }, 2500);
 
   /* =================================================================

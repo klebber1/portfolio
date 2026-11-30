@@ -603,6 +603,31 @@ section.s.alt {
   aspect-ratio: 4 / 3;
 }
 
+/* Foto em pé + foto deitada com a mesma altura (painel da oficina).
+   Larguras 9 e 16 = 0,75 : 1,33, a proporção das duas fotos */
+.gal.duo {
+  grid-template-columns: 9fr 16fr;
+}
+
+.gal.duo figure + figure img {
+  aspect-ratio: 4 / 3;
+}
+
+/* Segundo trabalho na seção "em campo": espaço e linha separando do primeiro */
+.case.mt {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+/* As 3 fotos dos estados da chave seletora, lado a lado (também no celular).
+   max-width: no computador, sem limite cada foto ficaria com quase 500 px de altura */
+.gal.tri {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 10px;
+  max-width: 760px;
+}
+
 /* visualizador de fotos */
 .lb {
   position: fixed;
