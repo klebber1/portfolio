@@ -131,9 +131,11 @@
   };
   var ph = $('photo'), tip = $('tip'), bea = $('pbeacon'), curSrc = '';
   function cover() {
-    var W = innerWidth, H = innerHeight, m = W > 900 ? IM.pc : IM.cel, s = Math.max(W / m.w, H / m.h), w = m.w * s, h = m.h * s;
+    /* computador: cobre a tela. celular/tablet: largura inteira (nada cortado dos lados, o robô aparece todo);
+       se sobrar espaço embaixo, a foto fica no topo e some num degradê para o preto */
+    var W = innerWidth, H = innerHeight, pc = W > 900, m = pc ? IM.pc : IM.cel, s = pc ? Math.max(W / m.w, H / m.h) : W / m.w, w = m.w * s, h = m.h * s;
     if (curSrc !== m.src) { ph.style.backgroundImage = 'url("' + m.src + '")'; curSrc = m.src; }
-    ph.style.width = w + 'px'; ph.style.height = h + 'px'; ph.style.left = (W - w) / 2 + 'px'; ph.style.top = (H - h) * m.py + 'px';
+    ph.style.width = w + 'px'; ph.style.height = h + 'px'; ph.style.left = (W - w) / 2 + 'px'; ph.style.top = (h < H ? 0 : (H - h) * m.py) + 'px';
     tip.style.left = m.tip[0] + '%'; tip.style.top = m.tip[1] + '%'; bea.style.left = m.bea[0] + '%'; bea.style.top = m.bea[1] + '%';
   }
 
