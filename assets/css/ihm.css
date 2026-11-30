@@ -440,6 +440,20 @@ a {
   color: var(--ok);
 }
 
+/* Alarme crítico (café vazio): só o rótulo "ALM 04" fica vermelho e pisca devagar.
+   Discreto de propósito: não toca som, não cobre a tela e não trava nenhum botão.
+   Com "reduzir movimento" ligado no sistema, fica vermelho fixo (regra no fim do arquivo). */
+.abar .alm.crit b {
+  color: var(--bad);
+  animation: almblink 1.4s steps(2) infinite;
+}
+
+@keyframes almblink {
+  50% {
+    opacity: .25;
+  }
+}
+
 /* Rodapé do monitor, com o LED verde de "ligado" */
 .crtfoot {
   grid-column: 1 / -1;
@@ -694,6 +708,16 @@ a {
 }
 
 .pilot.r.on i::before {
+  box-shadow: inset 0 -3px 5px rgba(0,0,0,.4), 0 0 14px #ff3b30;
+}
+
+/* Lâmpada vermelha piscando: café vazio (classe .blink posta pelo paintCafe() no ihm.js) */
+.pilot.r.blink i {
+  --lens: radial-gradient(circle, #ffb0a8, #e3261b 70%);
+  animation: almblink 1.4s steps(2) infinite;
+}
+
+.pilot.r.blink i::before {
   box-shadow: inset 0 -3px 5px rgba(0,0,0,.4), 0 0 14px #ff3b30;
 }
 
@@ -989,6 +1013,11 @@ h3 {
 
 .tile.low .m i {
   background: var(--warn);
+}
+
+/* Café em 0%: número em vermelho no medidor da tela inicial */
+.tile.empty strong {
+  color: var(--bad);
 }
 
 /* Botões de toque da tela inicial */
@@ -1356,6 +1385,63 @@ h3 {
 .man span {
   font-size: 14px;
   color: var(--body2);
+}
+
+/* Subtítulos dentro do manual (Limitações conhecidas, Histórico de versões):
+   mesmo estilo dos títulos do mapa de E/S da tela de habilidades */
+.mh {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--rain);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin: 22px 0 8px;
+}
+
+/* Limitações conhecidas: lista com um triângulo de aviso amarelo no lugar da bolinha */
+.lim {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  max-width: 900px;
+  font-size: 14px;
+  color: var(--body2);
+}
+
+.lim li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.lim li::before {
+  content: "⚠";
+  position: absolute;
+  left: 0;
+  color: var(--warn);
+}
+
+/* Frase de fábrica: plaquinha de aviso gravada, logo abaixo das limitações */
+.view p.frase {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  font-family: var(--f-mono);
+  font-size: 14px;
+  color: var(--rain);
+}
+
+.frase small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 2px;
 }
 
 /* Botões-link (LinkedIn, GitHub, e-mail) */

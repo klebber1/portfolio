@@ -22,6 +22,7 @@ window.IHM = {
     more: '▼ role para ver mais',
     almStop: '<b>ALM 01</b> · parada de emergência acionada · operador a caminho',
     almCafe: '<b>ALM 03</b> · nível de café baixo · aperte REABASTECER CAFÉ no painel',
+    almCafe0: '<b>ALM 04</b> · café esgotado · operador em modo economia',
     almOk: '<b>OK</b> · sem alarmes ativos · demanda de última hora: nenhuma detectada',
     almLang: '<b>INFO</b> · English version: carregando…',
     egg: {
@@ -227,8 +228,27 @@ window.IHM = {
           '<div><b>Comunicação</b><span>Pessoalmente é o canal preferido. Mudança de última hora não é suportada pelo fabricante.</span></div>' +
           '<div><b>Travou?</b><span>Muda de tarefa ou vai jogar. Às vezes a solução volta junto.</span></div>' +
           '<div><b>Garantia</b><span>Prazo combinado, tudo documentado, dúvidas respondidas.*</span></div>' +
+          '<div><b>Condições ideais de operação</b><span>Rende mais com foco e poucas interrupções. Trilha sonora obrigatória.</span></div>' +
+          '<div><b>Ponto forte de fábrica</b><span>Se quebrou e tem fio, me chamam.</span></div>' +
         '</div>' +
-        '<p class="nota mt">* válido para o escopo original.</p>'
+        '<p class="nota mt">* válido para o escopo original.</p>' +
+        /* Limitações: a frase de fábrica vem logo depois da curiosidade, de propósito (uma contradiz a outra) */
+        '<h3 class="mh">Limitações conhecidas</h3>' +
+        '<ul class="lim">' +
+          '<li>Ao ligar de manhã, opera em modo economia: pouca conversa até o primeiro café.</li>' +
+          '<li>Não se contenta em saber que funciona, precisa saber como funciona, mesmo quando ninguém pediu.</li>' +
+        '</ul>' +
+        '<p class="frase"><small>frase de fábrica</small>“Se está funcionando, não mexe.”</p>' +
+        /* Histórico de versões: marcos pessoais, do mais recente para o mais antigo (mesma tabela da tela 04) */
+        '<h3 class="mh">Histórico de versões</h3>' +
+        '<table class="hist">' +
+          '<tbody>' +
+            '<tr class="now"><td>2026</td><td>Concluindo ADS na Fatec Mogi Mirim.</td></tr>' +
+            '<tr><td>fev/2025</td><td>Nascimento do filho.</td></tr>' +
+            '<tr><td>24/01/2024</td><td>Casamento no civil.</td></tr>' +
+            '<tr><td>2012</td><td>Mudança de São Paulo para Mogi Mirim.</td></tr>' +
+          '</tbody>' +
+        '</table>'
       );
     }],
 

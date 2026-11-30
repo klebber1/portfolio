@@ -103,7 +103,7 @@
   var back = $('back');      /* botão "◂ início" na barra de status */
   var alm = $('alm');        /* linha de alarme, embaixo da tela */
   var py = $('py');          /* lâmpada piloto amarela (café baixo) */
-  var pr = $('pr');          /* lâmpada piloto vermelha (emergência) */
+  var pr = $('pr');          /* lâmpada piloto vermelha (emergência; pisca com o café vazio) */
   var estop = $('estop');    /* botão de emergência */
 
   /* Cria uma tecla para cada tela: 0 a 3 à esquerda do tubo, 4 a 7 à direita */
@@ -143,11 +143,14 @@
   }
 
   /* Escolhe a mensagem da linha de alarme. A ordem é a prioridade:
-     emergência > modo escondido > café baixo > tudo certo. */
+     emergência > modo escondido > café vazio > café baixo > tudo certo.
+     Café vazio usa a classe "crit": rótulo vermelho piscando (ver ihm.css).
+     É só texto na linha de alarme: não toca som e não bloqueia nenhum botão. */
   function setAlm() {
     if (cur === 'estop') { alm.className = 'alm'; alm.innerHTML = T.almStop; return; }
     if (gamer) { alm.className = 'alm'; alm.innerHTML = T.egg.alm; return; }
-    if (cafe < 25) { alm.className = 'alm'; alm.innerHTML = T.almCafe; }
+    if (cafe === 0) { alm.className = 'alm crit'; alm.innerHTML = T.almCafe0; }
+    else if (cafe < 25) { alm.className = 'alm'; alm.innerHTML = T.almCafe; }
     else { alm.className = 'alm ok'; alm.innerHTML = T.almOk; }
   }
 
@@ -172,7 +175,7 @@
   });
 
   /* Botão "reabastecer café" na coluna de comando: enche o café para 100%,
-     apaga a lâmpada amarela e limpa o alarme de café baixo. */
+     apaga as lâmpadas de café e limpa o alarme (baixo ou vazio). */
   $('refill').addEventListener('click', function () { cafe = 100; paintCafe(); setAlm(); });
   back.addEventListener('click', function () { show('home'); });
 
@@ -274,25 +277,30 @@
   clk();
   setInterval(clk, 10000);
 
-  /* Atualiza tudo o que mostra o café: lâmpada amarela e medidor (se a tela inicial estiver aberta) */
+  /* Atualiza tudo o que mostra o café: lâmpadas e medidor (se a tela inicial estiver aberta).
+     Abaixo de 25%: lâmpada amarela acesa. Em 0%: a lâmpada vermelha (ALM) também pisca,
+     a não ser que a emergência esteja acionada (aí ela fica acesa fixa, como antes). */
   function paintCafe() {
     py.classList.toggle('on', cafe < 25);
+    pr.classList.toggle('blink', cafe === 0 && cur !== 'estop');
     $('refill').classList.toggle('low', cafe < 25);   /* lente do botão de café acende amarela */
     var tc = $('tcafe');
     if (tc) {
       tc.querySelector('strong').innerHTML = cafe + '<em>%</em>';
       tc.querySelector('.m i').style.width = cafe + '%';
       tc.classList.toggle('low', cafe < 25);
+      tc.classList.toggle('empty', cafe === 0);       /* número e barra em vermelho */
     }
   }
 
-  /* O café baixa 1% a cada 2,5 s e para em 18%. Ao passar de 25% para 24%,
-     o alarme "café baixo" aparece (é uma piada, não um dado real). */
+  /* O café baixa 1% a cada 2,5 s até zerar (de 87% leva uns 3,5 minutos).
+     Ao passar de 25% para 24%, aparece o alarme "café baixo"; em 0%, o alarme
+     de café vazio. É uma piada, não um dado real. */
   setInterval(function () {
-    if (cafe <= 18) return;
+    if (cafe <= 0) return;
     cafe -= 1;
     paintCafe();
-    if (cafe === 24) setAlm();
+    if (cafe === 24 || cafe === 0) setAlm();
   }, 2500);
 
   /* =================================================================
