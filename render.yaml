@@ -1,6 +1,15 @@
 # Render Blueprint · site estático do portfólio
 # Requisitos: RNF-OP-01 (Static Site grátis, deploy a cada push na main),
 # RNF-SEG-01 (cabeçalhos de segurança; CSP sem 'unsafe-inline').
+#
+# Cabeçalhos de segurança: o servidor do Render manda estas linhas junto com
+# cada página. O navegador do visitante lê e obedece. Explicação de cada um e
+# os testes para conferir: docs/seguranca.md.
+#
+# ATENÇÃO ao mexer na Content-Security-Policy (CSP): se um arquivo novo vier
+# de outro site (fonte, script, imagem), ele é bloqueado até ser liberado aqui.
+# Depois de cada mudança, abra o site com o F12 aberto, aba "Console", e veja
+# se apareceu erro de "Content Security Policy".
 services:
   - type: web
     name: kleber-franzotti
@@ -9,18 +18,59 @@ services:
     staticPublishPath: .
     autoDeploy: true
     headers:
+      # CSP: lista do que a página pode carregar.
+      #   default-src 'self'       -> por padrão, só arquivos do próprio site
+      #   script-src 'self'        -> JavaScript só dos arquivos do site (nada escrito dentro do HTML)
+      #   style-src ...            -> CSS do site + o CSS do Google Fonts
+      #   font-src                 -> as fontes em si vêm do servidor do Google
+      #   img-src 'self' data:     -> imagens do site e pequenas imagens embutidas (data:)
+      #   connect-src 'none'       -> o JavaScript não conversa com nenhum servidor
+      #   object-src 'none'        -> NOVO: bloqueia plugins antigos (<object>, <embed>)
+      #   frame-ancestors 'none'   -> ninguém coloca o site dentro de um iframe
+      #   base-uri / form-action   -> ninguém troca o endereço base; não há formulários
+      #   upgrade-insecure-requests -> NOVO: se algo pedir http://, o navegador troca por https://
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
+        value: "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"
+      # NOVO · HSTS: depois da primeira visita, o navegador só aceita abrir o
+      # site por https:// durante 1 ano (31536000 segundos), mesmo que alguém
+      # digite http://. Evita que uma rede Wi-Fi mal-intencionada sirva uma
+      # versão falsa sem cadeado.
+      # Sem "includeSubDomains" e sem "preload" de propósito: assim nenhum
+      # subdomínio futuro (ex.: um e-mail da Hostinger) fica obrigado a ter
+      # HTTPS. Dá para acrescentar depois, se fizer sentido.
+      - path: /*
+        name: Strict-Transport-Security
+        value: "max-age=31536000"
+      # NOVO · X-Frame-Options: versão antiga do frame-ancestors 'none' (acima).
+      # Navegadores novos já obedecem à CSP; este é para os antigos e para os
+      # testadores (securityheaders.com) que ainda cobram este cabeçalho.
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      # Não deixa o navegador "adivinhar" o tipo de arquivo (um .jpg é sempre imagem).
       - path: /*
         name: X-Content-Type-Options
         value: nosniff
+      # Ao clicar num link para fora, o outro site só fica sabendo o domínio
+      # (kleberfranzotti.com), não a página exata.
       - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
+      # Recursos do aparelho que o site NÃO usa ficam desligados (mesmo que um
+      # script estranho tentasse usar). payment e usb são NOVOS.
+      # A área de transferência NÃO está aqui: o botão "copiar" do e-mail usa.
+      # O som (Web Audio) também não precisa de permissão.
       - path: /*
         name: Permissions-Policy
-        value: "camera=(), microphone=(), geolocation=()"
+        value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+      # NOVO · a página não divide a "janela" com sites abertos a partir dela
+      # (complementa o rel="noopener" dos links que abrem em nova aba).
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
+      # Cache: CSS, JS e imagens ficam guardados 7 dias no navegador.
+      # Por isso, toda mudança em CSS/JS precisa aumentar o "?v=N" nos links.
       - path: /assets/*
         name: Cache-Control
         value: "public, max-age=604800"

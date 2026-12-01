@@ -117,3 +117,31 @@ São **outros painéis**, não o da iluminação do galpão, e o texto diz isso.
 O alarme vermelho (`ALM 04`) passou de 0% para **10%** (`CAFE_CRIT` em `assets/js/ihm.js`; para usar 5%, troque só esse número). Do 10% para baixo, o medidor da tela inicial fica vermelho, mostra um selo `ALM 04` piscando, a linha de alarme fica toda vermelha e a lâmpada ALM pisca.
 **Por quê:** o Kleber viu o café chegar a 0% sem ver alarme. No teste, o alarme disparava, mas só na linha de alarme e nas lâmpadas, que no celular ficam abaixo da tela inicial (fora da vista de quem olha o medidor). O selo dentro do próprio medidor resolve isso.
 **Também:** a linha de alarme agora é recalculada a cada passo do café, e não só nos valores exatos em que muda.
+
+## 23. Abertura com portão, painel vindo para a frente, sujeira e sons (01/12/2026)
+
+Pedido do Kleber. Na **primeira visita da sessão**, a página começa escura, com um botão **ENTRAR** piscando no meio de um portão de ferro. Ao apertar: as luzes acendem piscando, as engrenagens giram e o portão abre (cerca de 1,2 s). Aparece o galpão com o painel **parado de lado, apoiado num suporte de ferro**; ele gira e vem para a frente do visitante (1,3 s), e então começa a partida que já existia (linhas de BIOS).
+**Regras:**
+- Só na primeira visita da sessão (`sessionStorage`, chave `kf-entrou`). Quem troca de idioma ou volta à página vê só a partida. Para ver a abertura de novo (testar ou mostrar a alguém), use o endereço com `?abertura` no fim.
+- Com "reduzir movimento" ligado no sistema, não há abertura, nem giro, nem partida: abre direto na tela inicial.
+- Durante o giro do painel, qualquer toque ou tecla pula direto para a tela inicial. Na tela escura há um link discreto para a versão simples.
+- A abertura é uma camada por cima da mesma página: o conteúdo continua todo no HTML, então os buscadores leem tudo. A decisão de mostrar a abertura fica em `assets/js/entrada.js`, que roda antes de a página aparecer, para quem volta não ver o portão "piscar".
+- O suporte é posicionado medindo onde fica o pé do painel já girado (um ponto invisível `.pe`), então acompanha qualquer tamanho de tela.
+
+**Sujeira:** poeira, manchas marrom-claras perto das bordas e arranhões curtos na carcaça e na moldura do monitor, mais pontinhos de poeira e marcas de dedo no vidro, sempre longe do meio da tela. As imagens são SVG geradas por `tools/gen_texturas.py` (semente fixa, sai sempre igual).
+**Cuidado:** a sujeira do vidro fica por cima do texto; ela foi feita fraca de propósito. A leitura vem primeiro.
+
+**Sons:** gerados na hora pela Web Audio API (`assets/js/som.js`), sem nenhum arquivo de áudio. Bip curto ao ligar o tubo e dois bips de "pronto"; clique seco nas teclas da moldura e no café; catraca nas chaves giratórias; batida grave na emergência; bip de toque nos botões dentro da tela; ronco baixo do motor do portão. Volume geral em `VOLUME` no `som.js`.
+**Emergência e café (pedido do Kleber):** o botão de emergência toca a sirene uma vez só, ao ser apertado (não ao soltar). O alarme de café crítico (10%) toca 3 bips em sequência quando começa e repete no máximo a cada 30 s (`BIP_REPETE` no `ihm.js`) enquanto durar; para ao reabastecer. Isso muda a regra da decisão 19, que dizia que o alarme de café não tocava som: continua sem cobrir a tela nem travar botões. Para testar sem esperar o café descer, use o endereço com `?cafe-rapido` (começa em 15%).
+**Sirene (ajuste do Kleber):** soa como alarme de porta de cadeia abrindo: campainha metálica (FM) com zumbido áspero, ligando e desligando 13 vezes por segundo, e a pancada da trava no fim (1,6 s). É bem mais alta que os outros sons (`VOL_SIRENE` no `som.js`) e passa por um limitador para não distorcer.
+**Bug corrigido:** na primeira versão, os bips do café não repetiam: a checagem ficava depois do ponto em que o café para de descer em 0%, então ninguém mais a chamava.
+**Limite dos navegadores (honesto):** nenhum navegador deixa uma página tocar som antes de o visitante clicar ou apertar uma tecla. Por isso o clique em ENTRAR é o que libera o som. Quem volta na mesma sessão não passa pelo ENTRAR: a partida fica muda e o som começa no primeiro botão apertado. No iPhone, com a chave do silencioso ligada, a Web Audio também fica muda.
+**Botão de som:** no rodapé do monitor (grade de alto-falante + LED). Começa ligado; a escolha fica guardada no navegador (`localStorage`, chave `kf-som`, só "0" ou "1").
+
+
+## 24. Revisão de segurança: cabeçalhos novos e guia de testes (01/12/2026)
+
+**O que mudou:** o `render.yaml` passou a enviar `Strict-Transport-Security` (HSTS, 1 ano, sem `includeSubDomains` nem `preload`), `X-Frame-Options: DENY` e `Cross-Origin-Opener-Policy: same-origin`. A CSP ganhou `object-src 'none'` e `upgrade-insecure-requests`; a `Permissions-Policy` ganhou `payment` e `usb`.
+**Por quê:** o código já estava seguro para um site estático; faltavam cabeçalhos que os testadores (securityheaders.com, Mozilla Observatory) cobram e que protegem contra versão sem HTTPS e contra o site dentro de iframe em navegador antigo.
+**Sem `includeSubDomains`:** para não obrigar HTTPS em subdomínios futuros (ex.: e-mail da Hostinger).
+**O maior risco não é o código:** são as contas (GitHub, Render, Hostinger, Gmail). Cuidados e lista de testes em `docs/seguranca.md`.

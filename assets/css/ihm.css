@@ -2140,3 +2140,491 @@ button.btnl {
     bottom: -16px;              /* acompanha o padding de baixo acima */
   }
 }
+
+/* =====================================================================
+   v24 · ABERTURA, CHEGADA DO PAINEL, SUJEIRA E SOM
+   Ordem: 1) sujeira  2) botão de som  3) suporte de ferro
+          4) chegada do painel  5) abertura (portão com ENTRAR)
+   A lógica está no ihm.js (seção 7) e em entrada.js / som.js.
+   ===================================================================== */
+
+/* ---------- 1. Sujeira e desgaste (parte externa) ----------
+   As imagens são geradas por tools/gen_texturas.py.
+   Carcaça e moldura: poeira fina, manchas perto das bordas e arranhões
+   claros curtos. Elas entram como a PRIMEIRA camada do fundo (por cima
+   da pintura), repetindo as camadas que já existiam embaixo. */
+.ihm {
+  background:
+    url(../img/sujeira-chapa.svg) center / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px),
+    linear-gradient(170deg, #2a2e31, #1a1d1f 45%, #111315);
+}
+
+.crt {
+  background:
+    url(../img/sujeira-chapa.svg) 30% 70% / 140% 140% no-repeat,
+    linear-gradient(160deg, #34383b, #222528 40%, #191b1d);
+}
+
+/* Vidro: pontinhos de poeira e marcas de dedo, bem fracos e longe do meio,
+   por cima do escurecimento e do reflexo que o vidro já tinha.
+   Fica acima do texto (z-index 3), então NÃO aumentar a força da imagem:
+   a leitura vem primeiro. */
+.screen::before {
+  background:
+    url(../img/sujeira-vidro.svg) center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(0,0,0,.55) 100%),
+    linear-gradient(125deg, rgba(255,255,255,.08) 0, rgba(255,255,255,.025) 22%, transparent 38%);
+}
+
+/* ---------- 2. Botão de som (rodapé do monitor) ----------
+   Botão pequeno de chapa com a grade de um alto-falante e um LED verde.
+   Desligado (.off): LED apagado e grade mais escura. */
+.som {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 4px;
+  padding: 3px 9px 3px 7px;
+  border: 1px solid #0b0c0d;
+  border-radius: 4px;
+  background: linear-gradient(#2e3236, #1c1f22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 1px 0 rgba(0,0,0,.7);
+  color: #8d979a;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.som:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.6);
+}
+
+/* grade do alto-falante: furinhos em quadriculado */
+.som .grade {
+  width: 16px;
+  height: 11px;
+  border-radius: 2px;
+  background: radial-gradient(circle, #050606 0 1px, transparent 1.4px) 0 0 / 4px 4px, #3b4044;
+}
+
+.som .led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 6px var(--ok);
+}
+
+.som.off .led {
+  background: #1d2a22;
+  box-shadow: none;
+}
+
+.som.off {
+  color: #5d6669;
+}
+
+/* ---------- 3. Suporte de ferro ----------
+   Onde o painel está apoiado, de lado, antes de vir para a frente.
+   Posição e tamanho vêm do ihm.js (poeSuporte). Só aparece na abertura
+   (html.entrada e depois .ativo, posta pelo ihm.js) e some enquanto o
+   painel sai dele (.solta). */
+.suporte {
+  display: none;
+  position: fixed;
+  z-index: 2;
+  pointer-events: none;
+}
+
+html.entrada .suporte, .suporte.ativo {
+  display: block;
+}
+
+.suporte[hidden] {
+  display: none !important;
+}
+
+.suporte.solta {
+  opacity: 0;
+  transition: opacity .5s .2s;
+}
+
+/* chapa de apoio em cima, onde o painel senta */
+.suporte .chapa {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 9px;
+  border-radius: 2px;
+  background: linear-gradient(#9aa2a8, #50575c 45%, #2a2e31);
+  box-shadow: 0 3px 6px rgba(0,0,0,.6);
+}
+
+/* coluna em perfil I: abas escuras dos lados, alma mais clara no meio */
+.suporte .coluna {
+  position: absolute;
+  top: 9px;
+  bottom: 14px;
+  left: 50%;
+  width: 34%;
+  max-width: 58px;
+  transform: translateX(-50%);
+  background:
+    url(../img/sujeira-chapa.svg) center / 100% 100% no-repeat,
+    linear-gradient(90deg, #15181a 0 14%, #3c4247 14% 20%, #5b6268 40%, #3b4146 80%, #15181a 86% 100%);
+  box-shadow: 6px 0 14px rgba(0,0,0,.5);
+}
+
+/* sapata no chão com faixa zebrada de segurança */
+.suporte .base {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 0;
+  height: 14px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(-45deg, #d9a400 0 9px, #141414 9px 18px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 4px 10px rgba(0,0,0,.7);
+}
+
+/* ponto invisível no meio da borda de baixo do painel (criado pelo ihm.js):
+   a posição dele na tela, já com o painel girado, diz onde pôr o suporte */
+.ihm .pe {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* ---------- 4. Chegada do painel ----------
+   .longe    = parado de lado (girado 72° no eixo vertical), menor, à direita;
+   .chegando = animação "chega" até a posição normal.
+   As duas poses usam a MESMA lista de funções de transform, só com valores
+   diferentes: é isso que deixa o navegador fazer o giro suave.
+   No computador, a lista começa com a posição/escala que o ihm.js já usa
+   (--y e --s); perspective() dá a profundidade do giro. */
+@media (min-width: 901px) {
+  .ihm.longe {
+    transition: none;
+    filter: brightness(.55);
+    transform: translate(-50%, -50%) translate(15vw, 8vh) translateY(var(--y, 0px)) scale(calc(var(--s, .9) * .5)) perspective(1800px) rotateY(-72deg);
+  }
+  .ihm.chegando {
+    transition: none;
+    animation: chega 1.3s cubic-bezier(.3, .7, .25, 1) both;
+  }
+  @keyframes chega {
+    from {
+      filter: brightness(.55);
+      transform: translate(-50%, -50%) translate(15vw, 8vh) translateY(var(--y, 0px)) scale(calc(var(--s, .9) * .5)) perspective(1800px) rotateY(-72deg);
+    }
+    to {
+      filter: brightness(1);
+      transform: translate(-50%, -50%) translate(0vw, 0vh) translateY(var(--y, 0px)) scale(var(--s, .9)) perspective(1800px) rotateY(0deg);
+    }
+  }
+}
+
+/* No celular o painel não tem transform normal (fica no fluxo da página).
+   O giro acontece em volta de um ponto na altura do meio da tela (30vh),
+   porque o painel é mais alto que a tela e o resto está fora da vista. */
+@media (max-width: 900px) {
+  .ihm.longe, .ihm.chegando {
+    transform-origin: 50% 30vh;
+  }
+  .ihm.longe {
+    filter: brightness(.55);
+    transform: perspective(900px) translate(16vw, 14vh) scale(.34) rotateY(-70deg);
+  }
+  .ihm.chegando {
+    animation: chegaCel 1.2s cubic-bezier(.3, .7, .25, 1) both;
+  }
+  @keyframes chegaCel {
+    from {
+      filter: brightness(.55);
+      transform: perspective(900px) translate(16vw, 14vh) scale(.34) rotateY(-70deg);
+    }
+    to {
+      filter: brightness(1);
+      transform: perspective(900px) translate(0vw, 0vh) scale(1) rotateY(0deg);
+    }
+  }
+}
+
+/* ---------- 5. Abertura: tela escura, ENTRAR e o portão de ferro ----------
+   Só existe com html.entrada (entrada.js). Etapas, pelas classes que o
+   ihm.js põe em #portao:
+     (nada) = escuro, só o botão ENTRAR piscando;
+     .luz   = as luzes acendem piscando (como lâmpada fluorescente),
+              o botão some e as engrenagens começam a girar;
+     .abre  = as duas folhas do portão correm para os lados. */
+.portao {
+  display: none;
+}
+
+html.entrada body {
+  overflow: hidden;              /* no celular, a página não rola atrás do portão */
+}
+
+html.entrada .portao {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  background: transparent;
+}
+
+.portao[hidden] {
+  display: none !important;
+}
+
+/* Folhas do portão: chapa de aço com nervuras horizontais e sujeira subindo do chão.
+   --g = tamanho da engrenagem, usado também para encaixar os dentes. */
+.portao .folha {
+  --g: clamp(110px, 17vw, 190px);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background:
+    linear-gradient(to top, rgba(70,52,32,.35), transparent 28%),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.06) 0 2px, transparent 2px 12px, rgba(0,0,0,.35) 12px 15px, transparent 15px 72px),
+    linear-gradient(90deg, #23282b, #394045 50%, #262a2e);
+  transition: transform .8s cubic-bezier(.65, 0, .3, 1);
+}
+
+.portao .folha.e {
+  left: 0;
+  box-shadow: inset -2px 0 0 rgba(0,0,0,.8);
+}
+
+.portao .folha.d {
+  right: 0;
+  box-shadow: inset 2px 0 0 rgba(0,0,0,.8);
+}
+
+/* faixa zebrada na borda de encontro das folhas */
+.portao .folha::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  background: repeating-linear-gradient(-45deg, #c99700 0 14px, #121212 14px 28px);
+  opacity: .85;
+}
+
+.portao .folha.e::after {
+  right: 0;
+}
+
+.portao .folha.d::after {
+  left: 0;
+}
+
+/* fileira de rebites ao lado da faixa zebrada */
+.portao .folha::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background: radial-gradient(circle, #a3abb1 0 2px, #3a3f43 2.6px, rgba(0,0,0,.5) 3.6px, transparent 4.2px) center 10px / 14px 34px repeat-y;
+}
+
+.portao .folha.e::before {
+  right: 30px;
+}
+
+.portao .folha.d::before {
+  left: 30px;
+}
+
+.portao.abre .folha.e {
+  transform: translateX(-101%);
+}
+
+.portao.abre .folha.d {
+  transform: translateX(101%);
+}
+
+/* Engrenagens: uma em cada folha, com os dentes se encaixando sobre a
+   emenda. Os centros ficam a 0,46 × --g da emenda (o "diâmetro primitivo"
+   da engrenagem desenhada); a da direita começa meio dente girada
+   (360° / 16 dentes / 2 = 11,25°) para os dentes caberem nos vãos. */
+.portao .eng {
+  position: absolute;
+  z-index: 1;
+  top: 8vh;
+  width: var(--g);
+  height: var(--g);
+  background: url(../img/engrenagem.svg) center / contain no-repeat;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,.7));
+}
+
+.portao .folha.e .eng {
+  right: calc(var(--g) * -.04);
+}
+
+.portao .folha.d .eng {
+  left: calc(var(--g) * -.04);
+  transform: rotate(11.25deg);
+}
+
+.portao.luz .folha.e .eng {
+  animation: girae 1.2s cubic-bezier(.5, 0, .4, 1) forwards;
+}
+
+.portao.luz .folha.d .eng {
+  animation: girad 1.2s cubic-bezier(.5, 0, .4, 1) forwards;
+}
+
+@keyframes girae {
+  to {
+    transform: rotate(270deg);
+  }
+}
+
+@keyframes girad {
+  from {
+    transform: rotate(11.25deg);
+  }
+  to {
+    transform: rotate(-258.75deg);
+  }
+}
+
+/* Escuridão por cima do portão: só um pouco de luz no meio, onde está o
+   ENTRAR. Com .luz, apaga piscando (lâmpada acendendo) e some. */
+.portao .escuro {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 45% at 50% 50%, rgba(0,0,0,.62), rgba(0,0,0,.94) 75%);
+}
+
+.portao.luz .escuro {
+  animation: acende .4s steps(1, end) forwards;
+}
+
+@keyframes acende {
+  0% { opacity: 1; }
+  20% { opacity: .25; }
+  35% { opacity: .85; }
+  55% { opacity: .1; }
+  70% { opacity: .5; }
+  100% { opacity: 0; }
+}
+
+/* Caixa de comando no meio: plaqueta, botão ENTRAR e o aviso do som */
+.portao .caixa {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 22px 26px 18px;
+  border-radius: 10px;
+  background: linear-gradient(170deg, #2a2e31, #15181a);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 1px #0b0c0d, 0 20px 50px rgba(0,0,0,.8);
+  transition: opacity .25s, transform .25s;
+}
+
+.portao.luz .caixa {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.96);
+  pointer-events: none;
+}
+
+.portao .placa {
+  padding: 4px 12px;
+  border-radius: 3px;
+  background: linear-gradient(#cfd4d8, #9aa1a6);
+  color: #1d2124;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .18em;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0,0,0,.6);
+}
+
+/* Botão ENTRAR: botão de comando iluminado (verde-água, cor da IHM),
+   com aro metálico. Pisca devagar até ser apertado. */
+.portao .entrar {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: radial-gradient(circle at 50% 38%, #b9fff4, #2fd8c4 38%, #0f8074 72%, #06322d);
+  box-shadow: 0 0 0 7px #4d5459, 0 0 0 9px #16191b, 0 0 0 12px #7c848a, 0 6px 0 12px #0d0f10, 0 0 40px 14px rgba(47,216,196,.35);
+  animation: piscaEntrar 1.3s ease-in-out infinite;
+}
+
+.portao .entrar span {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: .16em;
+  color: #032a25;
+  text-shadow: 0 1px 0 rgba(255,255,255,.4);
+}
+
+.portao .entrar:active {
+  transform: translateY(3px);
+}
+
+.portao .entrar:focus-visible {
+  outline: 2px solid #7ff5e6;
+  outline-offset: 16px;
+}
+
+@keyframes piscaEntrar {
+  0%, 100% {
+    filter: brightness(1);
+    box-shadow: 0 0 0 7px #4d5459, 0 0 0 9px #16191b, 0 0 0 12px #7c848a, 0 6px 0 12px #0d0f10, 0 0 40px 14px rgba(47,216,196,.38);
+  }
+  50% {
+    filter: brightness(.55);
+    box-shadow: 0 0 0 7px #4d5459, 0 0 0 9px #16191b, 0 0 0 12px #7c848a, 0 6px 0 12px #0d0f10, 0 0 14px 2px rgba(47,216,196,.12);
+  }
+}
+
+.portao .dica {
+  max-width: 220px;
+  text-align: center;
+  color: #77817f;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .06em;
+}
+
+/* "versão simples" discreto, para quem tem pressa */
+.portao .psimples {
+  position: absolute;
+  z-index: 3;
+  left: 18px;
+  bottom: 18px;
+  color: #6f8f8a;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.portao.luz .psimples {
+  opacity: 0;
+  transition: opacity .2s;
+}

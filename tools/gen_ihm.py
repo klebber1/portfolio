@@ -68,6 +68,16 @@ L = {
     back='◂ início',
     screen0='TELA 00 · PRINCIPAL',
     skip='toque ou tecle para pular',
+    # --- Abertura (tela escura com ENTRAR e o portão; só na 1ª visita da sessão) ---
+    # entrar = texto do botão; placa = plaquinha acima do botão; dica = aviso do som embaixo;
+    # portao_aria = nome da abertura para o leitor de tela
+    entrar='ENTRAR',
+    placa='GALPÃO KF · PORTÃO 01',
+    dica='com sons baixinhos · dá para desligar no painel',
+    portao_aria='Entrada do site',
+    # som = plaquinha do botão de som no rodapé do monitor; som_aria = leitor de tela
+    som='som',
+    som_aria='Som do painel: ligado. Apertar para desligar',
     op='op: kleber',
     zoom='⊖ afastar',
     simple='versão simples',
@@ -119,6 +129,12 @@ L = {
     back='◂ home',
     screen0='SCREEN 00 · MAIN',
     skip='tap or press a key to skip',
+    entrar='ENTER',
+    placa='KF PLANT · GATE 01',
+    dica='with quiet sounds · can be turned off on the panel',
+    portao_aria='Site entrance',
+    som='sound',
+    som_aria='Panel sound: on. Press to turn off',
     op='op: kleber',
     zoom='⊖ zoom out',
     simple='simple version',
@@ -186,9 +202,12 @@ TPL = '''<!doctype html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=23">
-  <script src="{base}assets/js/{content}?v=23" defer></script>
-  <script src="{base}assets/js/ihm.js?v=23" defer></script>
+  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=24">
+  <!-- entrada.js roda antes de desenhar a página (sem defer): decide se mostra a abertura -->
+  <script src="{base}assets/js/entrada.js?v=24"></script>
+  <script src="{base}assets/js/{content}?v=24" defer></script>
+  <script src="{base}assets/js/som.js?v=24" defer></script>
+  <script src="{base}assets/js/ihm.js?v=24" defer></script>
 </head>
 <body>
 <!-- Cena do galpão (fundo). A foto, o giroflex (pbeacon), o arco da solda e o ponto da solda (tip)
@@ -197,6 +216,9 @@ TPL = '''<!doctype html>
   <div class="photo" id="photo"><div class="pbeacon" id="pbeacon"></div><div class="arc" id="arc"></div><i id="tip"></i></div>
   <div class="shade2"></div>
 </div>
+<!-- Suporte de ferro onde o painel está apoiado, virado de lado, antes de vir para a frente
+     (só na abertura). Posição calculada pelo ihm.js (seção 7). -->
+<div class="suporte" id="suporte" aria-hidden="true"><i class="chapa"></i><i class="coluna"></i><i class="base"></i></div>
 <!-- Faíscas da solda, desenhadas pelo ihm.js -->
 <canvas id="sparks" aria-hidden="true"></canvas>
 
@@ -227,7 +249,8 @@ TPL = '''<!doctype html>
       </div>
     </div>
     <nav class="sk r" id="skr" aria-label="{keys_aria}"></nav>
-    <div class="crtfoot"><i class="pw"></i>{foot}</div>
+    <!-- rodapé do monitor: lâmpada de energia, modelo e botão de som (grade do alto-falante + LED) -->
+    <div class="crtfoot"><i class="pw"></i>{foot}<button class="som" id="som" type="button" aria-pressed="true" aria-label="{som_aria}"><i class="grade"></i><i class="led"></i>{som}</button></div>
   </div>
 
   <!-- Coluna de comando: lâmpadas piloto, chave de idioma, potenciômetro de texto, café, emergência -->
@@ -269,6 +292,24 @@ TPL = '''<!doctype html>
 <!-- botões fixos nos cantos: versão simples (esquerda) e afastar/aproximar (direita, só no computador) -->
 <a class="alt" href="{simple_href}">{simple}</a>
 <button class="zoom" id="zoom" type="button" aria-pressed="false">{zoom}</button>
+
+<!-- ===================== Abertura =====================
+     Tela escura com o botão ENTRAR piscando. Ao apertar, acendem as luzes,
+     as engrenagens giram e o portão de ferro abre (ihm.js, seção 7).
+     Só aparece com a classe "entrada" na tag <html> (posta por entrada.js),
+     ou seja: só na primeira visita da sessão e nunca com "reduzir movimento".
+     O conteúdo do site está todo acima, no mesmo HTML: os buscadores leem tudo. -->
+<div class="portao" id="portao" role="dialog" aria-modal="true" aria-label="{portao_aria}">
+  <div class="folha e"><i class="eng"></i></div>
+  <div class="folha d"><i class="eng"></i></div>
+  <div class="escuro"></div>
+  <div class="caixa">
+    <span class="placa">{placa}</span>
+    <button class="entrar" id="entrar" type="button"><span>{entrar}</span></button>
+    <small class="dica">{dica}</small>
+  </div>
+  <a class="psimples" href="{simple_href}">{simple}</a>
+</div>
 </body>
 </html>
 '''

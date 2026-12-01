@@ -37,9 +37,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/ihm.css?v=23">
-  <script src="assets/js/ihm-pt.js?v=23" defer></script>
-  <script src="assets/js/ihm.js?v=23" defer></script>
+  <link rel="stylesheet" href="assets/css/ihm.css?v=24">
+  <!-- entrada.js roda antes de desenhar a página (sem defer): decide se mostra a abertura -->
+  <script src="assets/js/entrada.js?v=24"></script>
+  <script src="assets/js/ihm-pt.js?v=24" defer></script>
+  <script src="assets/js/som.js?v=24" defer></script>
+  <script src="assets/js/ihm.js?v=24" defer></script>
 </head>
 <body>
 <!-- Cena do galpão (fundo). A foto, o giroflex (pbeacon), o arco da solda e o ponto da solda (tip)
@@ -48,6 +51,9 @@
   <div class="photo" id="photo"><div class="pbeacon" id="pbeacon"></div><div class="arc" id="arc"></div><i id="tip"></i></div>
   <div class="shade2"></div>
 </div>
+<!-- Suporte de ferro onde o painel está apoiado, virado de lado, antes de vir para a frente
+     (só na abertura). Posição calculada pelo ihm.js (seção 7). -->
+<div class="suporte" id="suporte" aria-hidden="true"><i class="chapa"></i><i class="coluna"></i><i class="base"></i></div>
 <!-- Faíscas da solda, desenhadas pelo ihm.js -->
 <canvas id="sparks" aria-hidden="true"></canvas>
 
@@ -78,7 +84,8 @@
       </div>
     </div>
     <nav class="sk r" id="skr" aria-label="Telas"></nav>
-    <div class="crtfoot"><i class="pw"></i>KF-CRT 15" · tela sensível ao toque</div>
+    <!-- rodapé do monitor: lâmpada de energia, modelo e botão de som (grade do alto-falante + LED) -->
+    <div class="crtfoot"><i class="pw"></i>KF-CRT 15" · tela sensível ao toque<button class="som" id="som" type="button" aria-pressed="true" aria-label="Som do painel: ligado. Apertar para desligar"><i class="grade"></i><i class="led"></i>som</button></div>
   </div>
 
   <!-- Coluna de comando: lâmpadas piloto, chave de idioma, potenciômetro de texto, café, emergência -->
@@ -120,5 +127,23 @@
 <!-- botões fixos nos cantos: versão simples (esquerda) e afastar/aproximar (direita, só no computador) -->
 <a class="alt" href="simples/">versão simples</a>
 <button class="zoom" id="zoom" type="button" aria-pressed="false">⊖ afastar</button>
+
+<!-- ===================== Abertura =====================
+     Tela escura com o botão ENTRAR piscando. Ao apertar, acendem as luzes,
+     as engrenagens giram e o portão de ferro abre (ihm.js, seção 7).
+     Só aparece com a classe "entrada" na tag <html> (posta por entrada.js),
+     ou seja: só na primeira visita da sessão e nunca com "reduzir movimento".
+     O conteúdo do site está todo acima, no mesmo HTML: os buscadores leem tudo. -->
+<div class="portao" id="portao" role="dialog" aria-modal="true" aria-label="Entrada do site">
+  <div class="folha e"><i class="eng"></i></div>
+  <div class="folha d"><i class="eng"></i></div>
+  <div class="escuro"></div>
+  <div class="caixa">
+    <span class="placa">GALPÃO KF · PORTÃO 01</span>
+    <button class="entrar" id="entrar" type="button"><span>ENTRAR</span></button>
+    <small class="dica">com sons baixinhos · dá para desligar no painel</small>
+  </div>
+  <a class="psimples" href="simples/">versão simples</a>
+</div>
 </body>
 </html>

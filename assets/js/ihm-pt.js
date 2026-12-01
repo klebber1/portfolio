@@ -35,6 +35,8 @@ window.IHM = {
       holdAria: 'Relógio'
     },
     potAria: 'Tamanho do texto: %s. Girar para mudar',
+    /* somOn/somOff = o que o leitor de tela fala no botão de som (rodapé do monitor) */
+    somOn: 'Som do painel: ligado. Apertar para desligar', somOff: 'Som do painel: desligado. Apertar para ligar',
     zoomIn: '⊕ aproximar', zoomOut: '⊖ afastar',
     boot: [
       'IHM-KF BIOS v2026.11',

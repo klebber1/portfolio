@@ -9,7 +9,8 @@
         chave de idioma, potenciômetro de texto e teclado.
      5. Relógio da barra de status e o café que vai acabando.
      6. Configuração escondida: segurar o relógio por 10 s.
-     7. Partida do sistema (a animação de "ligar o tubo").
+     7. Abertura (portão com ENTRAR), chegada do painel e partida do sistema.
+     4c. (dentro do 4) Sons dos botões e botão de som (sons em som.js).
      8. Cena de fundo: posiciona a foto do galpão.
      9. Tamanho do painel no computador (de perto ou de longe).
     10. Faíscas da solda, desenhadas num <canvas>.
@@ -25,7 +26,7 @@
    RF-06 (IHM em tela de tubo), RNF-SEG-01 (sem script dentro do HTML;
    nenhum style="" em HTML gerado: larguras e posições são aplicadas pelo
    CSSOM, que a política de segurança permite), RNF-ACE (com "reduzir
-   movimento" ligado no sistema, não há animação de partida nem faíscas).
+   movimento" ligado no sistema, não há abertura, giro, partida nem faíscas).
    ===================================================================== */
 (function () {
   'use strict';
@@ -47,12 +48,19 @@
   /* true quando o visitante pediu ao sistema para reduzir movimento */
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Sons (assets/js/som.js). Se o arquivo não carregar, um "SOM" mudo
+     ocupa o lugar e a IHM funciona igual, só que em silêncio. */
+  var SOM = window.SOM || { toca: function () {}, alterna: function () { return false; }, ligado: function () { return false; }, destrava: function () {} };
+
   /* atalho: $('id') em vez de document.getElementById('id') */
   var $ = function (id) { return document.getElementById(id); };
 
   /* Estado geral da IHM */
   var cur = 'home';      /* id da tela que está aparecendo agora */
   var cafe = 87;         /* nível de café em %: só uma brincadeira */
+  /* Modo de teste: ?cafe-rapido no endereço começa o café em 15% (pedido
+     do Kleber), para ver e ouvir o alarme crítico em ~12 s, sem esperar 3 minutos. */
+  if (/[?&]cafe-rapido\b/.test(location.search)) cafe = 15;
   var CAFE_BAIXO = 25;   /* abaixo disto: alarme amarelo (ALM 03), lâmpada CAFÉ acesa */
   var CAFE_CRIT = 10;    /* deste valor para baixo: alarme vermelho (ALM 04), medidor vermelho, ALM piscando.
                             Para mudar o ponto do alarme (ex.: 5%), troque só este número. */
@@ -152,7 +160,7 @@
   /* Escolhe a mensagem da linha de alarme. A ordem é a prioridade:
      emergência > modo escondido > café crítico (<= CAFE_CRIT) > café baixo > tudo certo.
      Café crítico usa a classe "crit": linha toda em vermelho e rótulo piscando (ver ihm.css).
-     É só texto na linha de alarme: não toca som e não bloqueia nenhum botão. */
+     Não bloqueia nenhum botão. O som do café crítico fica em bipaCafe() (seção 5). */
   function setAlm() {
     if (cur === 'estop') { alm.className = 'alm'; alm.innerHTML = T.almStop; return; }
     if (gamer) { alm.className = 'alm'; alm.innerHTML = T.egg.alm; return; }
@@ -164,6 +172,7 @@
   /* Usado pelo teclado: afunda a tecla por 120 ms, para o visitante ver
      qual botão do painel corresponde à tecla que apertou. */
   function press(b, k) {
+    SOM.toca('tecla');
     b.classList.add('down');
     setTimeout(function () { b.classList.remove('down'); }, 120);
     show(k);
@@ -183,11 +192,15 @@
 
   /* Botão "reabastecer café" na coluna de comando: enche o café para 100%,
      apaga as lâmpadas de café e limpa o alarme (baixo ou vazio). */
-  $('refill').addEventListener('click', function () { cafe = 100; paintCafe(); setAlm(); });
+  $('refill').addEventListener('click', function () { cafe = 100; paintCafe(); setAlm(); bipaCafe(); });
   back.addEventListener('click', function () { show('home'); });
 
   /* Emergência: aperta para abrir a tela de contato urgente, aperta de novo para voltar */
-  estop.addEventListener('click', function () { show(cur === 'estop' ? 'home' : 'estop'); });
+  estop.addEventListener('click', function () {
+    var abrindo = cur !== 'estop';
+    show(abrindo ? 'estop' : 'home');
+    if (abrindo) SOM.toca('sirene');                     /* um toque curto de sirene, só ao apertar (não ao soltar) */
+  });
 
   /* Chave seletora de idioma: gira, avisa no alarme e abre a outra versão.
      A espera de 450 ms é só para dar tempo de ver a chave girar. */
@@ -221,12 +234,40 @@
      Durante a animação de partida, qualquer tecla pula a animação. */
   var order = NAV.map(function (n) { return n[0]; });
   document.addEventListener('keydown', function (e) {
-    if (!booted) { endBoot(); return; }
+    if (etapa === 'portao' || etapa === 'abrindo') return;   /* no portão, só o botão ENTRAR (Enter/espaço) vale */
+    if (!booted) { pular(); return; }
     if (e.target.closest && e.target.closest('input, textarea')) return;   /* não atrapalhar quem estiver digitando */
     var n = '01234567'.indexOf(e.key);
     if (n >= 0 && !e.ctrlKey && !e.metaKey && !e.altKey) { press(keys[n], order[n]); }   /* Ctrl+1 etc. ficam com o navegador */
     else if (e.key === 'Escape') { press(keys[0], 'home'); }
   });
+
+  /* Sons dos botões: um único "ouvinte" no documento escolhe o som pelo
+     tipo de botão. Teclas físicas e café = clique seco; chaves giratórias =
+     catraca; emergência = batida grave; botões DENTRO da tela = bip de toque.
+     (O próprio botão de som toca o seu clique em SOM.alterna().) */
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+    if (!el.closest || !booted) return;
+    if (el.closest('.sk .pb, #refill')) SOM.toca('tecla');
+    else if (el.closest('.dial')) SOM.toca('chave');
+    else if (el.closest('#estop')) SOM.toca('cogumelo');
+    else if (el.closest('#view button, #view [data-s], #view a, #back')) SOM.toca('toque');
+  });
+
+  /* Botão de som (rodapé do monitor): liga/desliga e guarda a escolha.
+     Desligado: o LED apaga (classe .off no CSS) e o leitor de tela avisa. */
+  var somBtn = $('som');
+  function pintaSom() {
+    var on = SOM.ligado();
+    somBtn.classList.toggle('off', !on);
+    somBtn.setAttribute('aria-pressed', String(on));
+    somBtn.setAttribute('aria-label', on ? T.somOn : T.somOff);
+  }
+  if (somBtn) {
+    somBtn.addEventListener('click', function () { SOM.alterna(); pintaSom(); });
+    pintaSom();
+  }
 
   /* =================================================================
      4b. Rolagem do conteúdo da tela
@@ -305,11 +346,30 @@
      crítico. A linha de alarme é recalculada a cada passo, para nunca ficar
      com a mensagem errada. É uma piada, não um dado real. */
   setInterval(function () {
+    bipaCafe();                                          /* ANTES do return: em 0% o café para, mas o alarme continua */
     if (cafe <= 0) return;
     cafe -= 1;
     paintCafe();
     setAlm();
   }, 2500);
+
+  /* Alarme sonoro do café crítico (pedido do Kleber, 01/12/2026):
+     3 bips (pip-pip-pip) UMA vez quando o café chega ao alarme vermelho
+     (CAFE_CRIT), e de novo no máximo a cada BIP_REPETE ms enquanto o
+     alarme durar. Nunca bipa sem parar. Para ao reabastecer, respeita o
+     botão SOM e, como todo som, só toca se o visitante já clicou na página.
+     (Bug corrigido em 01/12/2026: a checagem ficava depois do "café em 0%
+     para de descer", então em 0% ninguém mais chamava esta função e a
+     repetição de 30 s nunca acontecia.) */
+  var BIP_REPETE = 30000;      /* 30 s entre uma série de bips e a próxima */
+  var ultimoBip = 0;           /* quando tocou a última série (0 = ainda não tocou neste alarme) */
+  function bipaCafe() {
+    if (cafe > CAFE_CRIT) { ultimoBip = 0; return; }           /* fora do alarme: zera para o próximo */
+    var agora = Date.now();
+    if (ultimoBip && agora - ultimoBip < BIP_REPETE) return;
+    ultimoBip = agora;
+    SOM.toca('alarme');
+  }
 
   /* =================================================================
      6. Configuração escondida
@@ -443,31 +503,149 @@
   view.addEventListener('click', function (e) { if (e.target.closest('#unegg')) exitGamer(); });
 
   /* =================================================================
-     7. Partida do sistema
-     Mostra linhas de "BIOS" uma a uma (220 ms cada) e abre a tela
-     inicial. Um toque ou tecla pula. Com "reduzir movimento", abre direto.
+     7. Abertura e partida do sistema
+     A sequência completa, só na primeira visita da sessão:
+       a) ABERTURA: tela escura com o botão ENTRAR piscando (HTML #portao).
+          O clique acende as luzes, gira as engrenagens e abre o portão.
+          Esse clique também destrava o som (os navegadores exigem um clique).
+       b) CHEGADA: com o portão aberto, o painel está parado de lado,
+          apoiado num suporte de ferro, e gira vindo para a frente do
+          visitante (1,3 s). Da batida no ENTRAR até o painel parar: ~2,6 s.
+       c) PARTIDA: o tubo liga e mostra as linhas de "BIOS" (já existia).
+     Quem volta na mesma sessão pula a) e b) e vê só a partida.
+     Com "reduzir movimento" não há nada disso: abre direto na tela inicial.
+     Pular: durante a chegada, qualquer toque ou tecla vai direto para a
+     tela inicial; durante a partida, também (como antes).
      ================================================================= */
   var boot = $('boot');
+  var html = document.documentElement;
+  var portao = $('portao'), suporte = $('suporte'), ihmPainel = $('ihm');
+  var entrada = html.classList.contains('entrada');    /* posta por entrada.js */
+  var etapa = 'parado';     /* 'portao' → 'abrindo' → 'chegando' → 'partida' → 'pronto' */
+  var timers = [];          /* tempos agendados da abertura, para cancelar se o visitante pular */
+  function depois(ms, fn) { timers.push(setTimeout(fn, ms)); }
+
+  /* ---- c) Partida (linhas de BIOS) ---- */
   function endBoot() {
     if (booted) return;                                  /* pode ser chamado mais de uma vez; só vale a primeira */
     booted = true;
+    etapa = 'pronto';
     boot.hidden = true;
     show('home');
+    SOM.toca('pronto');
   }
-  if (reduce) {
-    endBoot();
-  } else {
+  function startBoot() {
+    if (reduce) { endBoot(); return; }
+    etapa = 'partida';
     boot.classList.add('on');
+    SOM.toca('liga');
     var i = 0;
     setTimeout(function () {                             /* 450 ms de tela "aquecendo" antes do texto */
       var tm = setInterval(function () {
+        if (booted) { clearInterval(tm); return; }       /* pularam: para de escrever */
         var s = document.createElement('div');
         s.textContent = '> ' + T.boot[i++];
         boot.insertBefore(s, boot.lastElementChild);     /* antes do aviso "toque para pular", que fica por último */
         if (i >= T.boot.length) { clearInterval(tm); setTimeout(endBoot, 450); }
       }, 220);
     }, 450);
-    boot.addEventListener('click', endBoot);
+  }
+  boot.addEventListener('click', endBoot);
+
+  /* ---- b) Chegada do painel ----
+     O CSS tem duas classes no painel (#ihm):
+       .longe    = pose inicial, parado de lado e menor, sem animação;
+       .chegando = animação "chega" (ihm.css), da pose inicial até a frente.
+     O suporte de ferro vai embaixo do painel em pose inicial. Para achar o
+     "pé" do painel já girado, há um ponto invisível (.pe) no meio da borda
+     de baixo dele: getBoundingClientRect() desse ponto devolve onde ele
+     aparece na tela, com giro e perspectiva já aplicados. */
+  var pe = document.createElement('i');
+  pe.className = 'pe';
+  ihmPainel.appendChild(pe);
+  function poeSuporte() {
+    var r = ihmPainel.getBoundingClientRect();           /* retângulo do painel girado */
+    var p = pe.getBoundingClientRect();                  /* pé do painel */
+    var larg = Math.max(60, r.width * .6);               /* chapa de apoio um pouco mais estreita que o painel */
+    var topo = Math.min(p.top, innerHeight - 90) - 4;    /* 4 px para dentro: o painel "senta" na chapa */
+    suporte.style.left = (p.left - larg / 2) + 'px';
+    suporte.style.top = topo + 'px';
+    suporte.style.width = larg + 'px';
+    suporte.style.height = (innerHeight - topo - 12) + 'px';   /* até 12 px do fim da tela */
+    suporte.classList.add('ativo');
+  }
+  function chegar() {
+    etapa = 'chegando';
+    ihmPainel.classList.remove('longe');
+    ihmPainel.classList.add('chegando');
+    suporte.classList.add('solta');                      /* o suporte some enquanto o painel sai dele */
+    /* garantia: se o navegador não avisar o fim da animação (aba em segundo
+       plano, por exemplo), segue assim mesmo depois de 1,8 s */
+    depois(1800, chegou);
+  }
+  function chegou() {
+    if (etapa !== 'chegando') return;
+    ihmPainel.classList.remove('chegando');
+    suporte.hidden = true;
+    SOM.toca('encaixe');
+    startBoot();
+  }
+  /* fim da animação: "chega" no computador, "chegaCel" no celular */
+  ihmPainel.addEventListener('animationend', function (e) {
+    if (e.target === ihmPainel && (e.animationName === 'chega' || e.animationName === 'chegaCel')) chegou();
+  });
+
+  /* ---- a) Abertura ---- */
+  function fimPortao() {
+    portao.hidden = true;
+    html.classList.remove('entrada');                    /* devolve a rolagem da página (celular) */
+    ihmPainel.inert = false;
+  }
+  function abrir() {
+    if (etapa !== 'portao') return;
+    etapa = 'abrindo';
+    try { sessionStorage.setItem('kf-entrou', '1'); } catch (e) { /* sem armazenamento: a abertura volta na próxima visita */ }
+    SOM.destrava();                                      /* este clique libera o áudio */
+    SOM.toca('entrar');
+    portao.classList.add('luz');                         /* acende as luzes, some o ENTRAR, giram as engrenagens */
+    depois(350, function () { portao.classList.add('abre'); SOM.toca('portao'); });   /* folhas do portão correm para os lados */
+    depois(1150, fimPortao);                             /* portão aberto: o painel aparece parado de lado no suporte */
+    depois(1300, chegar);                                /* ...e vem para a frente (1,3 s) */
+  }
+
+  /* Pular a chegada (ou a partida): vai direto para a tela inicial */
+  function pular() {
+    if (etapa === 'chegando') {
+      etapa = 'pulado';
+      timers.forEach(clearTimeout);
+      ihmPainel.classList.remove('chegando', 'longe');
+      suporte.hidden = true;
+      fimPortao();
+      endBoot();
+    } else if (etapa === 'partida') {
+      endBoot();
+    }
+  }
+  /* toque em qualquer lugar durante a chegada pula; "capture" para pegar antes dos botões */
+  document.addEventListener('pointerdown', function (e) {
+    if (etapa === 'chegando') { e.preventDefault(); pular(); }
+  }, true);
+
+  /* Começa tudo. Chamada no fim da seção 9, depois que o tamanho do
+     painel (--s) foi calculado, porque o suporte depende dele. */
+  function iniciar() {
+    if (entrada && portao) {
+      etapa = 'portao';
+      ihmPainel.inert = true;                            /* enquanto o portão está fechado, o Tab não entra no painel */
+      ihmPainel.classList.add('longe');
+      poeSuporte();
+      $('entrar').addEventListener('click', abrir);
+      $('entrar').focus();                               /* Enter ou espaço também abrem */
+    } else {
+      if (portao) portao.hidden = true;
+      if (suporte) suporte.hidden = true;
+      startBoot();
+    }
   }
 
   /* =================================================================
@@ -541,8 +719,9 @@
   zb.textContent = T.zoomOut;
 
   function layout() { cover(); fit(); }
-  addEventListener('resize', layout);
+  addEventListener('resize', function () { layout(); if (etapa === 'portao') poeSuporte(); });
   layout();
+  iniciar();                                             /* seção 7: abertura ou partida */
 
   /* =================================================================
      10. Faíscas da solda

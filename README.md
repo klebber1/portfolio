@@ -41,7 +41,11 @@ O `render.yaml` envia estes cabeçalhos em todas as páginas:
 - `Content-Security-Policy` sem `'unsafe-inline'`: só roda script e estilo vindos de arquivos do próprio site (e o CSS do Google Fonts). Por isso **não existe `<script>` nem `style=""` dentro dos HTML**; o que o JavaScript precisa ajustar (posição, largura) é feito pelo CSSOM.
 - `connect-src 'none'` e `form-action 'none'`: o site não faz requisições nem envia formulários.
 - `frame-ancestors 'none'`: ninguém pode colocar o site dentro de um iframe.
-- `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy` (câmera, microfone e localização desligados).
+- `Strict-Transport-Security` (HSTS, 1 ano): o navegador só abre o site por `https://`.
+- `X-Frame-Options: DENY` (versão antiga do `frame-ancestors`) e `Cross-Origin-Opener-Policy: same-origin`.
+- `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy` (câmera, microfone, localização, pagamento e USB desligados).
+
+Explicação de cada item, cuidados com contas, domínio e e-mail, e a lista de testes: [`docs/seguranca.md`](docs/seguranca.md).
 
 Privacidade: o site não usa cookies, formulário, analytics nem rastreamento. A única chamada para fora é o carregamento das fontes no Google Fonts.
 
@@ -63,13 +67,16 @@ simples/index.html        versão simples em português
 en/simples/index.html     versão simples em inglês
 assets/css/ihm.css        estilos da IHM
 assets/css/style.css      estilos da versão simples
-assets/js/ihm.js          lógica da IHM: telas, botões, partida, cena e faíscas
+assets/js/entrada.js      decide, antes de a página aparecer, se mostra a abertura (portão)
+assets/js/ihm.js          lógica da IHM: telas, botões, abertura, partida, cena e faíscas
+assets/js/som.js          sons da IHM (Web Audio, sem arquivos de áudio) e botão de som
 assets/js/ihm-pt.js       textos das telas em português
 assets/js/ihm-en.js       textos das telas em inglês
 assets/js/main.js         versão simples: animação do topo, menu, fotos, copiar e-mail
 assets/img/fundo/         fundo do galpão (computador e celular)
 assets/img/trabalhos/     fotos de trabalho
 tools/gen_ihm.py          gera os dois index.html da IHM
+tools/gen_texturas.py     gera as texturas SVG (sujeira da chapa e do vidro, engrenagem do portão)
 tools/og/cartao.html      molde da imagem de prévia do link (não é página do site)
 tools/og/gerar.js         fotografa o molde e gera assets/img/og/og-pt.jpg e og-en.jpg
 assets/img/og/            imagens de prévia do link (1200 x 630)

@@ -36,6 +36,8 @@ window.IHM = {
       holdAria: 'Clock'
     },
     potAria: 'Text size: %s. Turn to change',
+    /* somOn/somOff = o que o leitor de tela fala no botão de som (rodapé do monitor) */
+    somOn: 'Panel sound: on. Press to turn off', somOff: 'Panel sound: off. Press to turn on',
     zoomIn: '⊕ zoom in', zoomOut: '⊖ zoom out',
     boot: [
       'HMI-KF BIOS v2026.11',
