@@ -169,7 +169,7 @@ Pedido do Kleber. Na **primeira visita da sessão**, a página começa escura, c
 Itens da revisão completa aprovados pelo Kleber. O relatório com o porquê de cada um ficou fora do repositório.
 
 **Abertura e partida (mais rápido até o conteúdo):**
-- O portão mostra **nome e cargo** acima do ENTRAR. Antes, a primeira tela dizia só "GALPÃO KF · PORTÃO 01", e quem chegava pelo link não sabia de quem era o site.
+- O portão mostra **nome e cargo** acima do ENTRAR (retirado depois, na decisão 29). Antes, a primeira tela dizia só "GALPÃO KF · PORTÃO 01", e quem chegava pelo link não sabia de quem era o site.
 - A partida ("BIOS") tem 4 linhas em vez de 7: cerca de 0,7 s a menos.
 - **Trocar de idioma pela chave não repete a partida:** antes de mudar de página, o `ihm.js` deixa o recado `kf-pula-partida` no `sessionStorage`; a outra página lê, apaga e abre direto na tela inicial. Um F5 depois disso mostra a partida normal.
 
@@ -200,3 +200,10 @@ Itens da revisão completa aprovados pelo Kleber. O relatório com o porquê de 
 **Pedido do Kleber.** Saiu o texto pequeno embaixo do botão ENTRAR ("com sons baixinhos · dá para desligar no painel" / "with quiet sounds · can be turned off on the panel"), com a regra `.portao .dica` do `ihm.css`.
 **O que continua igual:** os sons, o botão SOM no rodapé do monitor (que liga e desliga e guarda a escolha) e o fato de nenhum som tocar antes do primeiro clique. O portão agora mostra só a placa, o nome, o cargo e o ENTRAR.
 **Versão do CSS:** `ihm.css?v=26` (os outros arquivos continuam em `?v=25`, porque não mudaram).
+
+## 29. Portão sem nome e cargo (02/12/2026)
+
+**Pedido do Kleber.** Saíram do portão o nome ("Kleber Franzotti das Neves") e o cargo ("Desenvolvedor web · full stack" / "Web developer · full stack"), que tinham entrado na decisão 27. O portão volta a mostrar só a placa "GALPÃO KF · PORTÃO 01" e o botão ENTRAR. Também saiu a regra `.portao .quem` do `ihm.css`.
+**Ajuste de espaço:** o espaço entre a placa e o botão subiu de 16 px para 26 px, porque o aro do ENTRAR é uma sombra larga e encostava na placa.
+**Custo aceito:** quem chega pelo link só vê de quem é o site depois de apertar ENTRAR. O nome continua no título da aba, na prévia do link e na tela inicial.
+**Versão do CSS:** `ihm.css?v=27`.

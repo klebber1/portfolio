@@ -2563,7 +2563,9 @@ html.entrada .portao {
   max-width: calc(100vw - 32px);
   display: grid;
   justify-items: center;
-  gap: 16px;
+  /* 26 px entre a placa e o botão: o aro do ENTRAR é uma sombra larga (12 px)
+     e encostaria na placa com menos que isso (decisão 29) */
+  gap: 26px;
   /* 30 px embaixo: o aro do ENTRAR é uma sombra larga (12 px) e, sem o aviso de
      sons que ficava embaixo dele (decisão 28), encostava na borda da caixa */
   padding: 22px 26px 30px;
@@ -2588,30 +2590,6 @@ html.entrada .portao {
   font-size: 11px;
   letter-spacing: .18em;
   box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0,0,0,.6);
-}
-
-/* Nome e cargo no portão (revisão de 02/12/2026): sem isto, a primeira
-   tela não dizia de quem era o site. Nome em destaque, cargo em verde-água. */
-.portao .quem {
-  margin: 0 0 10px;            /* folga para o aro do botão ENTRAR, que é uma sombra larga */
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  text-align: center;
-}
-.portao .quem strong {
-  font-family: var(--f-disp);
-  font-weight: 700;
-  font-size: clamp(18px, 4.6vw, 24px);
-  color: var(--ink);
-  line-height: 1.15;
-}
-.portao .quem span {
-  font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--rain);
 }
 
 /* Botão ENTRAR: botão de comando iluminado (verde-água, cor da IHM),
