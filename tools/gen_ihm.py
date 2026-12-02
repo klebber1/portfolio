@@ -78,8 +78,7 @@ L = {
     # portao_aria = nome da abertura para o leitor de tela
     entrar='ENTRAR',
     placa='GALPÃO KF · PORTÃO 01',
-    # quem_* = nome e cargo no portão: quem chega pelo link já sabe de quem é o site (revisão 02/12/2026)
-    quem_nome='Kleber Franzotti das Neves', quem_cargo='Desenvolvedor web · full stack',
+    # (nome e cargo no portão foram retirados a pedido do Kleber, 02/12/2026, decisão 29: o portão mostra só a placa e o ENTRAR)
     portao_aria='Entrada do site',
     # som = plaquinha do botão de som no rodapé do monitor; som_aria = leitor de tela
     som='som',
@@ -142,7 +141,6 @@ L = {
     skip='tap or press a key to skip',
     entrar='ENTER',
     placa='KF PLANT · GATE 01',
-    quem_nome='Kleber Franzotti das Neves', quem_cargo='Web developer · full stack',
     portao_aria='Site entrance',
     som='sound',
     som_aria='Panel sound: on. Press to turn off',
@@ -222,7 +220,7 @@ TPL = '''<!doctype html>
   <script type="application/ld+json">{jsonld}</script>
   <!-- fontes servidas pelo próprio site (assets/fonts/), nada vem do Google -->
   <link rel="stylesheet" href="{base}assets/css/fontes.css?v=25">
-  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=26">
+  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=27">
   <!-- entrada.js roda antes de desenhar a página (sem defer): decide se mostra a abertura -->
   <script src="{base}assets/js/entrada.js?v=25"></script>
   <script src="{base}assets/js/{content}?v=25" defer></script>
@@ -337,8 +335,6 @@ TPL = '''<!doctype html>
   <div class="escuro"></div>
   <div class="caixa">
     <span class="placa">{placa}</span>
-    <!-- nome e cargo: a primeira coisa que o visitante lê, antes de apertar ENTRAR -->
-    <p class="quem"><strong>{quem_nome}</strong><span>{quem_cargo}</span></p>
     <button class="entrar" id="entrar" type="button"><span>{entrar}</span></button>
   </div>
   <a class="psimples" href="{simple_href}">{simple}</a>
