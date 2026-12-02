@@ -16,6 +16,8 @@
   <meta name="theme-color" content="#050606">
   <link rel="alternate" hreflang="pt-BR" href="https://kleberfranzotti.com/">
   <link rel="alternate" hreflang="en" href="https://kleberfranzotti.com/en/">
+  <!-- x-default: versão para quem não fala nenhum dos dois idiomas (fica a em português) -->
+  <link rel="alternate" hreflang="x-default" href="https://kleberfranzotti.com/">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://kleberfranzotti.com/en/">
   <!-- Prévia do link ao compartilhar (WhatsApp, LinkedIn, Facebook, X).
@@ -34,15 +36,21 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="HMI-style screen card with the name Kleber Franzotti das Neves, full stack web developer">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="../assets/css/ihm.css?v=24">
+  <!-- Dados estruturados (JSON-LD, padrão schema.org): dizem aos buscadores, em formato
+       que eles entendem direto, quem é a pessoa do site. Foi pedido porque o texto das telas
+       da IHM fica no JavaScript, e nem todo robô executa JavaScript (ver docs/decisoes.md, 26).
+       Isto NÃO é código: o navegador não executa um <script type="application/ld+json">,
+       por isso a CSP (script-src 'self') não bloqueia e não precisou mudar.
+       Gerado pela função jsonld() do tools/gen_ihm.py. -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://kleberfranzotti.com/#kleber", "name": "Kleber Franzotti das Neves", "jobTitle": "Web Developer", "url": "https://kleberfranzotti.com/en/", "address": {"@type": "PostalAddress", "addressLocality": "Mogi Mirim", "addressRegion": "SP", "addressCountry": "BR"}, "knowsAbout": ["Web development", "HTML", "CSS", "JavaScript", "Node.js", "Express", "Industrial electrical work", "Electronics"], "knowsLanguage": ["pt-BR", "en"], "sameAs": ["https://www.linkedin.com/in/kleber-franzotti-das-neves-122060149", "https://github.com/klebber1"]}</script>
+  <!-- fontes servidas pelo próprio site (assets/fonts/), nada vem do Google -->
+  <link rel="stylesheet" href="../assets/css/fontes.css?v=25">
+  <link rel="stylesheet" href="../assets/css/ihm.css?v=26">
   <!-- entrada.js roda antes de desenhar a página (sem defer): decide se mostra a abertura -->
-  <script src="../assets/js/entrada.js?v=24"></script>
-  <script src="../assets/js/ihm-en.js?v=24" defer></script>
-  <script src="../assets/js/som.js?v=24" defer></script>
-  <script src="../assets/js/ihm.js?v=24" defer></script>
+  <script src="../assets/js/entrada.js?v=25"></script>
+  <script src="../assets/js/ihm-en.js?v=25" defer></script>
+  <script src="../assets/js/som.js?v=25" defer></script>
+  <script src="../assets/js/ihm.js?v=25" defer></script>
 </head>
 <body>
 <!-- Cena do galpão (fundo). A foto, o giroflex (pbeacon), o arco da solda e o ponto da solda (tip)
@@ -70,20 +78,26 @@
 
   <!-- Monitor de tubo: teclas à esquerda (0 a 3, criadas pelo ihm.js), tela, teclas à direita (4 a 7) -->
   <div class="crt">
-    <nav class="sk l" id="skl" aria-label="Screens"></nav>
+    <nav class="sk l" id="skl" aria-label="Screens 0 to 3"></nav>
     <div class="tube">
       <div class="screen flick" id="screen">
         <!-- barra de status: voltar | título da tela | AUTO | relógio (segurar 10 s abre a configuração) -->
         <div class="sbar"><button class="back" id="back" type="button" hidden>◂ home</button><span class="t" id="t">SCREEN 00 · MAIN</span><span class="chip">AUTO</span><span id="clk">--:--</span></div>
-        <!-- conteúdo da tela, trocado pelo ihm.js; aria-live avisa o leitor de tela quando muda -->
-        <div class="view" id="view" aria-live="polite"></div>
+        <!-- conteúdo da tela, trocado pelo ihm.js. NÃO tem aria-live de propósito: o medidor de café
+             muda a cada 2,5 s e o leitor de tela falaria o número sem parar (revisão de 02/12/2026). -->
+        <!-- tabindex="0": quem usa só teclado consegue focar a área e rolar com as setas,
+             mesmo numa tela sem link dentro (o axe cobrava isso) -->
+        <div class="view" id="view" tabindex="0" role="region" aria-label="Screen content"></div>
+        <!-- aviso invisível só para leitor de tela: ao trocar de tela, o ihm.js escreve aqui
+             apenas o título da tela nova (ex.: "TELA 01 · SOBRE"), e o leitor fala só isso -->
+        <p class="sr" id="anuncio" aria-live="polite"></p>
         <!-- linha de alarme -->
         <div class="abar"><span class="alm" id="alm"></span><span>op: kleber</span></div>
         <!-- animação de partida (cobre a tela até terminar) -->
         <div class="boot" id="boot"><span class="skip">tap or press a key to skip</span></div>
       </div>
     </div>
-    <nav class="sk r" id="skr" aria-label="Screens"></nav>
+    <nav class="sk r" id="skr" aria-label="Screens 4 to 7"></nav>
     <!-- rodapé do monitor: lâmpada de energia, modelo e botão de som (grade do alto-falante + LED) -->
     <div class="crtfoot"><i class="pw"></i>KF-CRT 15" · touch screen<button class="som" id="som" type="button" aria-pressed="true" aria-label="Panel sound: on. Press to turn off"><i class="grade"></i><i class="led"></i>sound</button></div>
   </div>
@@ -125,23 +139,30 @@
 </main>
 
 <!-- botões fixos nos cantos: versão simples (esquerda) e afastar/aproximar (direita, só no computador) -->
-<a class="alt" href="simples/">simple version</a>
-<button class="zoom" id="zoom" type="button" aria-pressed="false">⊖ zoom out</button>
+<!-- role="region": todo conteúdo da página fica dentro de uma região com nome (leitor de tela) -->
+<div role="region" aria-label="Page options">
+  <a class="alt" href="simples/">simple version</a>
+  <button class="zoom" id="zoom" type="button" aria-pressed="false">⊖ zoom out</button>
+</div>
 
 <!-- ===================== Abertura =====================
      Tela escura com o botão ENTRAR piscando. Ao apertar, acendem as luzes,
      as engrenagens giram e o portão de ferro abre (ihm.js, seção 7).
      Só aparece com a classe "entrada" na tag <html> (posta por entrada.js),
      ou seja: só na primeira visita da sessão e nunca com "reduzir movimento".
-     O conteúdo do site está todo acima, no mesmo HTML: os buscadores leem tudo. -->
+     A moldura da IHM está acima, no HTML. O texto das telas, não: ele vem de
+     assets/js/ihm-pt.js / ihm-en.js. O Google executa JavaScript e costuma ler,
+     mas nem todo robô executa. Por isso existem o JSON-LD no <head> e a versão
+     simples (/simples/), que tem todo o conteúdo em HTML e está no sitemap. -->
 <div class="portao" id="portao" role="dialog" aria-modal="true" aria-label="Site entrance">
   <div class="folha e"><i class="eng"></i></div>
   <div class="folha d"><i class="eng"></i></div>
   <div class="escuro"></div>
   <div class="caixa">
     <span class="placa">KF PLANT · GATE 01</span>
+    <!-- nome e cargo: a primeira coisa que o visitante lê, antes de apertar ENTRAR -->
+    <p class="quem"><strong>Kleber Franzotti das Neves</strong><span>Web developer · full stack</span></p>
     <button class="entrar" id="entrar" type="button"><span>ENTER</span></button>
-    <small class="dica">with quiet sounds · can be turned off on the panel</small>
   </div>
   <a class="psimples" href="simples/">simple version</a>
 </div>

@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Portfólio Kleber Franzotti das Neves · lista de páginas para os buscadores.
-  Cada <url> é uma página; os <xhtml:link> dizem qual é a versão no outro idioma.
+  Cada <url> é uma página; os <xhtml:link> dizem qual é a versão no outro idioma
+  (x-default = a versão em português, para quem não fala nenhum dos dois).
+  <lastmod> = data da última mudança da página (AAAA-MM-DD). Atualize ao publicar mudanças.
   Se criar ou remover uma página, atualize aqui. O endereço é o domínio próprio,
   sem www (o mesmo do canonical das páginas).
 -->
@@ -9,22 +11,30 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://kleberfranzotti.com/</loc>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kleberfranzotti.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kleberfranzotti.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kleberfranzotti.com/"/>
   </url>
   <url>
     <loc>https://kleberfranzotti.com/en/</loc>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kleberfranzotti.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kleberfranzotti.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kleberfranzotti.com/"/>
   </url>
   <url>
     <loc>https://kleberfranzotti.com/simples/</loc>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kleberfranzotti.com/simples/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kleberfranzotti.com/en/simples/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kleberfranzotti.com/simples/"/>
   </url>
   <url>
     <loc>https://kleberfranzotti.com/en/simples/</loc>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kleberfranzotti.com/simples/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kleberfranzotti.com/en/simples/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kleberfranzotti.com/simples/"/>
   </url>
 </urlset>

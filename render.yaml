@@ -8,6 +8,7 @@
 #
 # ATENÇÃO ao mexer na Content-Security-Policy (CSP): se um arquivo novo vier
 # de outro site (fonte, script, imagem), ele é bloqueado até ser liberado aqui.
+# Hoje o site não carrega NADA de fora: tudo vem do próprio domínio.
 # Depois de cada mudança, abra o site com o F12 aberto, aba "Console", e veja
 # se apareceu erro de "Content Security Policy".
 services:
@@ -21,8 +22,8 @@ services:
       # CSP: lista do que a página pode carregar.
       #   default-src 'self'       -> por padrão, só arquivos do próprio site
       #   script-src 'self'        -> JavaScript só dos arquivos do site (nada escrito dentro do HTML)
-      #   style-src ...            -> CSS do site + o CSS do Google Fonts
-      #   font-src                 -> as fontes em si vêm do servidor do Google
+      #   style-src 'self'         -> CSS só dos arquivos do site
+      #   font-src 'self'          -> fontes só de assets/fonts/ (desde 02/12/2026 nada vem do Google)
       #   img-src 'self' data:     -> imagens do site e pequenas imagens embutidas (data:)
       #   connect-src 'none'       -> o JavaScript não conversa com nenhum servidor
       #   object-src 'none'        -> NOVO: bloqueia plugins antigos (<object>, <embed>)
@@ -31,7 +32,7 @@ services:
       #   upgrade-insecure-requests -> NOVO: se algo pedir http://, o navegador troca por https://
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"
+        value: "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"
       # NOVO · HSTS: depois da primeira visita, o navegador só aceita abrir o
       # site por https:// durante 1 ano (31536000 segundos), mesmo que alguém
       # digite http://. Evita que uma rede Wi-Fi mal-intencionada sirva uma

@@ -120,6 +120,23 @@
   var py = $('py');          /* lâmpada piloto amarela (café baixo) */
   var pr = $('pr');          /* lâmpada piloto vermelha (emergência; pisca com o café vazio) */
   var estop = $('estop');    /* botão de emergência */
+  var painel = $('ihm');     /* o painel inteiro (<main>); antes tinha 3 nomes: ihm, ihmEl e ihmPainel */
+  var refill = $('refill');  /* botão "reabastecer café" (antes era buscado de novo a cada 2,5 s) */
+  var chip = document.querySelector('.sbar .chip');   /* chip AUTO/MANUAL da barra de status */
+  var anuncio = $('anuncio'); /* aviso invisível para leitor de tela (aria-live), ver anuncia() */
+
+  /* Leitor de tela: avisa SÓ o título da tela nova (ex.: "TELA 01 · SOBRE").
+     Antes, a área inteira da tela (#view) tinha aria-live: a cada troca o leitor
+     lia a tela toda de uma vez, e na tela inicial falava o nível do café a cada
+     2,5 s ("86 %", "85 %"...). Agora a #view não avisa nada sozinha; quem quiser
+     o conteúdo navega por ele normalmente (setas, Tab, títulos).
+     Esvazia e escreve no quadro seguinte: se o texto fosse igual ao anterior
+     (voltar para a mesma tela), sem esvaziar o leitor não falaria de novo. */
+  function anuncia(txt) {
+    if (!anuncio) return;                                /* HTML antigo sem o aviso: não faz nada */
+    anuncio.textContent = '';
+    requestAnimationFrame(function () { anuncio.textContent = txt; });
+  }
 
   /* Cria uma tecla para cada tela: 0 a 3 à esquerda do tubo, 4 a 7 à direita */
   var keys = [];
@@ -155,6 +172,7 @@
     estop.classList.toggle('latched', k === 'estop');    /* botão fica "travado" afundado */
     paintCafe();
     setAlm();
+    anuncia(S[k][0]);                                    /* leitor de tela fala só o título da tela */
   }
 
   /* Escolhe a mensagem da linha de alarme. A ordem é a prioridade:
@@ -186,13 +204,14 @@
   /* Toque na tela. Um único "ouvinte" na área de conteúdo serve para
      todos os botões que aparecem lá dentro, mesmo os criados depois. */
   view.addEventListener('click', function (e) {
+    if (e.target.closest('#unegg')) { exitGamer(); return; }             /* "voltar à operação" do modo jogador (seção 6) */
     var b = e.target.closest('[data-s]');
-    if (b) { show(b.getAttribute('data-s')); return; }                  /* botão que leva a outra tela */
+    if (b) show(b.getAttribute('data-s'));                               /* botão que leva a outra tela */
   });
 
   /* Botão "reabastecer café" na coluna de comando: enche o café para 100%,
      apaga as lâmpadas de café e limpa o alarme (baixo ou vazio). */
-  $('refill').addEventListener('click', function () { cafe = 100; paintCafe(); setAlm(); bipaCafe(); });
+  refill.addEventListener('click', function () { cafe = 100; paintCafe(); setAlm(); bipaCafe(); });
   back.addEventListener('click', function () { show('home'); });
 
   /* Emergência: aperta para abrir a tela de contato urgente, aperta de novo para voltar */
@@ -211,6 +230,10 @@
     $('en').classList.toggle('on', T.lang === 'pt');
     alm.className = 'alm';
     alm.innerHTML = T.almLang;
+    /* Recado para a página do outro idioma: "pule a partida". Quem troca de
+       idioma já viu o painel ligar; repetir os ~2 s de BIOS só atrasava.
+       sessionStorage some ao fechar a aba; try/catch porque pode estar bloqueado. */
+    try { sessionStorage.setItem('kf-pula-partida', '1'); } catch (e) { /* sem armazenamento: a partida aparece, sem problema */ }
     setTimeout(function () { location.href = T.otherLang; }, reduce ? 0 : 450);
   });
   sel.style.setProperty('--a', T.lang === 'pt' ? '-40deg' : '40deg');     /* posição inicial: idioma atual */
@@ -331,7 +354,7 @@
   function paintCafe() {
     py.classList.toggle('on', cafe < CAFE_BAIXO);
     pr.classList.toggle('blink', cafe <= CAFE_CRIT && cur !== 'estop');
-    $('refill').classList.toggle('low', cafe < CAFE_BAIXO);   /* lente do botão de café acende amarela */
+    refill.classList.toggle('low', cafe < CAFE_BAIXO);   /* lente do botão de café acende amarela */
     var tc = $('tcafe');
     if (tc) {
       tc.querySelector('strong').innerHTML = cafe + '<em>%</em>';
@@ -346,28 +369,25 @@
      crítico. A linha de alarme é recalculada a cada passo, para nunca ficar
      com a mensagem errada. É uma piada, não um dado real. */
   setInterval(function () {
-    bipaCafe();                                          /* ANTES do return: em 0% o café para, mas o alarme continua */
+    bipaCafe();                                          /* confere o alarme sonoro (bipa uma vez só ao entrar no crítico) */
     if (cafe <= 0) return;
     cafe -= 1;
     paintCafe();
     setAlm();
   }, 2500);
 
-  /* Alarme sonoro do café crítico (pedido do Kleber, 01/12/2026):
-     3 bips (pip-pip-pip) UMA vez quando o café chega ao alarme vermelho
-     (CAFE_CRIT), e de novo no máximo a cada BIP_REPETE ms enquanto o
-     alarme durar. Nunca bipa sem parar. Para ao reabastecer, respeita o
-     botão SOM e, como todo som, só toca se o visitante já clicou na página.
-     (Bug corrigido em 01/12/2026: a checagem ficava depois do "café em 0%
-     para de descer", então em 0% ninguém mais chamava esta função e a
-     repetição de 30 s nunca acontecia.) */
-  var BIP_REPETE = 30000;      /* 30 s entre uma série de bips e a próxima */
-  var ultimoBip = 0;           /* quando tocou a última série (0 = ainda não tocou neste alarme) */
+  /* Alarme sonoro do café crítico: 3 bips (pip-pip-pip) UMA vez só, quando
+     o café chega ao alarme vermelho (CAFE_CRIT). Não repete: o alarme continua
+     visível (linha vermelha, lâmpada ALM piscando, selo no medidor), mas em
+     silêncio, para não incomodar quem está lendo o site com calma.
+     (Até 02/12/2026 repetia a cada 30 s; mudou na revisão completa, decisão 27.)
+     Ao reabastecer, a trava solta e o próximo alarme bipa de novo.
+     Respeita o botão SOM e, como todo som, só toca se o visitante já clicou na página. */
+  var bipou = false;           /* true depois que este alarme já bipou */
   function bipaCafe() {
-    if (cafe > CAFE_CRIT) { ultimoBip = 0; return; }           /* fora do alarme: zera para o próximo */
-    var agora = Date.now();
-    if (ultimoBip && agora - ultimoBip < BIP_REPETE) return;
-    ultimoBip = agora;
+    if (cafe > CAFE_CRIT) { bipou = false; return; }           /* fora do alarme: solta a trava para o próximo */
+    if (bipou) return;                                         /* já bipou neste alarme: fica quieto */
+    bipou = true;
     SOM.toca('alarme');
   }
 
@@ -396,7 +416,6 @@
   var holdT = 0;            /* momento em que começou a segurar (0 = não está segurando) */
   var holdRaf = 0;          /* id do requestAnimationFrame, para poder cancelar */
   var ck = $('clk');
-  var ihmEl = $('ihm');
 
   /* Barra de progresso, criada aqui para não aparecer no HTML.
      Fica embaixo da barra de status (o "avô" do relógio é a tela). */
@@ -424,8 +443,7 @@
 
   /* Área de segurar: o chip AUTO e o relógio juntos (alvo maior, mais fácil com o mouse).
      pointerdown serve para mouse, toque e caneta. Com mouse, só o botão esquerdo conta. */
-  var hz = document.querySelector('.sbar .chip');
-  [ck, hz].forEach(function (el) {
+  [ck, chip].forEach(function (el) {
     if (!el) return;
     el.classList.add('hold');
     el.addEventListener('pointerdown', function (e) {
@@ -445,10 +463,9 @@
   });
 
   /* Liga/desliga o modo jogador: painel magenta (classe .gamer no CSS) e chip AUTO → MANUAL */
-  var chip = document.querySelector('.sbar .chip');
   function setGamer(on) {
     gamer = on;
-    ihmEl.classList.toggle('gamer', on);
+    painel.classList.toggle('gamer', on);
     if (chip) chip.textContent = on ? 'MANUAL' : 'AUTO';
   }
 
@@ -498,9 +515,9 @@
     }, reduce ? 0 : 160);
   }
 
-  /* "voltar à operação" (qualquer tecla da moldura também sai, via show()) */
+  /* "voltar à operação" (qualquer tecla da moldura também sai, via show()).
+     O clique no botão #unegg é tratado pelo ouvinte único da #view (seção 4). */
   function exitGamer() { setGamer(false); show('home'); }
-  view.addEventListener('click', function (e) { if (e.target.closest('#unegg')) exitGamer(); });
 
   /* =================================================================
      7. Abertura e partida do sistema
@@ -519,7 +536,7 @@
      ================================================================= */
   var boot = $('boot');
   var html = document.documentElement;
-  var portao = $('portao'), suporte = $('suporte'), ihmPainel = $('ihm');
+  var portao = $('portao'), suporte = $('suporte');
   var entrada = html.classList.contains('entrada');    /* posta por entrada.js */
   var etapa = 'parado';     /* 'portao' → 'abrindo' → 'chegando' → 'partida' → 'pronto' */
   var timers = [];          /* tempos agendados da abertura, para cancelar se o visitante pular */
@@ -562,9 +579,9 @@
      aparece na tela, com giro e perspectiva já aplicados. */
   var pe = document.createElement('i');
   pe.className = 'pe';
-  ihmPainel.appendChild(pe);
+  painel.appendChild(pe);
   function poeSuporte() {
-    var r = ihmPainel.getBoundingClientRect();           /* retângulo do painel girado */
+    var r = painel.getBoundingClientRect();           /* retângulo do painel girado */
     var p = pe.getBoundingClientRect();                  /* pé do painel */
     var larg = Math.max(60, r.width * .6);               /* chapa de apoio um pouco mais estreita que o painel */
     var topo = Math.min(p.top, innerHeight - 90) - 4;    /* 4 px para dentro: o painel "senta" na chapa */
@@ -576,8 +593,8 @@
   }
   function chegar() {
     etapa = 'chegando';
-    ihmPainel.classList.remove('longe');
-    ihmPainel.classList.add('chegando');
+    painel.classList.remove('longe');
+    painel.classList.add('chegando');
     suporte.classList.add('solta');                      /* o suporte some enquanto o painel sai dele */
     /* garantia: se o navegador não avisar o fim da animação (aba em segundo
        plano, por exemplo), segue assim mesmo depois de 1,8 s */
@@ -585,21 +602,21 @@
   }
   function chegou() {
     if (etapa !== 'chegando') return;
-    ihmPainel.classList.remove('chegando');
+    painel.classList.remove('chegando');
     suporte.hidden = true;
     SOM.toca('encaixe');
     startBoot();
   }
   /* fim da animação: "chega" no computador, "chegaCel" no celular */
-  ihmPainel.addEventListener('animationend', function (e) {
-    if (e.target === ihmPainel && (e.animationName === 'chega' || e.animationName === 'chegaCel')) chegou();
+  painel.addEventListener('animationend', function (e) {
+    if (e.target === painel && (e.animationName === 'chega' || e.animationName === 'chegaCel')) chegou();
   });
 
   /* ---- a) Abertura ---- */
   function fimPortao() {
     portao.hidden = true;
     html.classList.remove('entrada');                    /* devolve a rolagem da página (celular) */
-    ihmPainel.inert = false;
+    painel.inert = false;
   }
   function abrir() {
     if (etapa !== 'portao') return;
@@ -618,7 +635,7 @@
     if (etapa === 'chegando') {
       etapa = 'pulado';
       timers.forEach(clearTimeout);
-      ihmPainel.classList.remove('chegando', 'longe');
+      painel.classList.remove('chegando', 'longe');
       suporte.hidden = true;
       fimPortao();
       endBoot();
@@ -636,15 +653,19 @@
   function iniciar() {
     if (entrada && portao) {
       etapa = 'portao';
-      ihmPainel.inert = true;                            /* enquanto o portão está fechado, o Tab não entra no painel */
-      ihmPainel.classList.add('longe');
+      painel.inert = true;                            /* enquanto o portão está fechado, o Tab não entra no painel */
+      painel.classList.add('longe');
       poeSuporte();
       $('entrar').addEventListener('click', abrir);
       $('entrar').focus();                               /* Enter ou espaço também abrem */
     } else {
       if (portao) portao.hidden = true;
       if (suporte) suporte.hidden = true;
-      startBoot();
+      /* Veio da chave de idioma? Então pula a partida e abre direto na tela inicial.
+         O recado é apagado na hora: um F5 depois disso mostra a partida normal. */
+      var pula = false;
+      try { pula = sessionStorage.getItem('kf-pula-partida') === '1'; sessionStorage.removeItem('kf-pula-partida'); } catch (e) { /* sem armazenamento */ }
+      if (pula) endBoot(); else startBoot();
     }
   }
 
@@ -693,11 +714,11 @@
      com 1100 × 780 px; --s é a escala aplicada no CSS (transform).
      No celular o CSS cuida do tamanho sozinho.
      ================================================================= */
-  var ihm = $('ihm'), zb = $('zoom'), near = true;
+  var zb = $('zoom'), near = true;
   var PW = 1100, PH = 780;                                       /* tamanho do painel desenhado (igual ao ihm.css) */
   function fit() {
     var W = innerWidth, H = innerHeight;
-    if (W <= 900) { ihm.style.removeProperty('--s'); return; }
+    if (W <= 900) { painel.style.removeProperty('--s'); return; }
     var far = Math.min(W * .6 / PW, H * .66 / PH);               /* até 60% da largura e 66% da altura */
     /* "De perto" tem duas formas de caber, e vale a que deixar o painel maior:
        a) quase a altura toda (sobra 18 px em cima e embaixo), desde que os
@@ -707,8 +728,8 @@
     var full = Math.min((H - 36) / PH, (W - 2 * corner) / PW);
     var band = Math.min(W * .92 / PW, (H - 110) / PH);
     var close = Math.max(full, band);
-    ihm.style.setProperty('--s', (near ? close : far).toFixed(3));
-    ihm.style.setProperty('--y', (near ? (full >= band ? 0 : -20) : 40) + 'px');   /* ajuste vertical fino */
+    painel.style.setProperty('--s', (near ? close : far).toFixed(3));
+    painel.style.setProperty('--y', (near ? (full >= band ? 0 : -20) : 40) + 'px');   /* ajuste vertical fino */
   }
   zb.addEventListener('click', function () {
     near = !near;
@@ -742,30 +763,42 @@
   var last = 0;                                          /* horário do quadro anterior */
   var weldOn = false;                                    /* true enquanto o "soldador" está soldando */
 
-  /* Ajusta o canvas ao tamanho da janela */
+  /* Ponto de onde saem as faíscas (centro do marcador #tip, em px da tela)
+     e escala das faíscas. Guardados aqui e medidos só quando a janela muda.
+     Antes, origin() media a cada faísca nova e a cada quadro, logo depois de
+     mexer no estilo do #arc: isso obrigava o navegador a recalcular o layout
+     da página várias vezes por quadro (pesado no celular). A foto do fundo é
+     fixa (position: fixed) e só muda no resize, então medir lá basta.
+     Revisão de 02/12/2026, item 7. */
+  var orig = [0, 0], escala = 1, altFoto = 0;   /* altFoto = altura da foto em px (para o "chão" das faíscas) */
+  function medeOrigem() {
+    var r = tip.getBoundingClientRect(), rb = ph.getBoundingClientRect();
+    orig = [r.left + r.width / 2, r.top + r.height / 2];
+    altFoto = ph.offsetHeight;
+    escala = Math.max(.7, Math.min(1.6, altFoto / 1100));             /* faíscas maiores em tela maior */
+    /* brilho do arco no mesmo ponto (só escreve; a leitura já foi feita acima) */
+    arc.style.left = (r.left - rb.left + r.width / 2) + 'px';
+    arc.style.top = (r.top - rb.top + r.height / 2) + 'px';
+  }
+
+  /* Ajusta o canvas ao tamanho da janela e mede de novo a ponta da solda.
+     Este ouvinte de resize é registrado depois do layout() (seção 9), então
+     a foto já está no lugar novo quando medeOrigem() roda. */
   function size() {
     W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    medeOrigem();
   }
   size();
   addEventListener('resize', size);
 
-  /* Ponto de onde saem as faíscas (centro do marcador #tip, em px da tela).
-     Aproveita e põe o brilho do arco (#arc) no mesmo lugar. */
-  function origin() {
-    var r = tip.getBoundingClientRect(), rb = ph.getBoundingClientRect();
-    arc.style.left = (r.left - rb.left + r.width / 2) + 'px';
-    arc.style.top = (r.top - rb.top + r.height / 2) + 'px';
-    return [r.left + r.width / 2, r.top + r.height / 2];
-  }
-
   /* Cria n faíscas. Sem x/y: nascem na solda. Com x/y: é um respingo
      de uma faísca que quicou. k = escala (faíscas maiores em tela maior). */
   function spawn(n, x, y, k) {
-    var o = x === undefined ? origin() : [x, y];
-    var sc = k || Math.max(.7, Math.min(1.6, ph.offsetHeight / 1100));
+    var o = x === undefined ? orig : [x, y];
+    var sc = k || escala;
     for (var i = 0; i < n; i++) {
       /* direção: para cima e um pouco para a direita, espalhando ±1,5 rad */
       var a = -Math.PI / 2 + .35 + (Math.random() - .5) * 3.0;
@@ -810,7 +843,7 @@
     /* "Chão" onde as faíscas da solda quicam: bem abaixo da solda (o dobro
        da queda de antes, que era 10% da altura da foto), perto do pé da
        janela, na altura do botão "versão simples". Nunca fora da tela. */
-    var floor = Math.min(H - 22, origin()[1] + ph.offsetHeight * .22);
+    var floor = Math.min(H - 22, orig[1] + altFoto * .22);           /* nenhuma medida da página dentro do quadro */
 
     /* Percorre de trás para frente para poder remover sem pular nenhuma */
     for (var i = P.length - 1; i >= 0; i--) {

@@ -54,9 +54,10 @@ até ser liberado no `render.yaml`. Isso é proposital.
   crachá, documento, nome de cliente ou endereço. As 15 fotos atuais foram
   conferidas em 01/12/2026: nenhuma tem dados EXIF (nem GPS, nem modelo do
   celular). Foto tirada direto do celular costuma ter GPS: confira (teste 8).
-- **Google Fonts:** é a única coisa carregada de fora. O Google recebe o IP do
-  visitante. Risco baixo; se um dia quiser zero chamadas externas, dá para hospedar
-  as fontes dentro do próprio site.
+- **Fontes:** desde 02/12/2026 ficam no próprio site (`assets/fonts/`). Antes
+  vinham do Google Fonts, que recebia o IP de cada visitante. Hoje o site não
+  carrega nada de fora, e a CSP só permite arquivos do próprio domínio
+  (`style-src 'self'; font-src 'self'`).
 
 ## 4. Repositório (GitHub)
 
