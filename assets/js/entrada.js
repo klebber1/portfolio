@@ -15,8 +15,10 @@
        a não ser que o endereço tenha ?abertura;
      - o sistema pede para reduzir movimento (acessibilidade);
      - não há JavaScript (aí nem este arquivo roda, e a IHM mostra o aviso).
-   O conteúdo do site continua todo no mesmo HTML, embaixo da abertura,
-   então os buscadores leem tudo normalmente.
+   A abertura só cobre a página; não tira nada dela. Atenção: o texto das
+   telas da IHM vem do JavaScript (ihm-pt.js / ihm-en.js), não do HTML.
+   Para buscadores que não executam JavaScript existem o JSON-LD no <head>
+   e a versão simples (/simples/). Ver docs/decisoes.md, decisão 26.
    ===================================================================== */
 (function () {
   'use strict';

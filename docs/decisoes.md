@@ -125,7 +125,7 @@ Pedido do Kleber. Na **primeira visita da sessão**, a página começa escura, c
 - Só na primeira visita da sessão (`sessionStorage`, chave `kf-entrou`). Quem troca de idioma ou volta à página vê só a partida. Para ver a abertura de novo (testar ou mostrar a alguém), use o endereço com `?abertura` no fim.
 - Com "reduzir movimento" ligado no sistema, não há abertura, nem giro, nem partida: abre direto na tela inicial.
 - Durante o giro do painel, qualquer toque ou tecla pula direto para a tela inicial. Na tela escura há um link discreto para a versão simples.
-- A abertura é uma camada por cima da mesma página: o conteúdo continua todo no HTML, então os buscadores leem tudo. A decisão de mostrar a abertura fica em `assets/js/entrada.js`, que roda antes de a página aparecer, para quem volta não ver o portão "piscar".
+- A abertura é uma camada por cima da mesma página e não tira nada dela. (Correção de 02/12/2026: este item dizia que "o conteúdo continua todo no HTML, então os buscadores leem tudo". Não é verdade: o texto das telas vem do JavaScript. Ver a decisão 26.) A decisão de mostrar a abertura fica em `assets/js/entrada.js`, que roda antes de a página aparecer, para quem volta não ver o portão "piscar".
 - O suporte é posicionado medindo onde fica o pé do painel já girado (um ponto invisível `.pe`), então acompanha qualquer tamanho de tela.
 
 **Sujeira:** poeira, manchas marrom-claras perto das bordas e arranhões curtos na carcaça e na moldura do monitor, mais pontinhos de poeira e marcas de dedo no vidro, sempre longe do meio da tela. As imagens são SVG geradas por `tools/gen_texturas.py` (semente fixa, sai sempre igual).
@@ -145,3 +145,58 @@ Pedido do Kleber. Na **primeira visita da sessão**, a página começa escura, c
 **Por quê:** o código já estava seguro para um site estático; faltavam cabeçalhos que os testadores (securityheaders.com, Mozilla Observatory) cobram e que protegem contra versão sem HTTPS e contra o site dentro de iframe em navegador antigo.
 **Sem `includeSubDomains`:** para não obrigar HTTPS em subdomínios futuros (ex.: e-mail da Hostinger).
 **O maior risco não é o código:** são as contas (GitHub, Render, Hostinger, Gmail). Cuidados e lista de testes em `docs/seguranca.md`.
+
+## 25. Leitor de tela fala só o título da tela (02/12/2026)
+
+**Problema achado na revisão completa:** a área da tela (`#view`) tinha `aria-live="polite"`, então o leitor de tela lia tudo o que mudava nela. Na tela inicial, o medidor de café muda a cada 2,5 s, e o leitor falava "86 %", "85 %"... sem parar. A cada troca de tela, lia a tela inteira de uma vez.
+**O que mudou:** a `#view` perdeu o `aria-live`. Foi criado um aviso invisível (`<p class="sr" id="anuncio" aria-live="polite">`, no `tools/gen_ihm.py`) e a função `anuncia()` do `ihm.js` escreve nele só o título da tela nova (ex.: "TELA 01 · SOBRE"). O café continua mudando na tela, mas em silêncio para o leitor.
+**Testado:** no Chromium, em PT e EN: o aviso recebeu só os títulos das telas (inclusive ao voltar para a mesma tela), nenhum número do café em 12 s na tela inicial, e o axe-core (WCAG A e AA) não apontou erro. Ainda falta conferir num leitor de tela de verdade (NVDA ou TalkBack).
+**Versão dos arquivos:** `?v=25`.
+
+## 26. Correção sobre buscadores e dados estruturados JSON-LD (02/12/2026)
+
+**Problema achado na revisão completa:** o `index.html` e a decisão 23 diziam que "o conteúdo está todo no HTML, os buscadores leem tudo". Não é verdade. No HTML da IHM estão a moldura, o título escondido (`<h1 class="sr">`) e o `<head>`. O texto das telas (Sobre, Projetos, Em campo etc.) é montado pelo JavaScript a partir de `ihm-pt.js` e `ihm-en.js`. O Google executa JavaScript e costuma ler. Outros robôs (parte do Bing, a prévia do LinkedIn, robôs de IA) podem ver só o título.
+**O que já protegia:** a versão simples (`/simples/` e `/en/simples/`) tem todo o conteúdo em HTML e está no `sitemap.xml`.
+**O que mudou:**
+- Os comentários do `index.html` (via `tools/gen_ihm.py`), do `entrada.js` e a decisão 23 foram corrigidos.
+- As duas páginas da IHM ganharam um bloco **JSON-LD** (`schema.org/Person`) no `<head>`: nome, cargo ("Desenvolvedor Web" / "Web Developer", sem nível), endereço oficial, Mogi Mirim/SP, áreas que conhece, idiomas e os perfis do LinkedIn e do GitHub. É gerado pela função `jsonld()` do `tools/gen_ihm.py`, a partir dos mesmos dados das páginas.
+**De propósito fora do JSON-LD:** e-mail (robôs de spam), Fatec (ainda não concluída), foto (a imagem de prévia é um cartão, não uma foto).
+**Segurança:** o `<script type="application/ld+json">` é um bloco de dados, que o navegador não executa. Por isso a CSP (`script-src 'self'`) não bloqueia e não precisou mudar. A regra RNF-SEG-01 (nada de código dentro do HTML) continua valendo: este é o único `<script>` dentro do HTML, e ele não é código. O relatório da revisão dizia que seria preciso liberar um hash na CSP. Isso estava errado, e o teste no navegador confirmou: nenhuma violação de CSP.
+**Como conferir no ar:** https://search.google.com/test/rich-results com `https://kleberfranzotti.com/`. Ele deve mostrar uma "Person" sem erros.
+
+## 27. Revisão completa: abertura mais rápida, fontes locais e ajustes (02/12/2026)
+
+Itens da revisão completa aprovados pelo Kleber. O relatório com o porquê de cada um ficou fora do repositório.
+
+**Abertura e partida (mais rápido até o conteúdo):**
+- O portão mostra **nome e cargo** acima do ENTRAR. Antes, a primeira tela dizia só "GALPÃO KF · PORTÃO 01", e quem chegava pelo link não sabia de quem era o site.
+- A partida ("BIOS") tem 4 linhas em vez de 7: cerca de 0,7 s a menos.
+- **Trocar de idioma pela chave não repete a partida:** antes de mudar de página, o `ihm.js` deixa o recado `kf-pula-partida` no `sessionStorage`; a outra página lê, apaga e abre direto na tela inicial. Um F5 depois disso mostra a partida normal.
+
+**Café:** o alarme crítico bipa 3 vezes **uma vez só** (antes repetia a cada 30 s, decisão 23). O alarme visual continua igual. Motivo: quem lê o site com calma por mais de 3 minutos ouvia bips a cada 30 s.
+
+**Faíscas mais leves:** a ponta da solda e a escala das faíscas são medidas só quando a janela muda de tamanho (`medeOrigem()`), não a cada quadro. Antes a medição vinha logo depois de mexer no estilo do arco, o que obrigava o navegador a recalcular o layout várias vezes por quadro. O visual é o mesmo.
+
+**Fontes no próprio site:** Space Grotesk, IBM Plex Sans e IBM Plex Mono (mesmos pesos de antes, subconjunto latin, .woff2, 124 KB no total) em `assets/fonts/`, declaradas em `assets/css/fontes.css`. Origem: pacotes @fontsource 5.1.1. Licença SIL OFL 1.1. A CSP ficou `style-src 'self'; font-src 'self'`: o site não carrega mais nada de fora. O molde da imagem de prévia (`tools/og/cartao.html`) também usa os arquivos locais.
+
+**Acessibilidade (achados do axe-core):** as colunas de teclas têm nomes diferentes ("Telas 0 a 3", "Telas 4 a 7"); os botões dos cantos ficam numa região com nome ("Opções da página"); a área da tela (`#view`) recebe foco pelo Tab (`tabindex="0"`) e rola pelas setas. No celular e no tablet, o trecho "(teclas 0 a 7 no teclado)" da dica não aparece (`@media (hover: none) and (pointer: coarse)`).
+**Atalhos 0 a 7, de propósito sem mudança:** a WCAG 2.1.4 pede que atalhos de uma tecla só possam ser desligados. Ficou como está porque o risco é baixo (leitores de tela capturam as teclas antes) e um botão para desligar seria mais um controle no painel. Se um dia aparecer reclamação, a saída é exigir que o foco esteja no painel.
+
+**Linha de alarme:** mensagens mais curtas; no computador cabem numa linha (antes terminavam em "…"). No celular a linha é estreita demais para qualquer mensagem: lá o enfeite "op: kleber" some e a mensagem quebra em até 2 linhas em vez de cortar (testado de 320 a 390 px).
+**Portão no celular:** a caixa do ENTRAR agora usa a largura do conteúdo (até a tela menos 16 px de cada lado); antes encolhia para metade da tela e quebrava a placa.
+
+**SEO:** a versão simples tem título próprio ("… · versão simples"); as 4 páginas e o sitemap ganharam `hreflang="x-default"` (a versão em português); o sitemap ganhou `<lastmod>`.
+
+**Limpeza do `ihm.js` (mesmo comportamento):** um nome só para o painel (`painel`, antes `ihm`, `ihmEl` e `ihmPainel`); o chip AUTO e o botão de café buscados uma vez; um único ouvinte de clique na `#view` (antes eram dois).
+
+**Conteúdo em 4 lugares:** novo `tools/conferir_conteudo.py`. Ele confere se 19 fatos (números, links, datas) aparecem nas 4 páginas, se aparecem o mesmo número de vezes em PT e EN e se nenhuma palavra proibida (nível no cargo, "estagiário", "formado", PeepRate, Balcão Digital, www) aparece no texto visível. Só lê; não muda nada. Foi a opção mais simples; gerar as páginas simples a partir dos mesmos textos da IHM ficou para depois, se o conteúdo crescer.
+
+**Ficou de fora:** desligar o endereço `kleber-franzotti.onrender.com` é um ajuste no painel do Render, não no código. Não foi feito.
+
+**Versão dos arquivos:** `?v=25`.
+
+## 28. Sem o aviso de sons no portão (02/12/2026)
+
+**Pedido do Kleber.** Saiu o texto pequeno embaixo do botão ENTRAR ("com sons baixinhos · dá para desligar no painel" / "with quiet sounds · can be turned off on the panel"), com a regra `.portao .dica` do `ihm.css`.
+**O que continua igual:** os sons, o botão SOM no rodapé do monitor (que liga e desliga e guarda a escolha) e o fato de nenhum som tocar antes do primeiro clique. O portão agora mostra só a placa, o nome, o cargo e o ENTRAR.
+**Versão do CSS:** `ihm.css?v=26` (os outros arquivos continuam em `?v=25`, porque não mudaram).

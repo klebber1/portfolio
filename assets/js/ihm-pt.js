@@ -18,12 +18,15 @@ window.IHM = {
     tiles: [['projetos no ar', '2'], ['testes no Spin', '159'], ['em campo desde', '2007']],
     cafe: 'nível de café',
     avail: 'Disponível para vaga de desenvolvedor e freela · Mogi Mirim, SP',
-    homeHint: 'Toque na tela ou use os botões da moldura (teclas 0 a 7 no teclado).',
+    /* homeHint: o trecho em <span class="kbd"> fala de teclado e some em celular/tablet (ihm.css, .hintk .kbd) */
+    homeHint: 'Toque na tela ou use os botões da moldura<span class="kbd"> (teclas 0 a 7 no teclado)</span>.',
     more: '▼ role para ver mais',
-    almStop: '<b>ALM 01</b> · parada de emergência acionada · operador a caminho',
-    almCafe: '<b>ALM 03</b> · nível de café baixo · aperte REABASTECER CAFÉ no painel',
-    almCafe0: '<b>ALM 04</b> · café crítico · operador entrando em modo economia',
-    almOk: '<b>OK</b> · sem alarmes ativos · demanda de última hora: nenhuma detectada',
+    /* Mensagens de alarme curtas de propósito: no computador cabem numa linha, junto de
+       "op: kleber" (antes terminavam cortadas em "…"). No celular quebram em até 2 linhas (ihm.css). */
+    almStop: '<b>ALM 01</b> · emergência acionada · operador a caminho',
+    almCafe: '<b>ALM 03</b> · café baixo · aperte REABASTECER CAFÉ',
+    almCafe0: '<b>ALM 04</b> · café crítico · operador em modo economia',
+    almOk: '<b>OK</b> · sem alarmes · urgências: nenhuma',
     almLang: '<b>INFO</b> · English version: carregando…',
     egg: {
       cfgTitle: 'TELA 99 · CONFIGURAÇÃO', gameTitle: 'TELA 99 · MODO JOGADOR',
@@ -31,7 +34,7 @@ window.IHM = {
       ok: 'ACESSO LIBERADO · modo jogador ativo',
       kick: 'modo jogador · usuário', nick: 'PSYCOPATA',
       soon: 'link em breve', back: '← voltar à operação',
-      alm: '<b>MANUT</b> · modo jogador ativo · produtividade: em análise',
+      alm: '<b>MANUT</b> · modo jogador · produtividade: em análise',
       holdAria: 'Relógio'
     },
     potAria: 'Tamanho do texto: %s. Girar para mudar',
@@ -39,12 +42,10 @@ window.IHM = {
     somOn: 'Som do painel: ligado. Apertar para desligar', somOff: 'Som do painel: desligado. Apertar para ligar',
     zoomIn: '⊕ aproximar', zoomOut: '⊖ afastar',
     boot: [
+      /* 4 linhas (eram 7): a partida ficou ~0,7 s mais curta (revisão de 02/12/2026) */
       'IHM-KF BIOS v2026.11',
       'aquecendo o tubo ............... OK',
-      'verificando memória .......... OK',
       'carregando drivers: elétrica, web, café ... OK',
-      'calibrando tela de toque ........ OK',
-      'teste de lâmpadas ............... OK',
       'iniciando tela principal'
     ]
   },

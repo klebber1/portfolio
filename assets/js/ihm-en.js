@@ -19,12 +19,14 @@ window.IHM = {
     tiles: [['live projects', '2'], ['tests on Spin', '159'], ['in the field since', '2007']],
     cafe: 'coffee level',
     avail: 'Available for developer roles and freelance work · Mogi Mirim, Brazil',
-    homeHint: 'Tap the screen or use the bezel buttons (keys 0 to 7 on a keyboard).',
+    /* homeHint: the <span class="kbd"> part talks about a keyboard and is hidden on phones/tablets (ihm.css) */
+    homeHint: 'Tap the screen or use the bezel buttons<span class="kbd"> (keys 0 to 7 on a keyboard)</span>.',
     more: '▼ scroll for more',
-    almStop: '<b>ALM 01</b> · emergency stop pressed · operator on the way',
-    almCafe: '<b>ALM 03</b> · coffee level low · press REFILL COFFEE on the panel',
-    almCafe0: '<b>ALM 04</b> · coffee critical · operator entering power-saving mode',
-    almOk: '<b>OK</b> · no active alarms · last-minute requests: none detected',
+    /* Alarm messages kept short: one line on a computer, next to "op: kleber"; up to 2 lines on a phone (ihm.css) */
+    almStop: '<b>ALM 01</b> · emergency stop · operator on the way',
+    almCafe: '<b>ALM 03</b> · coffee low · press REFILL COFFEE',
+    almCafe0: '<b>ALM 04</b> · coffee critical · operator in power-saving mode',
+    almOk: '<b>OK</b> · no alarms · urgent requests: none',
     almLang: '<b>INFO</b> · versão em português: carregando…',
     egg: {
       cfgTitle: 'SCREEN 99 · SETUP', gameTitle: 'SCREEN 99 · PLAYER MODE',
@@ -32,7 +34,7 @@ window.IHM = {
       ok: 'ACCESS GRANTED · player mode on',
       kick: 'player mode · user', nick: 'PSYCOPATA',
       soon: 'link coming soon', back: '← back to operation',
-      alm: '<b>MAINT</b> · player mode on · productivity: under review',
+      alm: '<b>MAINT</b> · player mode · productivity: under review',
       holdAria: 'Clock'
     },
     potAria: 'Text size: %s. Turn to change',
@@ -40,12 +42,10 @@ window.IHM = {
     somOn: 'Panel sound: on. Press to turn off', somOff: 'Panel sound: off. Press to turn on',
     zoomIn: '⊕ zoom in', zoomOut: '⊖ zoom out',
     boot: [
+      /* 4 lines (were 7): boot is ~0.7 s shorter (review of 02/12/2026) */
       'HMI-KF BIOS v2026.11',
       'warming up the tube ............ OK',
-      'checking memory ............... OK',
       'loading drivers: electrical, web, coffee ... OK',
-      'calibrating touch screen ........ OK',
-      'lamp test ....................... OK',
       'starting main screen'
     ]
   },
