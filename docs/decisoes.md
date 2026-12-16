@@ -207,3 +207,15 @@ Itens da revisão completa aprovados pelo Kleber. O relatório com o porquê de 
 **Ajuste de espaço:** o espaço entre a placa e o botão subiu de 16 px para 26 px, porque o aro do ENTRAR é uma sombra larga e encostava na placa.
 **Custo aceito:** quem chega pelo link só vê de quem é o site depois de apertar ENTRAR. O nome continua no título da aba, na prévia do link e na tela inicial.
 **Versão do CSS:** `ihm.css?v=27`.
+
+## 30. Doces da Jaci nos projetos e nova frase da tela inicial (16/12/2026)
+
+**Pedido do Kleber.** Entrou o projeto Doces da Jaci (site vitrine e cardápio de uma confeitaria de Mogi Mirim), apresentado como **freela**. A Jaciane, dona da confeitaria, autorizou mostrar o nome e as imagens. O repositório `klebber1/doces-da-jaci` é público, por isso o cartão tem link para o código.
+**Fonte dos fatos:** a base de conhecimento do projeto, de 16/12/2026 (versão 1.2.5, Revisão 14). Nenhum preço aparece no texto, porque os preços mudam e a fonte atualizada é o próprio site da confeitaria.
+**Onde entrou:** cartão na tela 02 (IHM) e na versão simples, em português e inglês, e a tela 02.2 de detalhes, só na IHM, como a do Spin. O `tools/conferir_conteudo.py` passou a conferir o endereço do site, o link do código e os 21 testes.
+**Imagens** (`assets/img/projetos/`, 1200 x 630, sem metadados): `doces-da-jaci-logo.jpg` é a imagem de compartilhamento do site (`public/img/og.jpg` do repositório) e `doces-da-jaci-site.jpg` é o topo da prévia `docs/previas/previa-computador.png`, da versão 1.2.0, que não mostra preço. O topo tem os mesmos textos do HTML da versão 1.2.5. Não usei o folheto, porque ele mostra preços.
+**Indicador:** "projetos no ar" passou de 2 para 3 (Spin, Doces da Jaci e este portfólio; a Doca está aprovada, mas não no ar).
+**Layout:** os cartões de projeto passaram de 3 para 2 colunas (IHM e versão simples), para os 4 cartões ficarem em 2 x 2, sem um cartão sozinho na última linha.
+**Frase da tela inicial:** "Disponível para vaga de desenvolvedor e freela · Mogi Mirim, SP" virou "Desenvolvedor e freelancer · Mogi Mirim, SP". Em inglês, "Available for developer roles and freelance work · Mogi Mirim, Brazil" virou "Developer and freelancer · Mogi Mirim, Brazil".
+**Fica para conferir:** a nota A+ no MDN HTTP Observatory é de 07/12/2026; a base do projeto pede para rodar o teste de novo depois da publicação de 14/12/2026.
+**Versão dos arquivos:** `ihm.css`, `ihm-pt.js`, `ihm-en.js` e `style.css` em `?v=28`; os outros continuam como estavam.

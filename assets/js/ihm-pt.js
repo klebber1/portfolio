@@ -15,9 +15,11 @@ window.IHM = {
     lang: 'pt', locale: 'pt-BR', otherLang: 'en/',
     homeTitle: 'TELA 00 · PRINCIPAL', homeKick: 'sistema em operação',
     role: 'DESENVOLVEDOR WEB · FULL STACK · TÉCNICO EM ELÉTRICA',
-    tiles: [['projetos no ar', '2'], ['testes no Spin', '159'], ['em campo desde', '2007']],
+    tiles: [['projetos no ar', '3'], ['testes no Spin', '159'], ['em campo desde', '2007']],
     cafe: 'nível de café',
-    avail: 'Disponível para vaga de desenvolvedor e freela · Mogi Mirim, SP',
+    /* avail = linha logo abaixo dos indicadores. Texto pedido pelo Kleber em 16/12/2026
+       (antes: "Disponível para vaga de desenvolvedor e freela · Mogi Mirim, SP") */
+    avail: 'Desenvolvedor e freelancer · Mogi Mirim, SP',
     /* homeHint: o trecho em <span class="kbd"> fala de teclado e some em celular/tablet (ihm.css, .hintk .kbd) */
     homeHint: 'Toque na tela ou use os botões da moldura<span class="kbd"> (teclas 0 a 7 no teclado)</span>.',
     more: '▼ role para ver mais',
@@ -90,7 +92,10 @@ window.IHM = {
       );
     }],
 
-    /* Tela 02: cartões de projeto. "detalhes" do Spin abre a tela spin (abaixo) */
+    /* Tela 02: cartões de projeto. "detalhes" do Spin abre a tela spin e "detalhes"
+       da Doces da Jaci abre a tela jaci (as duas estão abaixo).
+       "projetos no ar" (T.tiles, acima) conta os cartões com a bolinha verde (st on):
+       Spin, Doces da Jaci e este portfólio = 3. A Doca está aprovada, não no ar. */
     projetos: ['TELA 02 · PROJETOS', function (B) {
       return (
         '<p class="k">coisas que já estão rodando (ou quase)</p>' +
@@ -103,6 +108,17 @@ window.IHM = {
             '<span class="stk">Node.js · Express · Firestore · PagBank</span>' +
             '<button class="lk" type="button" data-s="spin">detalhes →</button>' +
             '<a href="https://spin-educacao.onrender.com" target="_blank" rel="noopener">site no ar ↗</a>' +
+          '</div>' +
+          /* Doces da Jaci: freela (decisão do Kleber, 16/12/2026). Sem preço nenhum no texto:
+             os preços mudam e a fonte atualizada é o próprio site da confeitaria */
+          '<div class="card">' +
+            '<span class="st on">no ar · freela</span>' +
+            '<h3>Doces da Jaci</h3>' +
+            '<p>Identidade visual e site vitrine de uma confeitaria de Mogi Mirim, com pedido pelo WhatsApp. HTML e CSS puros, sem JavaScript, 21 testes antes de cada publicação.</p>' +
+            '<span class="stk">HTML · CSS · Node.js (testes) · Render</span>' +
+            '<button class="lk" type="button" data-s="jaci">detalhes →</button>' +
+            '<a href="https://docesdajaci.com.br" target="_blank" rel="noopener">site no ar ↗</a>' +
+            '<a href="https://github.com/klebber1/doces-da-jaci" target="_blank" rel="noopener">código ↗</a>' +
           '</div>' +
           '<div class="card">' +
             '<span class="st wip">aprovado · Multibioenergia</span>' +
@@ -149,6 +165,44 @@ window.IHM = {
         '</ul>' +
         '<a class="btnl" href="https://spin-educacao.onrender.com" target="_blank" rel="noopener">ver o site no ar ↗</a>' +
         '<p class="nota mt">Servidor grátis: pode levar uns 30 segundos para acordar.</p>'
+      );
+    }],
+
+    /* Tela 02.2: detalhes da Doces da Jaci. Não tem tecla própria: abre pelo botão
+       "detalhes" do cartão na tela Projetos e volta por "◂ projetos", como a tela do Spin.
+       Fonte: base de conhecimento do projeto, de 16/12/2026 (versão 1.2.5, Revisão 14).
+       Nada aqui pode ser inventado e nenhum preço entra no texto.
+       Imagens (.pics.web no ihm.css), as duas em 1200 x 630:
+         doces-da-jaci-logo.jpg = imagem de compartilhamento do site (public/img/og.jpg do repositório);
+         doces-da-jaci-site.jpg = topo da prévia docs/previas/previa-computador.png (versão 1.2.0),
+         que não mostra preço. O topo tem os mesmos textos do HTML da 1.2.5 (conferido em 16/12/2026). */
+    jaci: ['TELA 02.2 · PROJETO DOCES DA JACI', function (B) {
+      return (
+        '<button class="lk" type="button" data-s="projetos">◂ projetos</button>' +
+        '<p class="k">projeto real · freela · no ar</p>' +
+        '<h2>Doces da Jaci</h2>' +
+        '<p>Identidade visual e site de uma confeitaria caseira de Mogi Mirim (SP). A confeitaria atendia só pelo WhatsApp e não tinha presença na internet. O site mostra os doces por categoria, com foto e porção, e cada botão abre o WhatsApp com o pedido já escrito. Não há carrinho, cadastro nem pagamento: o pedido continua no canal que a confeitaria já usava.</p>' +
+        '<div class="pics web">' +
+          '<img src="' + B + 'assets/img/projetos/doces-da-jaci-site.jpg" alt="Topo do site da Doces da Jaci no computador: logo horizontal, a frase Feitos com amor para adoçar sua vida e dois bolos" width="1200" height="630" loading="lazy">' +
+          '<img src="' + B + 'assets/img/projetos/doces-da-jaci-logo.jpg" alt="Logo redondo da Doces da Jaci, em creme, laranja e marrom" width="1200" height="630" loading="lazy">' +
+        '</div>' +
+        '<dl class="kv kv2">' +
+          '<dt>período</dt><dd>05/12 a 15/12/2026 · 14 revisões em 10 dias</dd>' +
+          '<dt>página</dt><dd>HTML e CSS à mão, sem JavaScript no navegador</dd>' +
+          '<dt>dependências</dt><dd>nenhuma</dd>' +
+          '<dt>testes</dt><dd>21 automáticos, rodados pelo Render antes de cada publicação</dd>' +
+          '<dt>hospedagem</dt><dd>Render · domínio próprio com HTTPS</dd>' +
+          '<dt>documentos</dt><dd>modelo Volere: requisitos, 8 diagramas, plano de testes e manual da proprietária</dd>' +
+        '</dl>' +
+        '<ul class="chk">' +
+          '<li><b>Identidade visual:</b> redesenhei o logo em vetor (SVG), criei a versão horizontal, um folheto A5 e um banner para o status do WhatsApp.</li>' +
+          '<li><b>Sem framework:</b> comparei com Next.js. Uma página de vitrine não precisa de framework, servidor nem banco de dados. Sem dependências, não há nada para atualizar, e a política de segurança pode bloquear tudo o que não é do próprio site.</li>' +
+          '<li><b>Segurança:</b> CSP com default-src \'none\' e script-src \'none\', HSTS de 1 ano e outros cabeçalhos, sem cookies, formulários nem recursos de terceiros. Nota A+ no MDN HTTP Observatory (07/12/2026).</li>' +
+          '<li><b>Testes na publicação:</b> se um teste falhar, a versão nova não sobe e a anterior continua no ar. Um dos testes confere o número do WhatsApp em todos os botões.</li>' +
+          '<li><b>Acessibilidade:</b> contraste WCAG 2.2 AA em todos os textos, foco visível e animações desligadas com "reduzir movimento".</li>' +
+        '</ul>' +
+        '<a class="btnl" href="https://docesdajaci.com.br" target="_blank" rel="noopener">ver o site no ar ↗</a>' +
+        '<a class="btnl" href="https://github.com/klebber1/doces-da-jaci" target="_blank" rel="noopener">código no GitHub ↗</a>'
       );
     }],
 
