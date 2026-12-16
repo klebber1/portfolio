@@ -28,7 +28,6 @@
     "git commit -m 'fix: fábrica sem energia'",
     "res.status(200).json(dados);",
     "SELECT * FROM cursos WHERE ativo;",
-    "npm test  // 159 passing",
     "// TODO: dormir",
     "fase = MOVENDO;",
     "queda = (2 * L * I * rho) / S;",

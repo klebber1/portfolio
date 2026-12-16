@@ -16,7 +16,8 @@ window.IHM = {
     lang: 'en', locale: 'en-GB', otherLang: '../',
     homeTitle: 'SCREEN 00 · MAIN', homeKick: 'system running',
     role: 'WEB DEVELOPER · FULL STACK · ELECTRICAL TECHNICIAN',
-    tiles: [['live projects', '3'], ['tests on Spin', '159'], ['in the field since', '2007']],
+    /* O indicador "tests on Spin" (159) saiu em 16/12/2026 (decisão 32). 2 indicadores + o café = 3 colunas. */
+    tiles: [['live projects', '2'], ['in the field since', '2007']],
     cafe: 'coffee level',
     /* avail: mesma frase da versão em português, pedida pelo Kleber em 16/12/2026
        (antes: "Available for developer roles and freelance work · Mogi Mirim, Brazil") */
@@ -92,22 +93,14 @@ window.IHM = {
       );
     }],
 
-    /* Tela 02 (Projects): cartões de projeto. "details" do Spin abre a tela spin e
-       "details" da Doces da Jaci abre a tela jaci (as duas estão abaixo).
-       "live projects" (T.tiles) conta os cartões com bolinha verde: Spin, Doces da Jaci e este portfólio = 3. */
+    /* Tela 02 (Projects): cartões de projeto. "details" da Doces da Jaci abre a tela jaci (abaixo).
+       "live projects" (T.tiles) conta os cartões com bolinha verde: Doces da Jaci e este portfólio = 2.
+       O Spin Educação saiu em 16/12/2026, porque o site saiu do ar (decisão 32). */
     projetos: ['SCREEN 02 · PROJECTS', function (B) {
       return (
         '<p class="k">things that are already running (or almost)</p>' +
         '<h2>Projects</h2>' +
         '<div class="cards">' +
-          '<div class="card">' +
-            '<span class="st on">live · internship</span>' +
-            '<h3>Spin Educação</h3>' +
-            '<p>Course website with enrollment and online payment, built from scratch. PagBank checkout, server-side validation, LGPD (Brazilian GDPR) and 159 tests.</p>' +
-            '<span class="stk">Node.js · Express · Firestore · PagBank</span>' +
-            '<button class="lk" type="button" data-s="spin">details →</button>' +
-            '<a href="https://spin-educacao.onrender.com" target="_blank" rel="noopener">live site ↗</a>' +
-          '</div>' +
           /* Doces da Jaci: freela. Sem preço no texto (mesma regra do ihm-pt.js) */
           '<div class="card">' +
             '<span class="st on">live · freelance</span>' +
@@ -135,41 +128,11 @@ window.IHM = {
       );
     }],
 
-    /* Tela 02.1 (Spin): detalhes do Spin Educação. Sem tecla própria: abre pelo
-       botão "details" do cartão em Projects e volta por "◂ projects".
-       Mesmo conteúdo da versão em português (ihm-pt.js): mude os dois juntos. */
-    spin: ['SCREEN 02.1 · SPIN PROJECT', function (B) {
-      return (
-        '<button class="lk" type="button" data-s="projetos">◂ projects</button>' +
-        '<p class="k">real project · internship · live</p>' +
-        '<h2>Spin Educação</h2>' +
-        '<p>Course website with enrollment and online payment, built from scratch for the company during my internship. It started as a payment page and grew into the full site.</p>' +
-        '<dl class="kv kv2">' +
-          '<dt>tests</dt><dd>159 automated, in 20 files</dd>' +
-          '<dt>server</dt><dd>Node.js 22 · Express</dd>' +
-          '<dt>dependencies</dt><dd>only 2 in production: express and dotenv</dd>' +
-          '<dt>front end</dt><dd>plain HTML, CSS and JS, no build</dd>' +
-          '<dt>services</dt><dd>PagBank · Firestore · Turnstile · ViaCEP</dd>' +
-          '<dt>hosting</dt><dd>Render</dd>' +
-          '<dt>documents</dt><dd>LGPD, ER model, diagrams and manuals</dd>' +
-        '</dl>' +
-        '<ul class="chk">' +
-          '<li><b>Payment:</b> PagBank hosted checkout, so the card never touches the server. The price always comes from the server catalog, never from the browser. The payment notice (webhook) has its signature checked and can arrive twice without duplicating anything.</li>' +
-          '<li><b>Server-side validation:</b> CPF (Brazilian ID) check digits, e-mail, phone, ZIP code and a minimum age of 18. Without the LGPD (Brazilian GDPR) consent, the server refuses.</li>' +
-          '<li><b>Anti-bot:</b> Cloudflare Turnstile, per-IP rate limit and a honeypot field. If the check fails, nothing is saved.</li>' +
-          '<li><b>Database:</b> Firestore in São Paulo, through the REST API with a JWT signed in plain Node, without the Firebase library. Only the server writes.</li>' +
-          '<li><b>Security:</b> content policy with no inline scripts and logs without personal data.</li>' +
-        '</ul>' +
-        '<a class="btnl" href="https://spin-educacao.onrender.com" target="_blank" rel="noopener">see the live site ↗</a>' +
-        '<p class="nota mt">Free server: it may take about 30 seconds to wake up.</p>'
-      );
-    }],
-
-    /* Tela 02.2 (Doces da Jaci): detalhes do projeto. Sem tecla própria: abre pelo botão
+    /* Tela 02.1 (Doces da Jaci): detalhes do projeto. Sem tecla própria: abre pelo botão
        "details" do cartão em Projects e volta por "◂ projects".
        Mesmo conteúdo da versão em português (ihm-pt.js): mude os dois juntos.
        As imagens e a origem delas estão descritas no comentário da tela jaci do ihm-pt.js. */
-    jaci: ['SCREEN 02.2 · DOCES DA JACI PROJECT', function (B) {
+    jaci: ['SCREEN 02.1 · DOCES DA JACI PROJECT', function (B) {
       return (
         '<button class="lk" type="button" data-s="projetos">◂ projects</button>' +
         '<p class="k">real project · freelance · live</p>' +

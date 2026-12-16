@@ -385,10 +385,10 @@ section.s.alt {
   margin: 0;
 }
 
-/* projetos: 2 colunas (eram 3), para os 4 cartões ficarem em 2 x 2 (16/12/2026) */
+/* projetos: 3 colunas, uma para cada cartão (com 4 cartões, ficaram em 2; decisões 30 e 32) */
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 

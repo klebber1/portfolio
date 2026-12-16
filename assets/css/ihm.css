@@ -961,9 +961,11 @@ h3 {
 }
 
 /* Indicadores da tela inicial (projetos, testes, anos de campo, café) */
+/* Indicadores da tela inicial: 2 do T.tiles + o nível de café = 3 colunas
+   (eram 4 até sair o "testes no Spin", decisão 32). Também 3 no celular (ver o @media). */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   max-width: 900px;
 }
@@ -1155,11 +1157,11 @@ h3 {
 }
 
 /* Cartões de projeto. .st.on = no ar (verde); .st.wip = em andamento (amarelo).
-   2 colunas (eram 3): com 4 cartões (Doces da Jaci entrou em 16/12/2026), 3 colunas
-   deixariam o último cartão sozinho numa linha. 2 x 2 fica equilibrado. */
+   3 colunas, uma para cada cartão (Doces da Jaci, Doca e este portfólio).
+   Ficaram em 2 colunas enquanto havia 4 cartões (decisões 30 e 32). */
 .cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -1804,7 +1806,7 @@ h3 {
     width: 54px;
     height: 54px;
   }
-  .tiles, .touch {
+  .touch {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .cards, .io, .man, .cols {

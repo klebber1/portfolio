@@ -15,7 +15,9 @@ window.IHM = {
     lang: 'pt', locale: 'pt-BR', otherLang: 'en/',
     homeTitle: 'TELA 00 · PRINCIPAL', homeKick: 'sistema em operação',
     role: 'DESENVOLVEDOR WEB · FULL STACK · TÉCNICO EM ELÉTRICA',
-    tiles: [['projetos no ar', '3'], ['testes no Spin', '159'], ['em campo desde', '2007']],
+    /* O indicador "testes no Spin" (159) saiu em 16/12/2026, a pedido do Kleber (decisão 32).
+       Com 2 indicadores + o café, o .tiles do ihm.css tem 3 colunas. */
+    tiles: [['projetos no ar', '2'], ['em campo desde', '2007']],
     cafe: 'nível de café',
     /* avail = linha logo abaixo dos indicadores. Texto pedido pelo Kleber em 16/12/2026
        (antes: "Disponível para vaga de desenvolvedor e freela · Mogi Mirim, SP") */
@@ -92,23 +94,15 @@ window.IHM = {
       );
     }],
 
-    /* Tela 02: cartões de projeto. "detalhes" do Spin abre a tela spin e "detalhes"
-       da Doces da Jaci abre a tela jaci (as duas estão abaixo).
+    /* Tela 02: cartões de projeto. "detalhes" da Doces da Jaci abre a tela jaci (abaixo).
        "projetos no ar" (T.tiles, acima) conta os cartões com a bolinha verde (st on):
-       Spin, Doces da Jaci e este portfólio = 3. A Doca está aprovada, não no ar. */
+       Doces da Jaci e este portfólio = 2. A Doca está aprovada, não no ar.
+       O Spin Educação saiu em 16/12/2026, porque o site saiu do ar (decisão 32). */
     projetos: ['TELA 02 · PROJETOS', function (B) {
       return (
         '<p class="k">coisas que já estão rodando (ou quase)</p>' +
         '<h2>Projetos</h2>' +
         '<div class="cards">' +
-          '<div class="card">' +
-            '<span class="st on">no ar · estágio</span>' +
-            '<h3>Spin Educação</h3>' +
-            '<p>Site de cursos com matrícula e pagamento online, feito do zero. Checkout PagBank, validação no servidor, LGPD e 159 testes.</p>' +
-            '<span class="stk">Node.js · Express · Firestore · PagBank</span>' +
-            '<button class="lk" type="button" data-s="spin">detalhes →</button>' +
-            '<a href="https://spin-educacao.onrender.com" target="_blank" rel="noopener">site no ar ↗</a>' +
-          '</div>' +
           /* Doces da Jaci: freela (decisão do Kleber, 16/12/2026). Sem preço nenhum no texto:
              os preços mudam e a fonte atualizada é o próprio site da confeitaria */
           '<div class="card">' +
@@ -137,46 +131,15 @@ window.IHM = {
       );
     }],
 
-    /* Tela 02.1: detalhes do Spin Educação. Não tem tecla própria: abre pelo
-       botão "detalhes" do cartão na tela Projetos e volta por "◂ projetos".
-       Fonte dos números e decisões: base de conhecimento do Spin (Rev. 26).
-       Nada aqui pode ser inventado: se mudar no projeto, mude aqui também. */
-    spin: ['TELA 02.1 · PROJETO SPIN', function (B) {
-      return (
-        '<button class="lk" type="button" data-s="projetos">◂ projetos</button>' +
-        '<p class="k">projeto real · estágio · no ar</p>' +
-        '<h2>Spin Educação</h2>' +
-        '<p>Site de cursos com matrícula e pagamento online, feito do zero para a empresa durante o estágio. Começou como uma página de pagamento e virou o site completo.</p>' +
-        '<dl class="kv kv2">' +
-          '<dt>testes</dt><dd>159 automatizados, em 20 arquivos</dd>' +
-          '<dt>servidor</dt><dd>Node.js 22 · Express</dd>' +
-          '<dt>dependências</dt><dd>só 2 em produção: express e dotenv</dd>' +
-          '<dt>front-end</dt><dd>HTML, CSS e JS puros, sem build</dd>' +
-          '<dt>serviços</dt><dd>PagBank · Firestore · Turnstile · ViaCEP</dd>' +
-          '<dt>hospedagem</dt><dd>Render</dd>' +
-          '<dt>documentos</dt><dd>LGPD, MER, diagramas e manuais</dd>' +
-        '</dl>' +
-        '<ul class="chk">' +
-          '<li><b>Pagamento:</b> checkout do PagBank, então o cartão nunca passa pelo servidor. O preço vem sempre do catálogo no servidor, nunca do navegador. O aviso de pagamento (webhook) tem a assinatura conferida e pode chegar repetido sem duplicar nada.</li>' +
-          '<li><b>Validação no servidor:</b> CPF com dígito verificador, e-mail, telefone, CEP e idade mínima de 18 anos. Sem o aceite da LGPD, o servidor recusa.</li>' +
-          '<li><b>Anti-robô:</b> Cloudflare Turnstile, limite de envios por IP e campo-armadilha. Se a verificação falhar, não grava nada.</li>' +
-          '<li><b>Banco:</b> Firestore em São Paulo, acessado pela API REST com um JWT assinado no próprio Node, sem a biblioteca do Firebase. Só o servidor grava.</li>' +
-          '<li><b>Segurança:</b> política de conteúdo sem script dentro do HTML e logs sem dados pessoais.</li>' +
-        '</ul>' +
-        '<a class="btnl" href="https://spin-educacao.onrender.com" target="_blank" rel="noopener">ver o site no ar ↗</a>' +
-        '<p class="nota mt">Servidor grátis: pode levar uns 30 segundos para acordar.</p>'
-      );
-    }],
-
-    /* Tela 02.2: detalhes da Doces da Jaci. Não tem tecla própria: abre pelo botão
-       "detalhes" do cartão na tela Projetos e volta por "◂ projetos", como a tela do Spin.
+    /* Tela 02.1: detalhes da Doces da Jaci. Não tem tecla própria: abre pelo botão
+       "detalhes" do cartão na tela Projetos e volta por "◂ projetos".
        Fonte: base de conhecimento do projeto, de 16/12/2026 (versão 1.2.5, Revisão 14).
        Nada aqui pode ser inventado e nenhum preço entra no texto.
        Imagens (.pics.web no ihm.css), as duas em 1200 x 630:
          doces-da-jaci-logo.jpg = imagem de compartilhamento do site (public/img/og.jpg do repositório);
          doces-da-jaci-site.jpg = topo da prévia docs/previas/previa-computador.png (versão 1.2.0),
          que não mostra preço. O topo tem os mesmos textos do HTML da 1.2.5 (conferido em 16/12/2026). */
-    jaci: ['TELA 02.2 · PROJETO DOCES DA JACI', function (B) {
+    jaci: ['TELA 02.1 · PROJETO DOCES DA JACI', function (B) {
       return (
         '<button class="lk" type="button" data-s="projetos">◂ projetos</button>' +
         '<p class="k">projeto real · freela · no ar</p>' +

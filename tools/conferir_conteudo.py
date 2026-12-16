@@ -36,7 +36,6 @@ ARQUIVOS = {
 # texto é igual nos dois idiomas (números, links, nomes).
 # ---------------------------------------------------------------------
 FATOS = [
-    ['testes do Spin',           '159', None],
     ['em campo desde',           '2007', None],
     ['ano do técnico (ETEC)',    '2010', None],
     ['cidade',                   'Mogi Mirim', None],
@@ -44,7 +43,6 @@ FATOS = [
     ['certificação NR-10',       'NR-10', None],
     ['certificação NR-35',       'NR-35', None],
     ['projeto da doca',          'NR-12', None],
-    ['site do Spin',             'spin-educacao.onrender.com', None],
     ['código da doca',           'github.com/klebber1/Dock_project', None],
     ['site da Doces da Jaci',    'docesdajaci.com.br', None],
     ['código da Doces da Jaci',  'github.com/klebber1/doces-da-jaci', None],
@@ -72,6 +70,7 @@ PROIBIDOS = [
     ['PeepRate (fica fora do site)',          r'(?i)peeprate'],
     ['Balcão Digital (fica fora do site)',    r'(?i)balc[aã]o digital'],
     ['endereço com www (o oficial é sem www)', r'www\.kleberfranzotti'],
+    ['site do Spin (saiu do ar; decisão 32)', r'spin-educacao\.onrender'],
 ]
 
 
