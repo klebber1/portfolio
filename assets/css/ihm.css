@@ -1154,10 +1154,12 @@ h3 {
   margin: 0;
 }
 
-/* Cartões de projeto. .st.on = no ar (verde); .st.wip = em andamento (amarelo) */
+/* Cartões de projeto. .st.on = no ar (verde); .st.wip = em andamento (amarelo).
+   2 colunas (eram 3): com 4 cartões (Doces da Jaci entrou em 16/12/2026), 3 colunas
+   deixariam o último cartão sozinho numa linha. 2 x 2 fica equilibrado. */
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -1346,6 +1348,27 @@ h3 {
 
 .pics.duo img + img {
   aspect-ratio: 4/3;
+}
+
+/* Prints e imagens de site (tela 02.2, Doces da Jaci): duas imagens deitadas,
+   no formato 1200 x 630 da imagem de compartilhamento. Sem o filtro de saturação
+   das fotos de campo, para não mudar as cores da identidade visual do cliente. */
+.pics.web {
+  max-width: 760px;
+  margin: 4px 0 14px;
+}
+
+.pics.web img {
+  aspect-ratio: 1200/630;
+  height: auto;          /* sem isto, o height="630" do <img> vence e a imagem fica alta e cortada */
+  filter: none;
+}
+
+/* No celular, uma imagem embaixo da outra: lado a lado ficariam pequenas demais */
+@media (max-width: 600px) {
+  .pics.web {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Linha que separa dois trabalhos na mesma tela (tela 03) */

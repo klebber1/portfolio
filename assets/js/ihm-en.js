@@ -16,9 +16,11 @@ window.IHM = {
     lang: 'en', locale: 'en-GB', otherLang: '../',
     homeTitle: 'SCREEN 00 · MAIN', homeKick: 'system running',
     role: 'WEB DEVELOPER · FULL STACK · ELECTRICAL TECHNICIAN',
-    tiles: [['live projects', '2'], ['tests on Spin', '159'], ['in the field since', '2007']],
+    tiles: [['live projects', '3'], ['tests on Spin', '159'], ['in the field since', '2007']],
     cafe: 'coffee level',
-    avail: 'Available for developer roles and freelance work · Mogi Mirim, Brazil',
+    /* avail: mesma frase da versão em português, pedida pelo Kleber em 16/12/2026
+       (antes: "Available for developer roles and freelance work · Mogi Mirim, Brazil") */
+    avail: 'Developer and freelancer · Mogi Mirim, Brazil',
     /* homeHint: the <span class="kbd"> part talks about a keyboard and is hidden on phones/tablets (ihm.css) */
     homeHint: 'Tap the screen or use the bezel buttons<span class="kbd"> (keys 0 to 7 on a keyboard)</span>.',
     more: '▼ scroll for more',
@@ -90,7 +92,9 @@ window.IHM = {
       );
     }],
 
-    /* Tela 02 (Projects): cartões de projeto. "details" do Spin abre a tela spin (abaixo) */
+    /* Tela 02 (Projects): cartões de projeto. "details" do Spin abre a tela spin e
+       "details" da Doces da Jaci abre a tela jaci (as duas estão abaixo).
+       "live projects" (T.tiles) conta os cartões com bolinha verde: Spin, Doces da Jaci e este portfólio = 3. */
     projetos: ['SCREEN 02 · PROJECTS', function (B) {
       return (
         '<p class="k">things that are already running (or almost)</p>' +
@@ -103,6 +107,16 @@ window.IHM = {
             '<span class="stk">Node.js · Express · Firestore · PagBank</span>' +
             '<button class="lk" type="button" data-s="spin">details →</button>' +
             '<a href="https://spin-educacao.onrender.com" target="_blank" rel="noopener">live site ↗</a>' +
+          '</div>' +
+          /* Doces da Jaci: freela. Sem preço no texto (mesma regra do ihm-pt.js) */
+          '<div class="card">' +
+            '<span class="st on">live · freelance</span>' +
+            '<h3>Doces da Jaci</h3>' +
+            '<p>Visual identity and showcase website for a bakery in Mogi Mirim, with orders via WhatsApp. Plain HTML and CSS, no JavaScript, 21 tests before every release.</p>' +
+            '<span class="stk">HTML · CSS · Node.js (tests) · Render</span>' +
+            '<button class="lk" type="button" data-s="jaci">details →</button>' +
+            '<a href="https://docesdajaci.com.br" target="_blank" rel="noopener">live site ↗</a>' +
+            '<a href="https://github.com/klebber1/doces-da-jaci" target="_blank" rel="noopener">code ↗</a>' +
           '</div>' +
           '<div class="card">' +
             '<span class="st wip">approved · Multibioenergia</span>' +
@@ -148,6 +162,40 @@ window.IHM = {
         '</ul>' +
         '<a class="btnl" href="https://spin-educacao.onrender.com" target="_blank" rel="noopener">see the live site ↗</a>' +
         '<p class="nota mt">Free server: it may take about 30 seconds to wake up.</p>'
+      );
+    }],
+
+    /* Tela 02.2 (Doces da Jaci): detalhes do projeto. Sem tecla própria: abre pelo botão
+       "details" do cartão em Projects e volta por "◂ projects".
+       Mesmo conteúdo da versão em português (ihm-pt.js): mude os dois juntos.
+       As imagens e a origem delas estão descritas no comentário da tela jaci do ihm-pt.js. */
+    jaci: ['SCREEN 02.2 · DOCES DA JACI PROJECT', function (B) {
+      return (
+        '<button class="lk" type="button" data-s="projetos">◂ projects</button>' +
+        '<p class="k">real project · freelance · live</p>' +
+        '<h2>Doces da Jaci</h2>' +
+        '<p>Visual identity and website for a home bakery in Mogi Mirim, Brazil. The bakery only took orders through WhatsApp and had no web presence. The site shows the products by category, with photo and portion, and each button opens WhatsApp with the order already written. There is no cart, sign-up or payment: orders stay on the channel the bakery already used.</p>' +
+        '<div class="pics web">' +
+          '<img src="' + B + 'assets/img/projetos/doces-da-jaci-site.jpg" alt="Top of the Doces da Jaci website on a computer: horizontal logo, the tagline and two cakes" width="1200" height="630" loading="lazy">' +
+          '<img src="' + B + 'assets/img/projetos/doces-da-jaci-logo.jpg" alt="Round Doces da Jaci logo, in cream, orange and brown" width="1200" height="630" loading="lazy">' +
+        '</div>' +
+        '<dl class="kv kv2">' +
+          '<dt>period</dt><dd>Dec 5 to Dec 15, 2026 · 14 revisions in 10 days</dd>' +
+          '<dt>page</dt><dd>handwritten HTML and CSS, no JavaScript in the browser</dd>' +
+          '<dt>dependencies</dt><dd>none</dd>' +
+          '<dt>tests</dt><dd>21 automated, run by Render before every release</dd>' +
+          '<dt>hosting</dt><dd>Render · own domain with HTTPS</dd>' +
+          '<dt>documents</dt><dd>Volere template: requirements, 8 diagrams, test plan and owner manual</dd>' +
+        '</dl>' +
+        '<ul class="chk">' +
+          '<li><b>Visual identity:</b> I redrew the logo as a vector (SVG) and created the horizontal version, an A5 flyer and a WhatsApp status banner.</li>' +
+          '<li><b>No framework:</b> I compared it with Next.js. A showcase page needs no framework, server or database. With no dependencies there is nothing to update, and the security policy can block everything that is not from the site itself.</li>' +
+          '<li><b>Security:</b> CSP with default-src \'none\' and script-src \'none\', 1-year HSTS and other headers, no cookies, forms or third-party resources. A+ on the MDN HTTP Observatory (Dec 7, 2026).</li>' +
+          '<li><b>Tests on release:</b> if a test fails, the new version is not published and the previous one stays live. One of the tests checks the WhatsApp number on every button.</li>' +
+          '<li><b>Accessibility:</b> WCAG 2.2 AA contrast on all text, visible focus and animations turned off with "reduce motion".</li>' +
+        '</ul>' +
+        '<a class="btnl" href="https://docesdajaci.com.br" target="_blank" rel="noopener">see the live site ↗</a>' +
+        '<a class="btnl" href="https://github.com/klebber1/doces-da-jaci" target="_blank" rel="noopener">code on GitHub ↗</a>'
       );
     }],
 
