@@ -217,5 +217,11 @@ Itens da revisão completa aprovados pelo Kleber. O relatório com o porquê de 
 **Indicador:** "projetos no ar" passou de 2 para 3 (Spin, Doces da Jaci e este portfólio; a Doca está aprovada, mas não no ar).
 **Layout:** os cartões de projeto passaram de 3 para 2 colunas (IHM e versão simples), para os 4 cartões ficarem em 2 x 2, sem um cartão sozinho na última linha.
 **Frase da tela inicial:** "Disponível para vaga de desenvolvedor e freela · Mogi Mirim, SP" virou "Desenvolvedor e freelancer · Mogi Mirim, SP". Em inglês, "Available for developer roles and freelance work · Mogi Mirim, Brazil" virou "Developer and freelancer · Mogi Mirim, Brazil".
-**Fica para conferir:** a nota A+ no MDN HTTP Observatory é de 07/12/2026; a base do projeto pede para rodar o teste de novo depois da publicação de 14/12/2026.
+**Nota de segurança:** o texto citava a nota A+ no MDN HTTP Observatory de 07/12/2026. Rodei o teste de novo em 16/12/2026, já com a CSP `default-src 'none'` no ar: A+, 130/100, 12 de 12 testes aprovados. O texto passou a citar esse resultado (ver também a decisão 31).
 **Versão dos arquivos:** `ihm.css`, `ihm-pt.js`, `ihm-en.js` e `style.css` em `?v=28`; os outros continuam como estavam.
+
+## 31. Nota de segurança da Doces da Jaci atualizada (16/12/2026)
+
+**Pedido do Kleber.** Rodei o MDN HTTP Observatory de novo em docesdajaci.com.br em 16/12/2026: A+, 130/100, 12 de 12 testes aprovados. A citação "A+ (07/12/2026)" virou "A+ (130/100) em 16/12/2026", em português e inglês, na IHM e na versão simples.
+**Recomendações que sobraram no teste:** HSTS preload, COEP e SRI. São as mesmas que ficaram de fora de propósito no projeto da Doces da Jaci, com o motivo registrado lá.
+**Versão dos arquivos:** `ihm-pt.js` e `ihm-en.js` em `?v=29`; os outros continuam como estavam.

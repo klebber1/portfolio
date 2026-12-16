@@ -190,7 +190,7 @@ window.IHM = {
         '<ul class="chk">' +
           '<li><b>Visual identity:</b> I redrew the logo as a vector (SVG) and created the horizontal version, an A5 flyer and a WhatsApp status banner.</li>' +
           '<li><b>No framework:</b> I compared it with Next.js. A showcase page needs no framework, server or database. With no dependencies there is nothing to update, and the security policy can block everything that is not from the site itself.</li>' +
-          '<li><b>Security:</b> CSP with default-src \'none\' and script-src \'none\', 1-year HSTS and other headers, no cookies, forms or third-party resources. A+ on the MDN HTTP Observatory (Dec 7, 2026).</li>' +
+          '<li><b>Security:</b> CSP with default-src \'none\' and script-src \'none\', 1-year HSTS and other headers, no cookies, forms or third-party resources. A+ (130/100) on the MDN HTTP Observatory on Dec 16, 2026.</li>' +
           '<li><b>Tests on release:</b> if a test fails, the new version is not published and the previous one stays live. One of the tests checks the WhatsApp number on every button.</li>' +
           '<li><b>Accessibility:</b> WCAG 2.2 AA contrast on all text, visible focus and animations turned off with "reduce motion".</li>' +
         '</ul>' +
