@@ -223,7 +223,7 @@ TPL = '''<!doctype html>
   <link rel="stylesheet" href="{base}assets/css/ihm.css?v=28">
   <!-- entrada.js roda antes de desenhar a página (sem defer): decide se mostra a abertura -->
   <script src="{base}assets/js/entrada.js?v=25"></script>
-  <script src="{base}assets/js/{content}?v=28" defer></script>
+  <script src="{base}assets/js/{content}?v=29" defer></script>
   <script src="{base}assets/js/som.js?v=25" defer></script>
   <script src="{base}assets/js/ihm.js?v=25" defer></script>
 </head>

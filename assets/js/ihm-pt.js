@@ -197,7 +197,7 @@ window.IHM = {
         '<ul class="chk">' +
           '<li><b>Identidade visual:</b> redesenhei o logo em vetor (SVG), criei a versão horizontal, um folheto A5 e um banner para o status do WhatsApp.</li>' +
           '<li><b>Sem framework:</b> comparei com Next.js. Uma página de vitrine não precisa de framework, servidor nem banco de dados. Sem dependências, não há nada para atualizar, e a política de segurança pode bloquear tudo o que não é do próprio site.</li>' +
-          '<li><b>Segurança:</b> CSP com default-src \'none\' e script-src \'none\', HSTS de 1 ano e outros cabeçalhos, sem cookies, formulários nem recursos de terceiros. Nota A+ no MDN HTTP Observatory (07/12/2026).</li>' +
+          '<li><b>Segurança:</b> CSP com default-src \'none\' e script-src \'none\', HSTS de 1 ano e outros cabeçalhos, sem cookies, formulários nem recursos de terceiros. Nota A+ (130/100) no MDN HTTP Observatory em 16/12/2026.</li>' +
           '<li><b>Testes na publicação:</b> se um teste falhar, a versão nova não sobe e a anterior continua no ar. Um dos testes confere o número do WhatsApp em todos os botões.</li>' +
           '<li><b>Acessibilidade:</b> contraste WCAG 2.2 AA em todos os textos, foco visível e animações desligadas com "reduzir movimento".</li>' +
         '</ul>' +
