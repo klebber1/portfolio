@@ -225,3 +225,12 @@ Itens da revisão completa aprovados pelo Kleber. O relatório com o porquê de 
 **Pedido do Kleber.** Rodei o MDN HTTP Observatory de novo em docesdajaci.com.br em 16/12/2026: A+, 130/100, 12 de 12 testes aprovados. A citação "A+ (07/12/2026)" virou "A+ (130/100) em 16/12/2026", em português e inglês, na IHM e na versão simples.
 **Recomendações que sobraram no teste:** HSTS preload, COEP e SRI. São as mesmas que ficaram de fora de propósito no projeto da Doces da Jaci, com o motivo registrado lá.
 **Versão dos arquivos:** `ihm-pt.js` e `ihm-en.js` em `?v=29`; os outros continuam como estavam.
+
+## 32. Spin Educação fora do portfólio (16/12/2026)
+
+**Pedido do Kleber.** O site do Spin Educação (spin-educacao.onrender.com) saiu do ar, então saíram do portfólio o cartão do projeto (IHM e versão simples, em português e inglês), a tela 02.1 de detalhes e o indicador "testes no Spin" (159) da tela inicial. Isso substitui as decisões 14 (tela de detalhes do Spin) e a contagem da decisão 30.
+**O que continua:** a linha do estágio na ADS, no Histórico, que diz que fiz o site completo da Spin Educação. Ela fala do estágio, não do site no ar, e não tem link.
+**Consequências:** a tela de detalhes da Doces da Jaci passou de 02.2 para 02.1. "Projetos no ar" passou de 3 para 2 (Doces da Jaci e este portfólio). A tela inicial ficou com 2 indicadores e o nível de café, em 3 colunas, também no celular. Os cartões de projeto voltaram para 3 colunas. Saiu também a linha "npm test // 159 passing" do código que cai no fundo da versão simples (`main.js`), porque o número era do Spin.
+**Proteção:** o `tools/conferir_conteudo.py` deixou de exigir o 159 e o endereço do Spin, e passou a acusar o endereço `spin-educacao.onrender` se ele voltar por engano.
+**Versão dos arquivos:** `ihm.css`, `ihm-pt.js`, `ihm-en.js`, `style.css` e `main.js` em `?v=30`; os outros continuam como estavam.
+
