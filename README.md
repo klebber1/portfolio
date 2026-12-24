@@ -100,7 +100,7 @@ Explicação de cada cabeçalho, cuidados com as contas (GitHub, Render, Hosting
 O texto das telas da IHM vem do JavaScript, não do HTML. O Google executa JavaScript e costuma ler, mas outros robôs (prévia do LinkedIn, parte do Bing, robôs de IA) podem não ler. Por isso:
 
 - **Versão simples:** tem todo o conteúdo em HTML e está no `sitemap.xml`.
-- **JSON-LD:** as páginas da IHM trazem no `<head>` uma ficha de "Pessoa" (schema.org): nome, cargo, cidade, áreas que conhece e perfis do LinkedIn e do GitHub. Ela é gerada pela função `jsonld()` do `tools/gen_ihm.py`. Ficam de fora, de propósito, o e-mail, a formação ainda não concluída e foto.
+- **JSON-LD:** as páginas da IHM trazem no `<head>` uma ficha de "Pessoa" (schema.org): nome, cargo, cidade, formação (Fatec Mogi Mirim), áreas que conhece e perfis do LinkedIn e do GitHub. Ela é gerada pela função `jsonld()` do `tools/gen_ihm.py`. Ficam de fora, de propósito, o e-mail e a foto.
 - **Outros cuidados:** `canonical` em todas as páginas, `hreflang` (pt-BR, en e x-default), `sitemap.xml` com `<lastmod>`, `robots.txt` e prévia de link (Open Graph) com imagem 1200 × 630.
 
 ## Estrutura

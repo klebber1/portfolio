@@ -2,7 +2,7 @@
   Portfólio Kleber Franzotti das Neves · textos da IHM em inglês.
   Mesma estrutura de ihm-pt.js: ao mudar um texto lá, mude aqui também.
   Lidos por assets/js/ihm.js. Regras de conteúdo: cargo "developer" sem
-  nível (RN-01), nada de "intern", ADS ainda não concluído.
+  nível (RN-01), nada de "intern", ADS concluído em dezembro de 2026.
 */
 /* Tudo fica num único objeto global, window.IHM, que o ihm.js lê ao carregar. */
 window.IHM = {
@@ -79,13 +79,13 @@ window.IHM = {
         '<h2>Who runs this machine</h2>' +
         '<div class="cols">' +
           '<div>' +
-            '<p>I have worked in electrical maintenance, telecom networks, CNC machining and production lines. Today I am an <strong>Electrical Technician</strong> and, in parallel, a <strong>web developer</strong>, finishing a degree in Systems Analysis and Development at Fatec Mogi Mirim.</p>' +
+            '<p>I have worked in electrical maintenance, telecom networks, CNC machining and production lines. Today I am an <strong>Electrical Technician</strong> and, in parallel, a <strong>web developer</strong>, with a degree in Systems Analysis and Development from Fatec Mogi Mirim.</p>' +
             '<p>From electrical work I brought the habit of documenting, testing before switching on and leaving no loose ends. In code, that means server-side validation, automated tests and documentation another person can read.</p>' +
             '<p>I am looking for a developer position and freelance projects: websites, systems and payment pages for small businesses.</p>' +
           '</div>' +
           '<dl class="kv">' +
             '<dt>focus</dt><dd>Full stack web</dd>' +
-            '<dt>education</dt><dd>Systems Analysis and Development, Fatec Mogi Mirim (finishing in late 2026) · Electronics Technician, ETEC (2010)</dd>' +
+            '<dt>education</dt><dd>Systems Analysis and Development, Fatec Mogi Mirim (Dec 2026) · Electronics Technician, ETEC (2010)</dd>' +
             '<dt>current</dt><dd>Electrical Technician, Multibioenergia</dd>' +
             '<dt>languages</dt><dd>Portuguese · basic English</dd>' +
           '</dl>' +
@@ -231,7 +231,7 @@ window.IHM = {
           '<tbody>' +
             '<tr class="now"><td>Dec 2025 → now</td><td><b>Electrical Technician · Multibioenergia</b>. Acting as lead for electrical maintenance.</td></tr>' +
             '<tr><td>Dec 2024 → Dec 2025</td><td><b>Junior Electrician · Multibioenergia</b>. The company\'s only electrician for a long time.</td></tr>' +
-            '<tr class="now"><td>2022 → 2026</td><td><b>Systems Analysis and Development · Fatec Mogi Mirim</b>. Internship: the full Spin Educação website.</td></tr>' +
+            '<tr><td>2022 → Dec 2026</td><td><b>Systems Analysis and Development · Fatec Mogi Mirim</b>. Internship: the full Spin Educação website.</td></tr>' +
             '<tr><td>Feb 2021 → Oct 2024</td><td><b>CNC Lathe Operator · Eaton</b>. Metrology with Renishaw, Zeiss and profile projector.</td></tr>' +
             '<tr><td>Jan 2019 → Feb 2021</td><td><b>Production Assistant · Mars</b></td></tr>' +
             '<tr><td>May 2017 → Jan 2019</td><td><b>Self-employed Electrician</b>. Residential and commercial.</td></tr>' +
@@ -286,7 +286,7 @@ window.IHM = {
         '<h3 class="mh">Version history</h3>' +
         '<table class="hist">' +
           '<tbody>' +
-            '<tr class="now"><td>2026</td><td>Finishing Systems Analysis and Development at Fatec Mogi Mirim.</td></tr>' +
+            '<tr class="now"><td>Dec 2026</td><td>Completed the degree in Systems Analysis and Development at Fatec Mogi Mirim.</td></tr>' +
             '<tr><td>Feb 2025</td><td>Son was born.</td></tr>' +
             '<tr><td>Jan 24, 2024</td><td>Civil marriage.</td></tr>' +
             '<tr><td>2012</td><td>Moved from São Paulo to Mogi Mirim.</td></tr>' +

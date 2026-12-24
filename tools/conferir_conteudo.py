@@ -55,7 +55,7 @@ FATOS = [
     ['iluminação: cabo 35 mm²',  '35 mm', None],
     ['iluminação externa',       'fotocélula', 'photocell'],
     ['cargo atual',              'Técnico em Elétrica', 'Electrical Technician'],
-    ['ADS ainda não concluído',  'conclusão', 'finishing'],
+    ['ADS concluído (decisão 33)', 'dez/2026', 'Dec 2026'],
 ]
 
 # ---------------------------------------------------------------------
@@ -66,7 +66,10 @@ PROIBIDOS = [
     ['nível no cargo de desenvolvedor (só o cargo real "Eletricista Júnior" pode)',
      r'(?i)j[uú]nior(?!\s*·\s*Multibioenergia)(?<!Eletricista J[uú]nior)(?!\s+Electrician)'],
     ['estagiário / intern',                   r'(?i)estagi[aá]ri[oa]|\bintern\b'],
-    ['"formado" / "graduated" (ADS ainda em curso)', r'(?i)\bformado\b|\bgraduated\b'],
+    # O curso terminou em dez/2026: acusa se um texto antigo, de curso em andamento, voltar.
+    # (?i) = ignora maiúsculas e minúsculas; \b = limite de palavra; | = ou; \s+ = um ou mais espaços.
+    ['ADS como curso em andamento (decisão 33)',
+     r'(?i)\bconcluindo\b|\bcursando\b|\bfinishing\b|conclusão\s+(no\s+)?2º\s+sem'],
     ['PeepRate (fica fora do site)',          r'(?i)peeprate'],
     ['Balcão Digital (fica fora do site)',    r'(?i)balc[aã]o digital'],
     ['endereço com www (o oficial é sem www)', r'www\.kleberfranzotti'],
