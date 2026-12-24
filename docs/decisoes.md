@@ -100,7 +100,7 @@ O café da IHM agora desce até 0% (antes parava em 18%). Em 0% aparecia o alarm
 
 Tela 06, em PT e EN: condições ideais de operação, ponto forte de fábrica, limitações conhecidas, frase de fábrica e histórico de versões. Os textos são os que o Kleber aprovou na entrevista do manual, sem acréscimos.
 **Por quê:** a frase de fábrica ("Se está funcionando, não mexe.") fica logo depois da limitação "precisa saber como funciona", porque uma brinca com a outra.
-**Cuidados:** as condições ideais não citam trabalhar sozinho nem à noite, a pedido do Kleber. No histórico de versões, ADS aparece como "concluindo", porque o curso ainda não terminou.
+**Cuidados:** as condições ideais não citam trabalhar sozinho nem à noite, a pedido do Kleber. No histórico de versões, ADS aparece como "concluindo", porque o curso ainda não terminou (mudou na decisão 33).
 
 ## 21. Mais dois trabalhos em campo: painéis de iluminação externa (30/11/2026)
 
@@ -160,7 +160,7 @@ Pedido do Kleber. Na **primeira visita da sessão**, a página começa escura, c
 **O que mudou:**
 - Os comentários do `index.html` (via `tools/gen_ihm.py`), do `entrada.js` e a decisão 23 foram corrigidos.
 - As duas páginas da IHM ganharam um bloco **JSON-LD** (`schema.org/Person`) no `<head>`: nome, cargo ("Desenvolvedor Web" / "Web Developer", sem nível), endereço oficial, Mogi Mirim/SP, áreas que conhece, idiomas e os perfis do LinkedIn e do GitHub. É gerado pela função `jsonld()` do `tools/gen_ihm.py`, a partir dos mesmos dados das páginas.
-**De propósito fora do JSON-LD:** e-mail (robôs de spam), Fatec (ainda não concluída), foto (a imagem de prévia é um cartão, não uma foto).
+**De propósito fora do JSON-LD:** e-mail (robôs de spam), Fatec (ainda não concluída; entrou na decisão 33), foto (a imagem de prévia é um cartão, não uma foto).
 **Segurança:** o `<script type="application/ld+json">` é um bloco de dados, que o navegador não executa. Por isso a CSP (`script-src 'self'`) não bloqueia e não precisou mudar. A regra RNF-SEG-01 (nada de código dentro do HTML) continua valendo: este é o único `<script>` dentro do HTML, e ele não é código. O relatório da revisão dizia que seria preciso liberar um hash na CSP. Isso estava errado, e o teste no navegador confirmou: nenhuma violação de CSP.
 **Como conferir no ar:** https://search.google.com/test/rich-results com `https://kleberfranzotti.com/`. Ele deve mostrar uma "Person" sem erros.
 
@@ -234,3 +234,10 @@ Itens da revisão completa aprovados pelo Kleber. O relatório com o porquê de 
 **Proteção:** o `tools/conferir_conteudo.py` deixou de exigir o 159 e o endereço do Spin, e passou a acusar o endereço `spin-educacao.onrender` se ele voltar por engano.
 **Versão dos arquivos:** `ihm.css`, `ihm-pt.js`, `ihm-en.js`, `style.css` e `main.js` em `?v=30`; os outros continuam como estavam.
 
+## 33. ADS concluído (24/12/2026)
+
+**Motivo:** concluí Análise e Desenvolvimento de Sistemas na Fatec Mogi Mirim em dezembro de 2026. O site ainda tratava o curso como em andamento.
+**O que mudou, em português e inglês, na IHM e na versão simples:** o texto e a ficha da tela Sobre e a linha da Fatec no Histórico, que perdeu o destaque de "atual" (`class="now"`). Só na IHM, também o histórico de versões do Manual, que passou de "Concluindo ADS" para "Conclusão do curso de ADS".
+**JSON-LD:** a Fatec estava fora só porque o curso não tinha terminado. Entrou como `alumniOf` (instituição onde a pessoa se formou), na função `jsonld()` do `tools/gen_ihm.py`.
+**Proteção:** o `tools/conferir_conteudo.py` deixou de proibir "formado" e "graduated", passou a exigir a data de conclusão nas 4 páginas e acusa os textos de curso em andamento se eles voltarem.
+**Versão dos arquivos:** `ihm-pt.js` e `ihm-en.js` em `?v=31`; os outros continuam como estavam.

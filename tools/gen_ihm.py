@@ -223,7 +223,7 @@ TPL = '''<!doctype html>
   <link rel="stylesheet" href="{base}assets/css/ihm.css?v=30">
   <!-- entrada.js roda antes de desenhar a página (sem defer): decide se mostra a abertura -->
   <script src="{base}assets/js/entrada.js?v=25"></script>
-  <script src="{base}assets/js/{content}?v=30" defer></script>
+  <script src="{base}assets/js/{content}?v=31" defer></script>
   <script src="{base}assets/js/som.js?v=25" defer></script>
   <script src="{base}assets/js/ihm.js?v=25" defer></script>
 </head>
@@ -346,7 +346,7 @@ TPL = '''<!doctype html>
 # ---------------------------------------------------------------------
 # JSON-LD: ficha da pessoa (schema.org/Person) para os buscadores.
 # Só fatos que já estão no site. De propósito ficam FORA: e-mail (evita
-# robô de spam), formação na Fatec (ainda não concluída), qualquer nível
+# robô de spam), qualquer nível
 # de cargo e foto (a imagem de prévia é um cartão, não uma foto sua). sameAs = perfis oficiais da mesma pessoa em outros sites.
 # json.dumps garante aspas e acentos certos; "</" é trocado por "<\/" para
 # um texto nunca conseguir fechar a tag <script> antes da hora.
@@ -363,6 +363,8 @@ def jsonld(d):
                     'addressRegion': 'SP', 'addressCountry': 'BR'},
         'knowsAbout': d['sabe'],
         'knowsLanguage': ['pt-BR', 'en'],
+        # alumniOf = instituição onde me formei (ADS, concluído em dez/2026; decisão 33)
+        'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Fatec Mogi Mirim'},
         'sameAs': ['https://www.linkedin.com/in/kleber-franzotti-das-neves-122060149',
                    'https://github.com/klebber1'],
     }

@@ -1,7 +1,7 @@
 /*
   Portfólio Kleber Franzotti das Neves · textos da IHM em português.
   Lidos por assets/js/ihm.js. Regras de conteúdo: cargo "desenvolvedor" sem
-  nível (RN-01), nada de "estagiário", ADS ainda não concluído.
+  nível (RN-01), nada de "estagiário", ADS concluído em dezembro de 2026.
 */
 /* Tudo fica num único objeto global, window.IHM, que o ihm.js lê ao carregar. */
 window.IHM = {
@@ -80,13 +80,13 @@ window.IHM = {
         '<h2>Quem opera esta máquina</h2>' +
         '<div class="cols">' +
           '<div>' +
-            '<p>Passei por manutenção elétrica, rede de telecom, torno CNC e linha de produção. Hoje sou <strong>Técnico em Elétrica</strong> e, em paralelo, <strong>desenvolvedor web</strong>, concluindo Análise e Desenvolvimento de Sistemas na Fatec Mogi Mirim.</p>' +
+            '<p>Passei por manutenção elétrica, rede de telecom, torno CNC e linha de produção. Hoje sou <strong>Técnico em Elétrica</strong> e, em paralelo, <strong>desenvolvedor web</strong>, formado em Análise e Desenvolvimento de Sistemas pela Fatec Mogi Mirim.</p>' +
             '<p>Da elétrica eu trouxe o hábito de documentar, testar antes de ligar e não deixar ponta solta. No código isso vira validação no servidor, testes automatizados e documentação que outra pessoa consegue ler.</p>' +
             '<p>Procuro vaga de desenvolvedor e projetos de freela: sites, sistemas e páginas de pagamento para pequenas empresas.</p>' +
           '</div>' +
           '<dl class="kv">' +
             '<dt>foco</dt><dd>Web full stack</dd>' +
-            '<dt>formação</dt><dd>ADS, Fatec Mogi Mirim (conclusão 2º sem. 2026) · Técnico em Eletrônica, ETEC (2010)</dd>' +
+            '<dt>formação</dt><dd>ADS, Fatec Mogi Mirim (dez/2026) · Técnico em Eletrônica, ETEC (2010)</dd>' +
             '<dt>atual</dt><dd>Técnico em Elétrica, Multibioenergia</dd>' +
             '<dt>idiomas</dt><dd>Português · Inglês básico</dd>' +
           '</dl>' +
@@ -238,7 +238,7 @@ window.IHM = {
           '<tbody>' +
             '<tr class="now"><td>dez/2025 → hoje</td><td><b>Técnico em Elétrica · Multibioenergia</b>. Atuando como encarregado da manutenção elétrica.</td></tr>' +
             '<tr><td>dez/2024 → dez/2025</td><td><b>Eletricista Júnior · Multibioenergia</b>. Único eletricista da empresa por um bom tempo.</td></tr>' +
-            '<tr class="now"><td>2022 → 2026</td><td><b>ADS · Fatec Mogi Mirim</b>. Estágio: site completo da Spin Educação.</td></tr>' +
+            '<tr><td>2022 → dez/2026</td><td><b>ADS · Fatec Mogi Mirim</b>. Estágio: site completo da Spin Educação.</td></tr>' +
             '<tr><td>fev/2021 → out/2024</td><td><b>Operador de Torno CNC · Eaton</b>. Metrologia com Renishaw, Zeiss e projetor de perfil.</td></tr>' +
             '<tr><td>jan/2019 → fev/2021</td><td><b>Auxiliar de Produção · Mars</b></td></tr>' +
             '<tr><td>mai/2017 → jan/2019</td><td><b>Eletricista Autônomo</b>. Residencial e comercial.</td></tr>' +
@@ -293,7 +293,7 @@ window.IHM = {
         '<h3 class="mh">Histórico de versões</h3>' +
         '<table class="hist">' +
           '<tbody>' +
-            '<tr class="now"><td>2026</td><td>Concluindo ADS na Fatec Mogi Mirim.</td></tr>' +
+            '<tr class="now"><td>dez/2026</td><td>Conclusão do curso de ADS na Fatec Mogi Mirim.</td></tr>' +
             '<tr><td>fev/2025</td><td>Nascimento do filho.</td></tr>' +
             '<tr><td>24/01/2024</td><td>Casamento no civil.</td></tr>' +
             '<tr><td>2012</td><td>Mudança de São Paulo para Mogi Mirim.</td></tr>' +
