@@ -47,6 +47,8 @@ FATOS = [
     ['site da Doces da Jaci',    'docesdajaci.com.br', None],
     ['código da Doces da Jaci',  'github.com/klebber1/doces-da-jaci', None],
     ['testes da Doces da Jaci',  '21 ', None],
+    ['site do APE-708',          'ape708.com.br', None],
+    ['landing pages do APE-708', '9 landing', None],
     ['e-mail de contato',        'kleberfronsnows@gmail.com', None],
     ['LinkedIn',                 'linkedin.com/in/kleber-franzotti-das-neves-122060149', None],
     ['GitHub',                   'github.com/klebber1', None],
@@ -65,6 +67,8 @@ FATOS = [
 PROIBIDOS = [
     ['nível no cargo de desenvolvedor (só o cargo real "Eletricista Júnior" pode)',
      r'(?i)j[uú]nior(?!\s*·\s*Multibioenergia)(?<!Eletricista J[uú]nior)(?!\s+Electrician)'],
+    # O APE-708 aparece sem os nomes do cliente e da incorporadora (decisão 34).
+    ['nome do cliente ou da incorporadora do APE-708', r'(?i)\bversati\b|\bengelux\b'],
     ['estagiário / intern',                   r'(?i)estagi[aá]ri[oa]|\bintern\b'],
     # O curso terminou em dez/2026: acusa se um texto antigo, de curso em andamento, voltar.
     # (?i) = ignora maiúsculas e minúsculas; \b = limite de palavra; | = ou; \s+ = um ou mais espaços.

@@ -241,3 +241,15 @@ Itens da revisão completa aprovados pelo Kleber. O relatório com o porquê de 
 **JSON-LD:** a Fatec estava fora só porque o curso não tinha terminado. Entrou como `alumniOf` (instituição onde a pessoa se formou), na função `jsonld()` do `tools/gen_ihm.py`.
 **Proteção:** o `tools/conferir_conteudo.py` deixou de proibir "formado" e "graduated", passou a exigir a data de conclusão nas 4 páginas e acusa os textos de curso em andamento se eles voltarem.
 **Versão dos arquivos:** `ihm-pt.js` e `ihm-en.js` em `?v=31`; os outros continuam como estavam.
+
+## 34. APE-708 nos projetos, ainda sem números (25/12/2026)
+
+**Motivo:** incluí o site de captação de leads que fiz como freela para um corretor de imóveis de São Paulo. O site está no ar em https://ape708.com.br, o que comprova o trabalho, mas não o resultado. Por isso o texto diz apenas que as páginas foram feitas **para** captar leads, sem falar em resultado. Os números entram quando houver medição real.
+**Autorização:** tenho autorização do corretor e da incorporadora para mostrar capturas de tela. Os nomes dos dois ficam fora do texto e das imagens. O código é privado, por isso não há link para ele.
+**Onde entrou:** cartão na tela 02 (IHM) e na versão simples, em português e inglês, e tela 02.2 de detalhes, só na IHM. A Doces da Jaci continua na 02.1.
+**Fonte dos fatos:** a base de conhecimento do projeto (16/12/2026) e o site no ar, conferido em 25/12/2026 (versão 0.14.0). A base falava em cinco landing pages; o site tem hoje 9, além da página inicial e da política de privacidade, e é esse o número que uso. Deixei de fora as contagens antigas de requisitos, decisões e imagens.
+**Imagens** (`assets/img/projetos/`, 1200 x 630): `ap708-landing.jpg` é a capa de uma landing no computador e `ap708-celular.jpg` reúne três telas no celular. Capturei as duas do site no ar, com o envio ao Google Apps Script bloqueado, para não gravar nem contar nada na planilha. Deixei em branco o topo das landings, sem os logos da incorporadora e do Minha Casa Minha Vida, porque quero mostrar só o meu trabalho profissional. Também tirei das imagens o nome da incorporadora, que vinha escrito abaixo do título, e o selo da Prefeitura sobre a foto. Mantive o nome do empreendimento e a foto do prédio, para a página continuar reconhecível. O site publicado do cliente não mudou.
+**Indicador:** "projetos no ar" passou de 2 para 3.
+**Layout:** com 4 cartões, os projetos voltaram para 2 colunas (IHM e versão simples).
+**Proteção:** o `tools/conferir_conteudo.py` passou a exigir o endereço do site e o número de landing pages nas 4 páginas, e a acusar os nomes do cliente e da incorporadora se aparecerem no texto.
+**Versão dos arquivos:** `ihm.css`, `ihm-pt.js`, `ihm-en.js` e `style.css` em `?v=32`.

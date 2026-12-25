@@ -17,7 +17,7 @@ window.IHM = {
     homeTitle: 'SCREEN 00 · MAIN', homeKick: 'system running',
     role: 'WEB DEVELOPER · FULL STACK · ELECTRICAL TECHNICIAN',
     /* O indicador "tests on Spin" (159) saiu em 16/12/2026 (decisão 32). 2 indicadores + o café = 3 colunas. */
-    tiles: [['live projects', '2'], ['in the field since', '2007']],
+    tiles: [['live projects', '3'], ['in the field since', '2007']],
     cafe: 'coffee level',
     /* avail: mesma frase da versão em português, pedida pelo Kleber em 16/12/2026
        (antes: "Available for developer roles and freelance work · Mogi Mirim, Brazil") */
@@ -94,7 +94,7 @@ window.IHM = {
     }],
 
     /* Tela 02 (Projects): cartões de projeto. "details" da Doces da Jaci abre a tela jaci (abaixo).
-       "live projects" (T.tiles) conta os cartões com bolinha verde: Doces da Jaci e este portfólio = 2.
+       "live projects" (T.tiles) conta os cartões com bolinha verde: Doces da Jaci, APE-708 e este portfólio = 3.
        O Spin Educação saiu em 16/12/2026, porque o site saiu do ar (decisão 32). */
     projetos: ['SCREEN 02 · PROJECTS', function (B) {
       return (
@@ -110,6 +110,16 @@ window.IHM = {
             '<button class="lk" type="button" data-s="jaci">details →</button>' +
             '<a href="https://docesdajaci.com.br" target="_blank" rel="noopener">live site ↗</a>' +
             '<a href="https://github.com/klebber1/doces-da-jaci" target="_blank" rel="noopener">code ↗</a>' +
+          '</div>' +
+          /* APE-708: freela (25/12/2026). Autorização do corretor e da incorporadora para mostrar as telas;
+             os nomes deles ficam fora do texto. Sem número de leads: só entram quando existirem (decisão 34) */
+          '<div class="card">' +
+            '<span class="st on">live · freelance</span>' +
+            '<h3>APE-708</h3>' +
+            '<p>A home page and 9 landing pages for apartments, with a form that saves each contact to a Google Sheet. Built to capture leads from ads.</p>' +
+            '<span class="stk">HTML · CSS · JavaScript · Apps Script · Render</span>' +
+            '<button class="lk" type="button" data-s="ape">details →</button>' +
+            '<a href="https://ape708.com.br" target="_blank" rel="noopener">live site ↗</a>' +
           '</div>' +
           '<div class="card">' +
             '<span class="st wip">approved · Multibioenergia</span>' +
@@ -159,6 +169,39 @@ window.IHM = {
         '</ul>' +
         '<a class="btnl" href="https://docesdajaci.com.br" target="_blank" rel="noopener">see the live site ↗</a>' +
         '<a class="btnl" href="https://github.com/klebber1/doces-da-jaci" target="_blank" rel="noopener">code on GitHub ↗</a>'
+      );
+    }],
+
+    /* Tela 02.2: detalhes do APE-708. Abre pelo botão "detalhes" do cartão na tela Projetos.
+       Fontes: base de conhecimento do projeto (16/12/2026) e o site no ar, conferido em 25/12/2026
+       (versão 0.14.0: página inicial, 9 landing pages e política de privacidade).
+       Imagens (.pics.web no ihm.css), as duas em 1200 x 630, capturadas do site no ar.
+       Nada de número de leads ou conversão enquanto não houver medição real (decisão 34). */
+    ape: ['SCREEN 02.2 · APE-708 PROJECT', function (B) {
+      return (
+        '<button class="lk" type="button" data-s="projetos">◂ projects</button>' +
+        '<p class="k">real project · freelance · live</p>' +
+        '<h2>APE-708</h2>' +
+        '<p>A website for a real estate broker in São Paulo, built to turn ad clicks into contacts. It has a home page, 9 landing pages (one per development) and a privacy policy. The broker had no address of their own to send ad visitors to, and there was no budget for a server, a database or paid tools. The website is in Portuguese.</p>' +
+        '<div class="pics web">' +
+          '<img src="' + B + 'assets/img/projetos/ap708-landing.jpg" alt="A development landing page on a computer: headline on the left and contact form on the right" width="1200" height="630" loading="lazy">' +
+          '<img src="' + B + 'assets/img/projetos/ap708-celular.jpg" alt="Three phone screens: list of developments, a landing page cover and the contact form" width="1200" height="630" loading="lazy">' +
+        '</div>' +
+        '<dl class="kv kv2">' +
+          '<dt>period</dt><dd>since November 2026</dd>' +
+          '<dt>my role</dt><dd>requirements, design, code, security, deployment and documentation (solo)</dd>' +
+          '<dt>pages</dt><dd>plain HTML, CSS and JavaScript, no framework</dd>' +
+          '<dt>contacts</dt><dd>Google Apps Script writing to a Google Sheet</dd>' +
+          '<dt>hosting</dt><dd>Render static site · own domain with HTTPS</dd>' +
+          '<dt>docs</dt><dd>requirements specification following the Volere template</dd>' +
+        '</dl>' +
+        '<ul class="chk">' +
+          '<li><b>Form above the fold:</b> name, WhatsApp, optional email and consent under the Brazilian data protection law (LGPD). Each landing page also has WhatsApp buttons with a ready-made message.</li>' +
+          '<li><b>Validation on both ends:</b> data is checked on the page and again on the server, with protection against bots, repeated submissions and malicious spreadsheet formulas.</li>' +
+          '<li><b>Security:</b> Content-Security-Policy without \'unsafe-inline\', 1-year HSTS and other headers, reviewed against OWASP guidance.</li>' +
+          '<li><b>LGPD:</b> minimal data (no tax ID, income or documents), unchecked consent box and a published privacy policy.</li>' +
+        '</ul>' +
+        '<a class="btnl" href="https://ape708.com.br" target="_blank" rel="noopener">visit the live site ↗</a>'
       );
     }],
 
