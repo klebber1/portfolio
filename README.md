@@ -18,14 +18,14 @@ Antes de programar, trabalhei com elétrica, eletrônica e chão de fábrica (pa
 |---|---|
 | 00 · Início | Nome, cargo, indicadores (projetos no ar, em campo desde 2007, nível de café) e atalhos para as outras telas |
 | 01 · Sobre | Quem eu sou, formação e o que procuro (vaga de desenvolvedor e freela) |
-| 02 · Projetos | Doces da Jaci (com tela 02.1 de detalhes), Doca segura NR-12 e este portfólio |
+| 02 · Projetos | Doces da Jaci (com tela 02.1 de detalhes), APE-708 (com tela 02.2), Doca segura NR-12 e este portfólio |
 | 03 · Em campo | Trabalhos de elétrica com fotos reais: iluminação do galpão e painéis de iluminação externa |
 | 04 · Histórico | Linha do tempo profissional e de estudos |
 | 05 · Habilidades | Tecnologias web, dados e elétrica |
 | 06 · Manual | "Manual de instruções" do operador, com humor |
 | 07 · Contato | E-mail, LinkedIn e GitHub |
 
-A versão simples tem o mesmo conteúdo numa página comum, com rolagem. A tela de detalhes da Doces da Jaci existe só na IHM.
+A versão simples tem o mesmo conteúdo numa página comum, com rolagem. As telas de detalhes da Doces da Jaci e do APE-708 existem só na IHM.
 
 ## Como a IHM funciona
 
@@ -186,7 +186,7 @@ Se o domínio mudar: troque `SITE` em `tools/gen_ihm.py` (e rode o script), o `<
 ## Limitações conhecidas
 
 - No celular, a imagem vertical do fundo tem o braço do robô cortado na própria borda da imagem. Só uma imagem nova resolve.
-- A tela de detalhes da Doces da Jaci existe só na IHM; a versão simples mostra o projeto num cartão resumido.
+- As telas de detalhes da Doces da Jaci e do APE-708 existem só na IHM; a versão simples mostra cada projeto num cartão resumido.
 - Os atalhos `0` a `7` funcionam sem Ctrl/Alt e não podem ser desligados. A WCAG (critério 2.1.4) pede que possam. O risco é baixo, porque os leitores de tela costumam capturar as teclas antes; ficou assim de propósito (decisão 27).
 - O endereço antigo `kleber-franzotti.onrender.com` continua abrindo o site. O `canonical` avisa os buscadores de que o oficial é `kleberfranzotti.com`.
 - Não há testes automatizados do site no repositório. O único verificador é o `tools/conferir_conteudo.py`, que confere o texto.

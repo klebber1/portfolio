@@ -220,10 +220,10 @@ TPL = '''<!doctype html>
   <script type="application/ld+json">{jsonld}</script>
   <!-- fontes servidas pelo próprio site (assets/fonts/), nada vem do Google -->
   <link rel="stylesheet" href="{base}assets/css/fontes.css?v=25">
-  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=30">
+  <link rel="stylesheet" href="{base}assets/css/ihm.css?v=32">
   <!-- entrada.js roda antes de desenhar a página (sem defer): decide se mostra a abertura -->
   <script src="{base}assets/js/entrada.js?v=25"></script>
-  <script src="{base}assets/js/{content}?v=31" defer></script>
+  <script src="{base}assets/js/{content}?v=32" defer></script>
   <script src="{base}assets/js/som.js?v=25" defer></script>
   <script src="{base}assets/js/ihm.js?v=25" defer></script>
 </head>

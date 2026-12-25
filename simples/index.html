@@ -37,7 +37,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- fontes servidas pelo próprio site (assets/fonts/), nada vem do Google -->
   <link rel="stylesheet" href="../assets/css/fontes.css?v=25">
-  <link rel="stylesheet" href="../assets/css/style.css?v=30">
+  <link rel="stylesheet" href="../assets/css/style.css?v=32">
   <script src="../assets/js/main.js?v=30" defer></script>
 </head>
 <body>
@@ -118,6 +118,22 @@
         <div class="stack">HTML · CSS · Node.js (testes) · Render</div>
         <a class="lnk" href="https://docesdajaci.com.br" target="_blank" rel="noopener">docesdajaci.com.br ↗</a>
         <a class="lnk" href="https://github.com/klebber1/doces-da-jaci" target="_blank" rel="noopener">código no GitHub ↗</a>
+      </article>
+      <!-- APE-708: freela (25/12/2026). Os nomes do cliente e da incorporadora ficam fora do texto e não há
+           número de leads enquanto não houver medição real (docs/decisoes.md, 34). -->
+      <article class="card">
+        <div class="top"><span>projeto real · freela</span><span class="pill on">no ar</span></div>
+        <img class="shot" src="../assets/img/projetos/ap708-landing.jpg" alt="Landing page de um empreendimento no computador: chamada à esquerda e formulário de contato à direita" width="1200" height="630" loading="lazy">
+        <h3>APE-708</h3>
+        <p>Landing pages de captação de leads para um corretor de imóveis em São Paulo. Página inicial e 9 landing pages de apartamentos, com formulário que grava cada contato numa planilha Google. Feitas para captar leads a partir de anúncios.</p>
+        <ul>
+          <li><b>Formulário na capa:</b> nome, WhatsApp, e-mail opcional e autorização LGPD. Cada landing tem ainda botões de WhatsApp com a mensagem pronta.</li>
+          <li><b>Validação nas duas pontas:</b> os dados são conferidos na página e de novo no servidor, com proteção contra robôs, envios repetidos e fórmulas maliciosas na planilha.</li>
+          <li><b>Segurança:</b> Content-Security-Policy sem 'unsafe-inline', HSTS de 1 ano e outros cabeçalhos, revisados com base no OWASP.</li>
+          <li><b>LGPD:</b> coleta mínima (sem CPF, renda ou documentos), caixa de autorização desmarcada e política de privacidade publicada.</li>
+        </ul>
+        <div class="stack">HTML · CSS · JavaScript · Apps Script · Render</div>
+        <a class="lnk" href="https://ape708.com.br" target="_blank" rel="noopener">ape708.com.br ↗</a>
       </article>
       <article class="card">
         <div class="top"><span>Multibioenergia</span><span class="pill">aprovado</span></div>

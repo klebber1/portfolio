@@ -17,7 +17,7 @@ window.IHM = {
     role: 'DESENVOLVEDOR WEB · FULL STACK · TÉCNICO EM ELÉTRICA',
     /* O indicador "testes no Spin" (159) saiu em 16/12/2026, a pedido do Kleber (decisão 32).
        Com 2 indicadores + o café, o .tiles do ihm.css tem 3 colunas. */
-    tiles: [['projetos no ar', '2'], ['em campo desde', '2007']],
+    tiles: [['projetos no ar', '3'], ['em campo desde', '2007']],
     cafe: 'nível de café',
     /* avail = linha logo abaixo dos indicadores. Texto pedido pelo Kleber em 16/12/2026
        (antes: "Disponível para vaga de desenvolvedor e freela · Mogi Mirim, SP") */
@@ -96,7 +96,7 @@ window.IHM = {
 
     /* Tela 02: cartões de projeto. "detalhes" da Doces da Jaci abre a tela jaci (abaixo).
        "projetos no ar" (T.tiles, acima) conta os cartões com a bolinha verde (st on):
-       Doces da Jaci e este portfólio = 2. A Doca está aprovada, não no ar.
+       Doces da Jaci, APE-708 e este portfólio = 3. A Doca está aprovada, não no ar.
        O Spin Educação saiu em 16/12/2026, porque o site saiu do ar (decisão 32). */
     projetos: ['TELA 02 · PROJETOS', function (B) {
       return (
@@ -113,6 +113,16 @@ window.IHM = {
             '<button class="lk" type="button" data-s="jaci">detalhes →</button>' +
             '<a href="https://docesdajaci.com.br" target="_blank" rel="noopener">site no ar ↗</a>' +
             '<a href="https://github.com/klebber1/doces-da-jaci" target="_blank" rel="noopener">código ↗</a>' +
+          '</div>' +
+          /* APE-708: freela (25/12/2026). Autorização do corretor e da incorporadora para mostrar as telas;
+             os nomes deles ficam fora do texto. Sem número de leads: só entram quando existirem (decisão 34) */
+          '<div class="card">' +
+            '<span class="st on">no ar · freela</span>' +
+            '<h3>APE-708</h3>' +
+            '<p>Página inicial e 9 landing pages de apartamentos, com formulário que grava cada contato numa planilha Google. Feitas para captar leads a partir de anúncios.</p>' +
+            '<span class="stk">HTML · CSS · JavaScript · Apps Script · Render</span>' +
+            '<button class="lk" type="button" data-s="ape">detalhes →</button>' +
+            '<a href="https://ape708.com.br" target="_blank" rel="noopener">site no ar ↗</a>' +
           '</div>' +
           '<div class="card">' +
             '<span class="st wip">aprovado · Multibioenergia</span>' +
@@ -166,6 +176,39 @@ window.IHM = {
         '</ul>' +
         '<a class="btnl" href="https://docesdajaci.com.br" target="_blank" rel="noopener">ver o site no ar ↗</a>' +
         '<a class="btnl" href="https://github.com/klebber1/doces-da-jaci" target="_blank" rel="noopener">código no GitHub ↗</a>'
+      );
+    }],
+
+    /* Tela 02.2: detalhes do APE-708. Abre pelo botão "detalhes" do cartão na tela Projetos.
+       Fontes: base de conhecimento do projeto (16/12/2026) e o site no ar, conferido em 25/12/2026
+       (versão 0.14.0: página inicial, 9 landing pages e política de privacidade).
+       Imagens (.pics.web no ihm.css), as duas em 1200 x 630, capturadas do site no ar.
+       Nada de número de leads ou conversão enquanto não houver medição real (decisão 34). */
+    ape: ['TELA 02.2 · PROJETO APE-708', function (B) {
+      return (
+        '<button class="lk" type="button" data-s="projetos">◂ projetos</button>' +
+        '<p class="k">projeto real · freela · no ar</p>' +
+        '<h2>APE-708</h2>' +
+        '<p>Site de um corretor de imóveis de São Paulo para transformar cliques de anúncio em contatos. São uma página inicial, 9 landing pages (uma por empreendimento) e uma política de privacidade. O corretor não tinha um endereço próprio para onde mandar quem clicava no anúncio, e não havia orçamento para servidor, banco de dados nem ferramentas pagas.</p>' +
+        '<div class="pics web">' +
+          '<img src="' + B + 'assets/img/projetos/ap708-landing.jpg" alt="Landing page de um empreendimento no computador: chamada à esquerda e formulário de contato à direita" width="1200" height="630" loading="lazy">' +
+          '<img src="' + B + 'assets/img/projetos/ap708-celular.jpg" alt="Três telas no celular: lista de empreendimentos, capa de uma landing page e formulário de contato" width="1200" height="630" loading="lazy">' +
+        '</div>' +
+        '<dl class="kv kv2">' +
+          '<dt>período</dt><dd>desde novembro de 2026</dd>' +
+          '<dt>meu papel</dt><dd>requisitos, design, código, segurança, publicação e documentação (sozinho)</dd>' +
+          '<dt>páginas</dt><dd>HTML, CSS e JavaScript puros, sem framework</dd>' +
+          '<dt>contatos</dt><dd>Google Apps Script gravando numa planilha Google</dd>' +
+          '<dt>hospedagem</dt><dd>Render, site estático · domínio próprio com HTTPS</dd>' +
+          '<dt>documentos</dt><dd>especificação de requisitos no modelo Volere</dd>' +
+        '</dl>' +
+        '<ul class="chk">' +
+          '<li><b>Formulário na capa:</b> nome, WhatsApp, e-mail opcional e autorização LGPD. Cada landing tem ainda botões de WhatsApp com a mensagem pronta.</li>' +
+          '<li><b>Validação nas duas pontas:</b> os dados são conferidos na página e de novo no servidor, com proteção contra robôs, envios repetidos e fórmulas maliciosas na planilha.</li>' +
+          '<li><b>Segurança:</b> Content-Security-Policy sem \'unsafe-inline\', HSTS de 1 ano e outros cabeçalhos, revisados com base no OWASP.</li>' +
+          '<li><b>LGPD:</b> coleta mínima (sem CPF, renda ou documentos), caixa de autorização desmarcada e política de privacidade publicada.</li>' +
+        '</ul>' +
+        '<a class="btnl" href="https://ape708.com.br" target="_blank" rel="noopener">ver o site no ar ↗</a>'
       );
     }],
 

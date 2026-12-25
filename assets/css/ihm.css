@@ -1157,11 +1157,11 @@ h3 {
 }
 
 /* Cartões de projeto. .st.on = no ar (verde); .st.wip = em andamento (amarelo).
-   3 colunas, uma para cada cartão (Doces da Jaci, Doca e este portfólio).
-   Ficaram em 2 colunas enquanto havia 4 cartões (decisões 30 e 32). */
+   2 colunas, para os 4 cartões (Doces da Jaci, APE-708, Doca e este portfólio) ficarem em 2 x 2,
+   sem um cartão sozinho na última linha (decisões 30, 32 e 34). */
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
