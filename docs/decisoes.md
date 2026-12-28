@@ -253,3 +253,13 @@ Itens da revisão completa aprovados pelo Kleber. O relatório com o porquê de 
 **Layout:** com 4 cartões, os projetos voltaram para 2 colunas (IHM e versão simples).
 **Proteção:** o `tools/conferir_conteudo.py` passou a exigir o endereço do site e o número de landing pages nas 4 páginas, e a acusar os nomes do cliente e da incorporadora se aparecerem no texto.
 **Versão dos arquivos:** `ihm.css`, `ihm-pt.js`, `ihm-en.js` e `style.css` em `?v=32`.
+
+## 35. Doces da Jaci atualizada para a versão 1.4.2 (28/12/2026)
+
+**Motivo:** o texto tinha parado na versão 1.2.5 e parte dele deixou de ser verdade: o site passou a ter o JavaScript do contador de visitas (a CSP já não tem `script-src 'none'`), os testes passaram de 21 para 35 de unidade e 12 de navegador, o logo mudou e o trabalho continua.
+**Conferência:** os fatos vêm da base de conhecimento de 28/12/2026 e do repositório `klebber1/doces-da-jaci` (commit `c5cfdf2`). Rodei os 35 testes de unidade e os 12 de navegador, e todos passaram. A planilha com Apps Script vem da base, porque o script não está no repositório.
+**Nota de segurança:** rodei o MDN HTTP Observatory de novo em 28/12/2026, já com o contador no ar: A+, 130/100, 12 de 12.
+**Período:** o freela começou em novembro de 2026, e o texto diz "desde novembro de 2026", sem data final.
+**Imagens:** `doces-da-jaci-site-v2.jpg` é o topo do site 1.4.2, sem preços; `doces-da-jaci-logo-v2.jpg` é a imagem de compartilhamento. Os nomes mudaram para o cache de 7 dias não mostrar o logo antigo. As duas anteriores saíram do repositório.
+**O que ficou de fora:** preços, folheto e banner (mostram valores), números de visitas (o contador começou em 28/12) e o manual da proprietária, que saiu do repositório público. O cartão continua com o nome "Doces da Jaci".
+**Versão dos arquivos:** `ihm-pt.js` e `ihm-en.js` em `?v=33`; os outros continuam como estavam.

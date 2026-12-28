@@ -105,8 +105,8 @@ window.IHM = {
           '<div class="card">' +
             '<span class="st on">live · freelance</span>' +
             '<h3>Doces da Jaci</h3>' +
-            '<p>Visual identity and showcase website for a bakery in Mogi Mirim, with orders via WhatsApp. Plain HTML and CSS, no JavaScript, 21 tests before every release.</p>' +
-            '<span class="stk">HTML · CSS · Node.js (tests) · Render</span>' +
+            '<p>Visual identity and showcase website for a bakery in Mogi Mirim, with orders via WhatsApp. Menu kept in a data file, cookie-free visit counter, 35 unit tests before every release and 12 browser tests.</p>' +
+            '<span class="stk">HTML · CSS · Node.js · Playwright · Render</span>' +
             '<button class="lk" type="button" data-s="jaci">details →</button>' +
             '<a href="https://docesdajaci.com.br" target="_blank" rel="noopener">live site ↗</a>' +
             '<a href="https://github.com/klebber1/doces-da-jaci" target="_blank" rel="noopener">code ↗</a>' +
@@ -147,24 +147,29 @@ window.IHM = {
         '<button class="lk" type="button" data-s="projetos">◂ projects</button>' +
         '<p class="k">real project · freelance · live</p>' +
         '<h2>Doces da Jaci</h2>' +
-        '<p>Visual identity and website for a home bakery in Mogi Mirim, Brazil. The bakery only took orders through WhatsApp and had no web presence. The site shows the products by category, with photo and portion, and each button opens WhatsApp with the order already written. There is no cart, sign-up or payment: orders stay on the channel the bakery already used.</p>' +
+        '<p>Visual identity and website for a home bakery in Mogi Mirim, Brazil. The bakery only took orders through WhatsApp and had no web presence. The site shows the products by category, with photo and description, and each button opens WhatsApp with the order already written. There is no cart, sign-up or payment: orders stay on the channel the bakery already used.</p>' +
         '<div class="pics web">' +
-          '<img src="' + B + 'assets/img/projetos/doces-da-jaci-site.jpg" alt="Top of the Doces da Jaci website on a computer: horizontal logo, the tagline and two cakes" width="1200" height="630" loading="lazy">' +
-          '<img src="' + B + 'assets/img/projetos/doces-da-jaci-logo.jpg" alt="Round Doces da Jaci logo, in cream, orange and brown" width="1200" height="630" loading="lazy">' +
+          '<img src="' + B + 'assets/img/projetos/doces-da-jaci-site-v2.jpg" alt="Top of the Doces da Jaci website on a computer: Bolos e Doces da Jaci logo, the tagline and two cakes" width="1200" height="630" loading="lazy">' +
+          '<img src="' + B + 'assets/img/projetos/doces-da-jaci-logo-v2.jpg" alt="Bolos e Doces da Jaci badge logo, with a chef hat, strawberries and a cake" width="1200" height="630" loading="lazy">' +
         '</div>' +
         '<dl class="kv kv2">' +
-          '<dt>period</dt><dd>Dec 5 to Dec 15, 2026 · 14 revisions in 10 days</dd>' +
-          '<dt>page</dt><dd>handwritten HTML and CSS, no JavaScript in the browser</dd>' +
-          '<dt>dependencies</dt><dd>none</dd>' +
-          '<dt>tests</dt><dd>21 automated, run by Render before every release</dd>' +
+          '<dt>period</dt><dd>since November 2026 · ongoing maintenance</dd>' +
+          '<dt>version</dt><dd>1.4.2 · 26 documented revisions</dd>' +
+          '<dt>my role</dt><dd>visual identity, print pieces, code, testing, security, privacy, deployment and documentation (on my own)</dd>' +
+          '<dt>page</dt><dd>handwritten HTML and CSS; the only JavaScript in the browser is the visit counter</dd>' +
+          '<dt>content</dt><dd>menu in a JSON file; a Node.js script with no dependencies builds the site</dd>' +
+          '<dt>tests</dt><dd>35 unit tests before every release and 12 browser tests (Playwright and axe-core)</dd>' +
           '<dt>hosting</dt><dd>Render · own domain with HTTPS</dd>' +
-          '<dt>documents</dt><dd>Volere template: requirements, 8 diagrams, test plan and owner manual</dd>' +
+          '<dt>documents</dt><dd>Volere template: requirements, 8 diagrams and test plan</dd>' +
         '</dl>' +
         '<ul class="chk">' +
-          '<li><b>Visual identity:</b> I redrew the logo as a vector (SVG) and created the horizontal version, an A5 flyer and a WhatsApp status banner.</li>' +
-          '<li><b>No framework:</b> I compared it with Next.js. A showcase page needs no framework, server or database. With no dependencies there is nothing to update, and the security policy can block everything that is not from the site itself.</li>' +
-          '<li><b>Security:</b> CSP with default-src \'none\' and script-src \'none\', 1-year HSTS and other headers, no cookies, forms or third-party resources. A+ (130/100) on the MDN HTTP Observatory on Dec 16, 2026.</li>' +
-          '<li><b>Tests on release:</b> if a test fails, the new version is not published and the previous one stays live. One of the tests checks the WhatsApp number on every button.</li>' +
+          '<li><b>Visual identity:</b> I redrew the logo as a vector (SVG) and created the horizontal version, an A5 flyer, a WhatsApp status banner, a leaflet and, later, the new "Bolos e Doces da Jaci" logo.</li>' +
+          '<li><b>No framework:</b> I compared it with Next.js. A showcase page needs no framework, server or database. With no dependencies in the site there is nothing to update, and the security policy can be strict.</li>' +
+          '<li><b>Content apart from code:</b> to change a price or a product I edit only the data file; the site is built on release.</li>' +
+          '<li><b>Security:</b> CSP with default-src \'none\', which only allows files from the site itself and the visit count request, 1-year HSTS and other headers, no cookies or forms. A+ (130/100) on the MDN HTTP Observatory on Dec 28, 2026.</li>' +
+          '<li><b>Privacy (LGPD, Brazilian data law):</b> counts visits and WhatsApp button clicks (GoatCounter) without cookies, with the script served by the site itself and a privacy notice.</li>' +
+          '<li><b>Business tracking:</b> a Google Sheets control sheet, with an Apps Script that updates the site visits and clicks.</li>' +
+          '<li><b>Tests on release:</b> if a test fails, the new version is not published and the previous one stays live. One of the tests checks the WhatsApp number on every link.</li>' +
           '<li><b>Accessibility:</b> WCAG 2.2 AA contrast on all text, visible focus and animations turned off with "reduce motion".</li>' +
         '</ul>' +
         '<a class="btnl" href="https://docesdajaci.com.br" target="_blank" rel="noopener">see the live site ↗</a>' +

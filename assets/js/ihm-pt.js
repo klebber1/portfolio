@@ -108,8 +108,8 @@ window.IHM = {
           '<div class="card">' +
             '<span class="st on">no ar · freela</span>' +
             '<h3>Doces da Jaci</h3>' +
-            '<p>Identidade visual e site vitrine de uma confeitaria de Mogi Mirim, com pedido pelo WhatsApp. HTML e CSS puros, sem JavaScript, 21 testes antes de cada publicação.</p>' +
-            '<span class="stk">HTML · CSS · Node.js (testes) · Render</span>' +
+            '<p>Identidade visual e site vitrine de uma confeitaria de Mogi Mirim, com pedido pelo WhatsApp. Cardápio num arquivo de dados, contador de visitas sem cookies, 35 testes antes de cada publicação e mais 12 testes no navegador.</p>' +
+            '<span class="stk">HTML · CSS · Node.js · Playwright · Render</span>' +
             '<button class="lk" type="button" data-s="jaci">detalhes →</button>' +
             '<a href="https://docesdajaci.com.br" target="_blank" rel="noopener">site no ar ↗</a>' +
             '<a href="https://github.com/klebber1/doces-da-jaci" target="_blank" rel="noopener">código ↗</a>' +
@@ -143,35 +143,41 @@ window.IHM = {
 
     /* Tela 02.1: detalhes da Doces da Jaci. Não tem tecla própria: abre pelo botão
        "detalhes" do cartão na tela Projetos e volta por "◂ projetos".
-       Fonte: base de conhecimento do projeto, de 16/12/2026 (versão 1.2.5, Revisão 14).
-       Nada aqui pode ser inventado e nenhum preço entra no texto.
+       Fonte: base de conhecimento do projeto, de 28/12/2026 (versão 1.4.2, Revisão 26), conferida no
+       repositório klebber1/doces-da-jaci, commit c5cfdf2. Nada aqui pode ser inventado e nenhum
+       preço entra no texto. Números de visitas e pedidos só entram quando houver medição.
        Imagens (.pics.web no ihm.css), as duas em 1200 x 630:
-         doces-da-jaci-logo.jpg = imagem de compartilhamento do site (public/img/og.jpg do repositório);
-         doces-da-jaci-site.jpg = topo da prévia docs/previas/previa-computador.png (versão 1.2.0),
-         que não mostra preço. O topo tem os mesmos textos do HTML da 1.2.5 (conferido em 16/12/2026). */
+         doces-da-jaci-logo-v2.jpg = imagem de compartilhamento do site (src/img/marca/og-v2.jpg);
+         doces-da-jaci-site-v2.jpg = topo do site 1.4.2, fotografado numa construção local, sem preços.
+       Quando trocar uma imagem, mude o nome do arquivo: o Render guarda /assets/* em cache por 7 dias. */
     jaci: ['TELA 02.1 · PROJETO DOCES DA JACI', function (B) {
       return (
         '<button class="lk" type="button" data-s="projetos">◂ projetos</button>' +
         '<p class="k">projeto real · freela · no ar</p>' +
         '<h2>Doces da Jaci</h2>' +
-        '<p>Identidade visual e site de uma confeitaria caseira de Mogi Mirim (SP). A confeitaria atendia só pelo WhatsApp e não tinha presença na internet. O site mostra os doces por categoria, com foto e porção, e cada botão abre o WhatsApp com o pedido já escrito. Não há carrinho, cadastro nem pagamento: o pedido continua no canal que a confeitaria já usava.</p>' +
+        '<p>Identidade visual e site de uma confeitaria caseira de Mogi Mirim (SP). A confeitaria atendia só pelo WhatsApp e não tinha presença na internet. O site mostra os doces por categoria, com foto e descrição, e cada botão abre o WhatsApp com o pedido já escrito. Não há carrinho, cadastro nem pagamento: o pedido continua no canal que a confeitaria já usava.</p>' +
         '<div class="pics web">' +
-          '<img src="' + B + 'assets/img/projetos/doces-da-jaci-site.jpg" alt="Topo do site da Doces da Jaci no computador: logo horizontal, a frase Feitos com amor para adoçar sua vida e dois bolos" width="1200" height="630" loading="lazy">' +
-          '<img src="' + B + 'assets/img/projetos/doces-da-jaci-logo.jpg" alt="Logo redondo da Doces da Jaci, em creme, laranja e marrom" width="1200" height="630" loading="lazy">' +
+          '<img src="' + B + 'assets/img/projetos/doces-da-jaci-site-v2.jpg" alt="Topo do site da Doces da Jaci no computador: logo Bolos e Doces da Jaci, a frase Feitos com amor para adoçar sua vida e dois bolos" width="1200" height="630" loading="lazy">' +
+          '<img src="' + B + 'assets/img/projetos/doces-da-jaci-logo-v2.jpg" alt="Selo do logo Bolos e Doces da Jaci, com chapéu de chef, morangos e bolo" width="1200" height="630" loading="lazy">' +
         '</div>' +
         '<dl class="kv kv2">' +
-          '<dt>período</dt><dd>05/12 a 15/12/2026 · 14 revisões em 10 dias</dd>' +
-          '<dt>página</dt><dd>HTML e CSS à mão, sem JavaScript no navegador</dd>' +
-          '<dt>dependências</dt><dd>nenhuma</dd>' +
-          '<dt>testes</dt><dd>21 automáticos, rodados pelo Render antes de cada publicação</dd>' +
+          '<dt>período</dt><dd>desde novembro de 2026 · em manutenção contínua</dd>' +
+          '<dt>versão</dt><dd>1.4.2 · 26 revisões documentadas</dd>' +
+          '<dt>meu papel</dt><dd>identidade visual, peças gráficas, código, testes, segurança, privacidade, publicação e documentação (sozinho)</dd>' +
+          '<dt>página</dt><dd>HTML e CSS à mão; o único JavaScript no navegador é o do contador</dd>' +
+          '<dt>conteúdo</dt><dd>cardápio num arquivo JSON; um script em Node.js, sem dependências, monta o site</dd>' +
+          '<dt>testes</dt><dd>35 testes de unidade antes de cada publicação e 12 testes no navegador (Playwright e axe-core)</dd>' +
           '<dt>hospedagem</dt><dd>Render · domínio próprio com HTTPS</dd>' +
-          '<dt>documentos</dt><dd>modelo Volere: requisitos, 8 diagramas, plano de testes e manual da proprietária</dd>' +
+          '<dt>documentos</dt><dd>modelo Volere: requisitos, 8 diagramas e plano de testes</dd>' +
         '</dl>' +
         '<ul class="chk">' +
-          '<li><b>Identidade visual:</b> redesenhei o logo em vetor (SVG), criei a versão horizontal, um folheto A5 e um banner para o status do WhatsApp.</li>' +
-          '<li><b>Sem framework:</b> comparei com Next.js. Uma página de vitrine não precisa de framework, servidor nem banco de dados. Sem dependências, não há nada para atualizar, e a política de segurança pode bloquear tudo o que não é do próprio site.</li>' +
-          '<li><b>Segurança:</b> CSP com default-src \'none\' e script-src \'none\', HSTS de 1 ano e outros cabeçalhos, sem cookies, formulários nem recursos de terceiros. Nota A+ (130/100) no MDN HTTP Observatory em 16/12/2026.</li>' +
-          '<li><b>Testes na publicação:</b> se um teste falhar, a versão nova não sobe e a anterior continua no ar. Um dos testes confere o número do WhatsApp em todos os botões.</li>' +
+          '<li><b>Identidade visual:</b> redesenhei o logo em vetor (SVG), criei a versão horizontal, folheto A5, banner para o status do WhatsApp, panfleto e, depois, o logo novo "Bolos e Doces da Jaci".</li>' +
+          '<li><b>Sem framework:</b> comparei com Next.js. Uma página de vitrine não precisa de framework, servidor nem banco de dados. Sem dependências no site, não há nada para atualizar, e a política de segurança pode ser rígida.</li>' +
+          '<li><b>Conteúdo separado do código:</b> para mudar um preço ou um doce, edito só o arquivo de dados; o site é montado na publicação.</li>' +
+          '<li><b>Segurança:</b> CSP com default-src \'none\', que só libera arquivos do próprio site e o envio da contagem, HSTS de 1 ano e outros cabeçalhos, sem cookies nem formulários. Nota A+ (130/100) no MDN HTTP Observatory em 28/12/2026.</li>' +
+          '<li><b>Privacidade (LGPD):</b> contador de visitas e de cliques nos botões do WhatsApp (GoatCounter), sem cookies, com o script servido pelo próprio site e um aviso de privacidade.</li>' +
+          '<li><b>Gestão do negócio:</b> planilha de controle no Google Planilhas, com um Apps Script que atualiza as visitas e os cliques do site.</li>' +
+          '<li><b>Testes na publicação:</b> se um teste falhar, a versão nova não sobe e a anterior continua no ar. Um dos testes confere o número do WhatsApp em todos os links.</li>' +
           '<li><b>Acessibilidade:</b> contraste WCAG 2.2 AA em todos os textos, foco visível e animações desligadas com "reduzir movimento".</li>' +
         '</ul>' +
         '<a class="btnl" href="https://docesdajaci.com.br" target="_blank" rel="noopener">ver o site no ar ↗</a>' +
