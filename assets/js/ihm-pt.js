@@ -19,9 +19,11 @@ window.IHM = {
        Com 2 indicadores + o café, o .tiles do ihm.css tem 3 colunas. */
     tiles: [['projetos no ar', '3'], ['em campo desde', '2007']],
     cafe: 'nível de café',
-    /* avail = linha logo abaixo dos indicadores. Texto pedido pelo Kleber em 16/12/2026
-       (antes: "Disponível para vaga de desenvolvedor e freela · Mogi Mirim, SP") */
-    avail: 'Desenvolvedor e freelancer · Mogi Mirim, SP',
+    /* avail = linha logo abaixo dos indicadores. Em 28/12/2026 acrescentei
+       "eletricista industrial" (meu ofício) às atividades
+       (antes: "Desenvolvedor e freelancer · Mogi Mirim, SP").
+       O "·" separa as atividades da cidade. */
+    avail: 'Desenvolvedor, freelancer e eletricista industrial · Mogi Mirim, SP',
     /* homeHint: o trecho em <span class="kbd"> fala de teclado e some em celular/tablet (ihm.css, .hintk .kbd) */
     homeHint: 'Toque na tela ou use os botões da moldura<span class="kbd"> (teclas 0 a 7 no teclado)</span>.',
     more: '▼ role para ver mais',

@@ -926,13 +926,17 @@ h1 {
 }
 
 /* Sobrenome: nunca quebra linha. container-type no h1 permite usar cqi
-   (1% da largura do h1) para diminuir a fonte quando o sobrenome não cabe. */
+   (1% da largura do h1) para diminuir a fonte quando o sobrenome não cabe.
+   min(1em, 11.2cqi) = uso o menor dos dois: o tamanho normal do título (1em)
+   ou 11,2% da largura dele. O sobrenome mede cerca de 8,7 vezes o tamanho da
+   fonte, então 8,7 x 11,2% = 97% da largura, e ele cabe inteiro. Antes eu
+   usava 12.6cqi (cerca de 110%), e o "s" de "Neves" cortava no celular. */
 h1 span {
   color: var(--accent);
   text-shadow: 0 0 18px rgba(25,194,176,.35);
   display: inline-block;
   white-space: nowrap;
-  font-size: min(1em, 12.6cqi);
+  font-size: min(1em, 11.2cqi);
 } /* sobrenome sempre numa linha só */
 
 h2 {

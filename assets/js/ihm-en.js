@@ -19,9 +19,10 @@ window.IHM = {
     /* O indicador "tests on Spin" (159) saiu em 16/12/2026 (decisão 32). 2 indicadores + o café = 3 colunas. */
     tiles: [['live projects', '3'], ['in the field since', '2007']],
     cafe: 'coffee level',
-    /* avail: mesma frase da versão em português, pedida pelo Kleber em 16/12/2026
-       (antes: "Available for developer roles and freelance work · Mogi Mirim, Brazil") */
-    avail: 'Developer and freelancer · Mogi Mirim, Brazil',
+    /* avail: mesma frase da versão em português. Em 28/12/2026 acrescentei
+       "industrial electrician" (meu ofício)
+       (antes: "Developer and freelancer · Mogi Mirim, Brazil"). */
+    avail: 'Developer, freelancer and industrial electrician · Mogi Mirim, Brazil',
     /* homeHint: the <span class="kbd"> part talks about a keyboard and is hidden on phones/tablets (ihm.css) */
     homeHint: 'Tap the screen or use the bezel buttons<span class="kbd"> (keys 0 to 7 on a keyboard)</span>.',
     more: '▼ scroll for more',
