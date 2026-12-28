@@ -263,3 +263,10 @@ Itens da revisão completa aprovados pelo Kleber. O relatório com o porquê de 
 **Imagens:** `doces-da-jaci-site-v2.jpg` é o topo do site 1.4.2, sem preços; `doces-da-jaci-logo-v2.jpg` é a imagem de compartilhamento. Os nomes mudaram para o cache de 7 dias não mostrar o logo antigo. As duas anteriores saíram do repositório.
 **O que ficou de fora:** preços, folheto e banner (mostram valores), números de visitas (o contador começou em 28/12) e o manual da proprietária, que saiu do repositório público. O cartão continua com o nome "Doces da Jaci".
 **Versão dos arquivos:** `ihm-pt.js` e `ihm-en.js` em `?v=33`; os outros continuam como estavam.
+
+## 36. Eletricista industrial na tela inicial (28/12/2026)
+
+**Motivo:** a linha abaixo dos indicadores citava só o desenvolvimento e o freela. Acrescentei o meu ofício, eletricista industrial. O cargo (Técnico em Elétrica) já aparece na linha de cima, e a formação (Técnico em Eletrônica) não entra nesta frase.
+**Frase:** "Desenvolvedor e freelancer · Mogi Mirim, SP" virou "Desenvolvedor, freelancer e eletricista industrial · Mogi Mirim, SP". Em inglês, "Developer, freelancer and industrial electrician · Mogi Mirim, Brazil".
+**Sobrenome no celular:** o fim de "Neves" aparecia cortado em telas de 390 e 430 px. A fonte do sobrenome passou de `min(1em, 12.6cqi)` para `min(1em, 11.2cqi)`, o que o mantém dentro da largura do título. No computador, a regra própria (11.8cqi) não mudou.
+**Versão dos arquivos:** `ihm-pt.js` e `ihm-en.js` em `?v=34` e `ihm.css` em `?v=33`; os outros continuam como estavam.
