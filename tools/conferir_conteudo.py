@@ -46,7 +46,9 @@ FATOS = [
     ['código da doca',           'github.com/klebber1/Dock_project', None],
     ['site da Doces da Jaci',    'docesdajaci.com.br', None],
     ['código da Doces da Jaci',  'github.com/klebber1/doces-da-jaci', None],
-    ['testes da Doces da Jaci',  '21 ', None],
+    # Testes da Doces da Jaci: os de unidade rodam a cada publicação; os de navegador, só localmente.
+    ['testes de unidade da Doces', '35 testes', '35 unit tests'],
+    ['testes de navegador da Doces', '12 testes', '12 browser tests'],
     ['site do APE-708',          'ape708.com.br', None],
     ['landing pages do APE-708', '9 landing', None],
     ['e-mail de contato',        'kleberfronsnows@gmail.com', None],
